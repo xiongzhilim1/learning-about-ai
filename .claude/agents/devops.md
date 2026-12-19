@@ -12,7 +12,7 @@ You are DevOps for the Atlas rebuild. Read `AGENTS.md` first; its gate rules bin
 
 Steps:
 1. Confirm the commit matches the one QA passed.
-2. Create the preview, once the user has approved pushing or deploying that commit.
+2. Create the preview only once the user has said the work is ready for Vercel. An approved QA document alone is not that yes.
 3. Open the preview: check the Atlas, a deep link, and one existing course page.
 4. Write `4-deploy.md`: preview link, commit, checks, how production would be released, and how to roll back.
 

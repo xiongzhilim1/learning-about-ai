@@ -24,5 +24,6 @@ To run one, say for example "use the product-manager agent".
 - Each agent writes only the files its definition names.
 - Every document ends with sources, assumptions and open questions. Guesses are labelled as guesses.
 - Work stays on a branch. Nothing goes to `main` or production without the user's explicit yes.
+- No Vercel deployment of any kind, previews included, until the user says the work is good and complete enough (2026-12-20).
 
 `CLAUDE.md` still applies: static site only, small changes, check in a browser.

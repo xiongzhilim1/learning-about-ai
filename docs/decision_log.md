@@ -201,4 +201,11 @@ Format: **Decision** / **Why** / **Alternatives considered** / **Sean's call**
 - **Decision**: Volumes, a data-driven map per volume, plates that link across volumes, and a time slider. AI volume first.
 - **Why**: The format itself shows pattern-finding across fields, and it can grow as the learning does.
 - **Alternatives**: The other directions in the three-directions write-up
-- **Sean's call**: Approved. Whether its dark look replaces D-021 (editorial print) is open; see `project-context/0-review.md`.
+- **Sean's call**: Approved. Its dark look covers the Atlas only for now; D-021 is untouched elsewhere.
+
+## D-029: First Atlas increment, site name, and no Vercel until it is ready
+- **Date**: 2026-12-20
+- **Decision**: Build the AI volume at `/atlas` first and leave the home page alone. The site's name is Xiong Zhi Lim. Work is pushed to GitHub but not deployed to Vercel until it reaches a good level of quality and completeness.
+- **Why**: The build can be reviewed without changing the live site.
+- **Alternatives**: Replace the home page now; preview on every push
+- **Sean's call**: Approved

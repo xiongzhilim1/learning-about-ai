@@ -1,6 +1,6 @@
 # Phase 0: Architect's review
 
-Status: pending
+Status: approved (2026-12-20)
 Agent: architect · Date: 2026-12-20 · Reviewed at commit `3cb9693`
 
 **Verdict: feasible as a static site, inside the current repo.** The stack fits and nothing needs replacing. Two things need deciding before code: how a map is stored, and how a dark Atlas lives inside a cream site.
@@ -88,6 +88,10 @@ How this answers each need:
 **Recommended first increment:** ARCH-001 to ARCH-006, AI volume only. Payments, Ads, Life and 3D wait, but the data leaves room for them.
 
 ## 5. Questions for the user
+
+**Answered 2026-12-20:** first increment approved (AI volume at `/atlas`, home page unchanged). The dark look covers the Atlas only for now. The site's name is Xiong Zhi Lim. Pushing the branch to GitHub is fine; Vercel waits until the work reaches a good level of quality and completeness. Dates and projects are still open.
+
+Original questions:
 
 1. **Look.** Is the dark sandbox style for the Atlas pages only, or the whole site? *Recommended: Atlas only for now.*
 2. **Name.** The sandbox and the live page title say "Sean Lim"; the site header says "Xiong Zhi Lim". Which is right? Issue #6 is still open on this.
