@@ -24,6 +24,10 @@ Detailed work tracking lives in `docs/`:
 
 After meaningful work: append to `log.md`. After a decision with tradeoffs: append to `decision_log.md`.
 
+## Atlas rebuild
+
+The Atlas is built by five agents in a fixed, user-approved sequence. Read `AGENTS.md` before any Atlas work.
+
 ## Content source
 
 All course content (modules, tenets, exercises, proficiency levels) lives in `courseData.ts` — single source of truth. Don't fork content into components; read from `courseData.ts`.

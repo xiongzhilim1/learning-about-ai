@@ -111,6 +111,7 @@ temp/
 .vercel
 .claude/*
 !.claude/skills/
+!.claude/agents/
 
 # Verification runs and evidence (scripts/site)
 .verify/

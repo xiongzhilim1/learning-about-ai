@@ -188,3 +188,17 @@ Format: **Decision** / **Why** / **Alternatives considered** / **Sean's call**
 - **Why**: The state-aware name is what the brief asked for and reads clearly to screen readers. The holder is the only approach that survives the CLI's per-command reconnect without the viewport snapping back to the window size, which would trip the 768px canvas gate.
 - **Alternatives**: A fixed "Menu" name with `aria-expanded` only (the more common ARIA pattern, and still an option); re-applying emulation on every connect (resize flicker); `Browser.setWindowBounds` (headless clamps windows to at least 500px); relaunching Chrome per viewport (loses the tab).
 - **Sean's call**: Merged after a PASS+NOTES verdict (2026-10-17).
+
+## D-027: Atlas rebuild runs on a five-agent, gated sequence
+- **Date**: 2026-12-20
+- **Decision**: Architect, Product Manager, Designer+Frontend, QA and DevOps subagents in `.claude/agents/`, one handoff document each in `project-context/`, each gated on the previous document and the user's approval. Sequence in `AGENTS.md`.
+- **Why**: Keeps AAMAD's paper trail and gates without its overhead, which targets multi-agent apps.
+- **Alternatives**: Full AAMAD install (nine roles, evals and security docs, runtime adapters); no process
+- **Sean's call**: Asked for the lightweight version with callable personas; setup pending review
+
+## D-028: The Atlas is the direction for the site redo
+- **Date**: 2026-12-20
+- **Decision**: Volumes, a data-driven map per volume, plates that link across volumes, and a time slider. AI volume first.
+- **Why**: The format itself shows pattern-finding across fields, and it can grow as the learning does.
+- **Alternatives**: The other directions in the three-directions write-up
+- **Sean's call**: Approved. Whether its dark look replaces D-021 (editorial print) is open; see `project-context/0-review.md`.

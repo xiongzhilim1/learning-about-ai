@@ -190,3 +190,9 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 - T2: lazy-loaded top-level pages and the three volumes; entry chunk 1,118 kB → 319 kB.
 - T3: mobile menu toggle gets an accessible name and `aria-expanded`; new `scripts/site viewport`; `nav-mobile` recipe.
 - Post-merge smoke green. Results and lessons in `docs/verification/phase-5-trial.md`.
+
+### 2026-12-20 — Atlas rebuild: agent sequence and Architect's review
+
+- Added five subagents, `AGENTS.md` and a pointer in `CLAUDE.md` (D-027). `.gitignore` now keeps `.claude/agents/`.
+- Wrote `project-context/0-review.md`. Status pending; the PM phase waits on approval.
+- Committed `docs/research/top-personal-sites.md`.
