@@ -9,6 +9,7 @@ import SiteShell from "./layouts/SiteShell";
 
 const AboutMe = lazy(() => import("@/pages/AboutMe"));
 const DesignGuide = lazy(() => import("@/pages/DesignGuide"));
+const AtlasRoutes = lazy(() => import("./atlas/routes"));
 const DigitalBrain = lazy(() => import("@/pages/DigitalBrain"));
 const AiRoutes = lazy(() => import("./sections/ai/routes"));
 
@@ -18,20 +19,29 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <SiteShell>
-            <Suspense fallback={null}>
-            <Switch>
-              <Route path="/">
-                <Redirect to="/ai/prompt-engineering" />
-              </Route>
-              <Route path="/about" component={AboutMe} />
-              <Route path="/digital-brain" component={DigitalBrain} />
-              <Route path="/design" component={DesignGuide} />
-              <Route path="/ai/*?" component={AiRoutes} />
-              <Route component={NotFound} />
-            </Switch>
-            </Suspense>
-          </SiteShell>
+          <Switch>
+            <Route path="/atlas/*?">
+              <Suspense fallback={<div className="atlas min-h-screen" />}>
+                <AtlasRoutes />
+              </Suspense>
+            </Route>
+            <Route>
+              <SiteShell>
+                <Suspense fallback={null}>
+                <Switch>
+                  <Route path="/">
+                    <Redirect to="/ai/prompt-engineering" />
+                  </Route>
+                  <Route path="/about" component={AboutMe} />
+                  <Route path="/digital-brain" component={DigitalBrain} />
+                  <Route path="/design" component={DesignGuide} />
+                  <Route path="/ai/*?" component={AiRoutes} />
+                  <Route component={NotFound} />
+                </Switch>
+                </Suspense>
+              </SiteShell>
+            </Route>
+          </Switch>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

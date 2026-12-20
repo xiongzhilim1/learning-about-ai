@@ -32,3 +32,31 @@
   --canvas-glow: oklch(0.75 0.16 30 / 0.4);
   --canvas-fog: oklch(0.55 0.02 60 / 0.6);
 }
+
+/*
+ * Atlas: dark ground, off-white line work, one yellow accent. `.atlas` remaps
+ * the site's semantic colours, so inside it `bg-background`, `text-primary`
+ * and the rest resolve to these values. Nothing outside `.atlas` changes.
+ */
+.atlas {
+  --background: #0E0F0D;
+  --foreground: #E8E6DF;
+  --card: #1C1D19;
+  --card-foreground: #E8E6DF;
+  --secondary-foreground: #C9C7BF;
+  --muted-foreground: #A3A199;
+  --border: #3A3B36;
+  --input: #77756D;
+  --primary: #E9C122;
+  --primary-foreground: #0E0F0D;
+  --ring: #E9C122;
+}
+
+@theme inline {
+  --font-atlas: 'Inter Tight', system-ui, sans-serif;
+  --font-atlas-mono: 'JetBrains Mono', monospace;
+}
+
+/* The page behind the Atlas is dark too, including overscroll and scrollbars. */
+html:has(.atlas) { color-scheme: dark; }
+html:has(.atlas) body { background-color: #0E0F0D; }

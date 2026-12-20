@@ -196,3 +196,4 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 - Added five subagents, `AGENTS.md` and a pointer in `CLAUDE.md` (D-027). `.gitignore` now keeps `.claude/agents/`.
 - Wrote `project-context/0-review.md`. Status pending; the PM phase waits on approval.
 - Committed `docs/research/top-personal-sites.md`.
+- PRD approved. Built the AI volume at `/atlas` (`client/src/atlas/`), the courses now say "Course", and the site metadata says Xiong Zhi Lim. Details in `project-context/2-build.md`, status pending. QA has not run.

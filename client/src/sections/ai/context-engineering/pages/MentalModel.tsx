@@ -212,9 +212,9 @@ export default function MentalModel() {
           </h2>
           <div className="space-y-4">
             {[
-              { vol: "Vol. 1", title: "Prompt Engineering", desc: "How to talk to the model in one message. The unit of work is a single prompt. Mental model: output = f(prompt). Identity: Communicator.", active: false },
-              { vol: "Vol. 2", title: "Context Engineering", desc: "How to assemble, order, and budget everything the model sees on a single turn. The unit of work is one complete context window. Mental model: output = f(context_window). Identity: Information Architect.", active: true },
-              { vol: "Vol. 3", title: "Harness Engineering", desc: "How to run the model as a system over time — managing loops, branches, error recovery, and state across many turns. Mental model: agent = LLM + harness. Identity: Systems Engineer.", active: false }
+              { vol: "Course 1", title: "Prompt Engineering", desc: "How to talk to the model in one message. The unit of work is a single prompt. Mental model: output = f(prompt). Identity: Communicator.", active: false },
+              { vol: "Course 2", title: "Context Engineering", desc: "How to assemble, order, and budget everything the model sees on a single turn. The unit of work is one complete context window. Mental model: output = f(context_window). Identity: Information Architect.", active: true },
+              { vol: "Course 3", title: "Harness Engineering", desc: "How to run the model as a system over time — managing loops, branches, error recovery, and state across many turns. Mental model: agent = LLM + harness. Identity: Systems Engineer.", active: false }
             ].map((vol) => (
               <div key={vol.vol} className={`p-6 rounded-lg border ${vol.active ? "border-primary/40 bg-primary/5 shadow-sm" : "border-border/50 bg-card"}`}>
                 <div className="flex items-start gap-4">

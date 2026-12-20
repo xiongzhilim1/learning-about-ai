@@ -30,7 +30,7 @@ export default function Home() {
               className="text-sm font-sans font-medium tracking-widest uppercase mb-4"
               style={{ color: SAGE }}
             >
-              Volume 3 of 3
+              Course 3 of 3
             </p>
             <h1
               className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-6"

@@ -40,7 +40,7 @@ export default function Sources() {
             Source Catalog
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
-            28 canonical sources underpinning this volume — framework articles, arXiv research papers, and technical references — fully categorized and annotated with their key contributions.
+            28 canonical sources underpinning this course — framework articles, arXiv research papers, and technical references — fully categorized and annotated with their key contributions.
           </p>
         </div>
 

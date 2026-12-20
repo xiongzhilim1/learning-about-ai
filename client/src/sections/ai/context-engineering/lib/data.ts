@@ -646,9 +646,9 @@ export const metrics = [
 // ============================================================
 
 export const volumeArc = [
-  { volume: "Vol. 1", discipline: "Prompt Engineering", unit: "One message", model: "output = f(prompt)", identity: "Communicator" },
-  { volume: "Vol. 2", discipline: "Context Engineering", unit: "One turn (full window)", model: "output = f(context_window)", identity: "Information Architect" },
-  { volume: "Vol. 3", discipline: "Harness Engineering", unit: "Many turns (system)", model: "agent = LLM + harness", identity: "Systems Engineer" }
+  { volume: "Course 1", discipline: "Prompt Engineering", unit: "One message", model: "output = f(prompt)", identity: "Communicator" },
+  { volume: "Course 2", discipline: "Context Engineering", unit: "One turn (full window)", model: "output = f(context_window)", identity: "Information Architect" },
+  { volume: "Course 3", discipline: "Harness Engineering", unit: "Many turns (system)", model: "agent = LLM + harness", identity: "Systems Engineer" }
 ];
 
 // ============================================================
