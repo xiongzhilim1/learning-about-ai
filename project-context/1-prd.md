@@ -1,6 +1,6 @@
 # Phase 1: Atlas PRD, AI volume
 
-Status: pending
+Status: approved (2026-12-20)
 Agent: product-manager · Date: 2026-12-20 · Covers ARCH-001 to ARCH-006
 
 ## 1. Who it is for
@@ -46,9 +46,9 @@ A short answer to each is enough, and "skip" is fine. Skipped items stay hidden 
 5. Where have you used AI in the software development life cycle? One line per stage is enough.
 6. Are the six plate comparisons your own view, and should any be changed or removed?
 
-## 5. Good and complete enough for Vercel (proposal)
+## 5. Good and complete enough for Vercel
 
-The user confirms or edits this list. Meeting it does not authorise a deployment, which still needs the user's explicit yes.
+Accepted with the plan on 2026-12-20. Meeting it does not authorise a deployment, which still needs the user's explicit yes.
 
 - [ ] Every acceptance criterion passes QA, and no serious defect is open.
 - [ ] The slider has at least two real dates.
@@ -62,9 +62,9 @@ The other volumes, 3D, drawing the suggested plates, links from parts to courses
 
 ## 7. Open questions
 
-1. Does the Vercel list in section 5 match your bar?
-2. Should the index name Payments, Ads and Life as "not yet open", or show AI alone? Recommended: name them, because they show where the Atlas is going.
-3. The six questions in section 4. The build can start without those answers.
+Settled with the plan's approval on 2026-12-20: the list in section 5 stands, and the index names Payments, Ads and Life as "not yet open".
+
+Still open: the six questions in section 4. The build can start without those answers.
 
 ## Sources
 
