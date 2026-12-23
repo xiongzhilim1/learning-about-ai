@@ -88,3 +88,8 @@ This says where each one is met and what I saw. It is not a QA verdict.
 1. Are the three links I inferred right?
 2. Should the list of plates by shape stay under the map?
 3. Where should visitors enter the Atlas from?
+
+
+## Content update (2026-12-23)
+
+The AI volume's plates, shapes, links and slider dates now come from the owner's notes (D-030), replacing the sandbox drafts. The map gains Skills, Sub-agents and Runtime, and Memory sits in the harness and feeds the context window. QA should check the new parts and the five dated stops.

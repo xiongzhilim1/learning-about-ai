@@ -18,17 +18,6 @@ const glyphs: Record<ShapeId, ReactNode> = {
       <path className="stroke-primary" strokeDasharray="3 4" d="M78 31H162M78 58H162" />
     </>
   ),
-  "inheriting-layers": (
-    <>
-      <path className="fill-foreground" d="M8 14h76v16H8z" />
-      <g className="stroke-foreground">
-        <path d="M16 40h60v16H16zM46 30v10M46 56v10" />
-        <path strokeDasharray="2 3" d="M24 66h44v16H24z" />
-        <path d="M196 12L232 84H160ZM178 48H214M169 66H223" />
-      </g>
-      <path className="stroke-primary" strokeDasharray="3 4" d="M84 22L188 30M76 48L178 56M68 74L168 76" />
-    </>
-  ),
   handover: (
     <>
       <g className="stroke-foreground">
@@ -42,6 +31,45 @@ const glyphs: Record<ShapeId, ReactNode> = {
         <circle cx="192" cy="48" r="5" />
         <path strokeDasharray="3 4" d="M57 42Q124 4 192 42" />
       </g>
+    </>
+  ),
+  "measure-not-thing": (
+    <>
+      <g className="stroke-foreground">
+        <circle cx="46" cy="48" r="30" />
+        <circle cx="46" cy="48" r="16" />
+        <path d="M168 20h56v56h-56z" />
+      </g>
+      <circle className="fill-foreground" cx="46" cy="48" r="5" />
+      <path className="fill-foreground" d="M180 56h10v12h-10zM196 44h10v24h-10z" />
+      <path className="stroke-primary" strokeDasharray="3 4" d="M51 48H168M196 30L212 30" />
+    </>
+  ),
+  "cheap-filter": (
+    <>
+      <g className="stroke-foreground">
+        <path d="M8 14H88L60 50V82H36V50Z" />
+        <path d="M160 30h72v36h-72z" />
+      </g>
+      <g className="fill-foreground">
+        <circle cx="24" cy="24" r="3" /><circle cx="40" cy="22" r="3" /><circle cx="58" cy="25" r="3" /><circle cx="72" cy="22" r="3" />
+        <circle cx="48" cy="66" r="4" />
+        <path d="M176 42h12v12h-12zM204 42h12v12h-12z" />
+      </g>
+      <path className="stroke-primary" strokeDasharray="3 4" d="M60 66H160" />
+    </>
+  ),
+  "rate-of-change": (
+    <>
+      <g className="stroke-foreground">
+        <circle cx="46" cy="48" r="32" />
+        <path d="M46 48V22M46 48L64 58" />
+        <circle cx="196" cy="48" r="32" />
+        <path d="M196 48V20" />
+      </g>
+      <circle className="fill-foreground" cx="46" cy="48" r="4" />
+      <circle className="fill-foreground" cx="196" cy="48" r="4" />
+      <path className="stroke-primary" strokeDasharray="3 4" d="M78 48H164" />
     </>
   ),
 };

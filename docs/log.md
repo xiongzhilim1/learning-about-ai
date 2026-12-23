@@ -197,3 +197,8 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 - Wrote `project-context/0-review.md`. Status pending; the PM phase waits on approval.
 - Committed `docs/research/top-personal-sites.md`.
 - PRD approved. Built the AI volume at `/atlas` (`client/src/atlas/`), the courses now say "Course", and the site metadata says Xiong Zhi Lim. Details in `project-context/2-build.md`, status pending. QA has not run.
+
+### 2026-12-23 — Atlas AI content grounded in the owner's notes
+
+- Replaced the drafted plates, shapes, links and dates with ones from the owner's notes (D-030). Previewed privately first; approved.
+- Build passes. Build approval (`2-build.md`) and QA are still pending.

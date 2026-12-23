@@ -1,8 +1,13 @@
 import type { Part, PartLink, Zone } from "../../types";
 
-// The AI map has no history yet, so everything belongs to one undated snapshot.
-// When real dates arrive, replace it with dated ones and set each `since`.
-export const snapshots = [{ id: "current" }] as const;
+// Dates from the owner's notes: when a note was written or a course shipped, which may be after the idea was learned.
+export const snapshots = [
+  { id: "may", date: "2026-05-19", title: "Prompts, context and retrieval" },
+  { id: "jun", date: "2026-06-01", title: "Memory, handoffs and the loop" },
+  { id: "jul", date: "2026-07-16", title: "The agent stack, layer by layer" },
+  { id: "sep", date: "2026-09-13", title: "Evals: rank, don't score" },
+  { id: "nov", date: "2026-11-14", title: "The checker is not the builder" },
+] as const;
 export type AiSnapshotId = (typeof snapshots)[number]["id"];
 
 export const zones: readonly Zone[] = [
@@ -15,6 +20,7 @@ export const zones: readonly Zone[] = [
 const records = [
   {
     id: "data",
+    note: "date not known yet",
     name: "Data",
     what: "The text, code and images a model learns from. Its quality sets the ceiling for everything after.",
     considerations: [
@@ -24,10 +30,11 @@ const records = [
     ],
     zone: "build",
     order: 1,
-    since: "current",
+    since: "may",
   },
   {
     id: "pre-training",
+    note: "date not known yet",
     name: "Pre-training",
     what: "The model reads a huge corpus and learns to predict the next token. This is where general knowledge and language come from.",
     considerations: [
@@ -37,10 +44,11 @@ const records = [
     ],
     zone: "build",
     order: 2,
-    since: "current",
+    since: "may",
   },
   {
     id: "post-training",
+    note: "date not known yet",
     name: "Post-training",
     what: "Turns a raw predictor into a useful assistant: supervised fine-tuning, reinforcement learning from human or AI feedback, and reasoning training.",
     considerations: [
@@ -50,7 +58,7 @@ const records = [
     ],
     zone: "build",
     order: 3,
-    since: "current",
+    since: "may",
   },
   {
     id: "model",
@@ -63,7 +71,7 @@ const records = [
     ],
     zone: "build",
     order: 4,
-    since: "current",
+    since: "may",
   },
   {
     id: "inference",
@@ -77,7 +85,7 @@ const records = [
     ],
     zone: "run",
     order: 1,
-    since: "current",
+    since: "may",
   },
   {
     id: "harness",
@@ -89,7 +97,7 @@ const records = [
     ],
     zone: "run",
     order: 2,
-    since: "current",
+    since: "may",
   },
   {
     id: "loop",
@@ -104,7 +112,7 @@ const records = [
     zone: "run",
     parent: "harness",
     order: 1,
-    since: "current",
+    since: "jun",
   },
   {
     id: "tools",
@@ -117,7 +125,7 @@ const records = [
     zone: "run",
     parent: "harness",
     order: 2,
-    since: "current",
+    since: "may",
   },
   {
     id: "permissions",
@@ -130,7 +138,7 @@ const records = [
     zone: "run",
     parent: "harness",
     order: 3,
-    since: "current",
+    since: "jul",
   },
   {
     id: "context-window",
@@ -145,7 +153,7 @@ const records = [
     zone: "run",
     parent: "harness",
     order: 4,
-    since: "current",
+    since: "may",
   },
   {
     id: "prompts",
@@ -158,21 +166,21 @@ const records = [
     zone: "run",
     parent: "context-window",
     order: 1,
-    since: "current",
+    since: "may",
   },
   {
     id: "memory",
     name: "Memory",
-    what: "What persists between sessions: notes, files and indexes the harness loads back into context.",
+    what: "Files on disk that persist between runs. It reaches the model only when the harness loads it back into the context window.",
     considerations: [
       "Keep the always-loaded part small",
       "Stale memory misleads",
       "Who can read whose memory",
     ],
     zone: "run",
-    parent: "context-window",
-    order: 2,
-    since: "current",
+    parent: "harness",
+    order: 5,
+    since: "jun",
   },
   {
     id: "retrieval",
@@ -187,7 +195,7 @@ const records = [
     zone: "run",
     parent: "context-window",
     order: 3,
-    since: "current",
+    since: "may",
   },
   {
     id: "tool-results",
@@ -200,7 +208,7 @@ const records = [
     zone: "run",
     parent: "context-window",
     order: 4,
-    since: "current",
+    since: "jul",
   },
   {
     id: "model-benchmarks",
@@ -213,33 +221,91 @@ const records = [
     ],
     zone: "evals",
     order: 1,
-    since: "current",
+    since: "jun",
   },
   {
     id: "evals",
     name: "Evals",
     note: "across every part",
-    what: "How you know any part works: benchmarks for the model, task tests for the agent, checks for each change.",
+    what: "The gate: an agent cannot improve without a stopping rule, and evals are that rule. Binary checks beat scores.",
     considerations: [
       "Measure the task you care about, not a proxy",
       "Run them on every change",
     ],
     zone: "evals",
     order: 2,
-    since: "current",
+    since: "jul",
+    until: "sep",
+  },
+  {
+    id: "evals",
+    name: "Evals",
+    note: "across every part",
+    what: "Rank, don’t score. Absolute scores drift between runs; ranking against reference examples holds steady.",
+    considerations: [
+      "Measure the task you care about, not a proxy",
+      "Run them on every change",
+    ],
+    zone: "evals",
+    order: 2,
+    since: "sep",
+    until: "nov",
+  },
+  {
+    id: "evals",
+    name: "Evals",
+    note: "across every part",
+    what: "Only a verdict from an agent that did not write the work counts. And the test is not “is it running” but “did it change what I did”.",
+    considerations: [
+      "Measure the task you care about, not a proxy",
+      "Run them on every change",
+    ],
+    zone: "evals",
+    order: 2,
+    since: "nov",
   },
   {
     id: "task-evals",
     name: "Task-specific evals",
     note: "near the product",
-    what: "Tests built from your own task and data: does this agent, with this prompt and these tools, do the job you need?",
+    what: "Tests built from your own task and data. They grade the whole run, layer by layer: model, harness, context and runtime.",
     considerations: [
       "Start with 20 real examples, not 2,000 synthetic ones",
       "Rerun on every prompt or tool change",
     ],
     zone: "evals",
     order: 3,
-    since: "current",
+    since: "jun",
+  },
+  {
+    id: "skills",
+    name: "Skills",
+    what: "Packaged instructions loaded into context on demand. Judgment written down once, so every run that uses it improves when it does.",
+    considerations: ["Keep each one small", "Rerun evals after every change"],
+    zone: "run",
+    parent: "harness",
+    order: 6,
+    since: "jul",
+  },
+  {
+    id: "sub-agents",
+    name: "Sub-agents",
+    what: "Fresh, disposable context windows that do messy work and hand back only the result.",
+    considerations: ["Protects the main context", "Good for search and checking"],
+    zone: "run",
+    parent: "harness",
+    order: 7,
+    since: "jul",
+  },
+  {
+    id: "runtime",
+    name: "Runtime",
+    note: "where tools actually run",
+    what: "The process, sandbox or machine that tool calls execute on. Same model and harness, different runtime, different outcome.",
+    considerations: ["“Works on my laptop” is a runtime statement", "Sandboxing cuts the riskiest leg"],
+    zone: "run",
+    order: 3,
+    since: "jul",
   },
 ] as const satisfies readonly Part<string, AiSnapshotId>[];
 
@@ -248,12 +314,15 @@ export type AiPartId = (typeof records)[number]["id"];
 export const parts: readonly Part<AiPartId, AiSnapshotId>[] = records;
 
 export const links: readonly PartLink<AiPartId, AiSnapshotId>[] = [
-  { from: "data", to: "pre-training", kind: "feeds", since: "current" },
-  { from: "pre-training", to: "post-training", kind: "feeds", since: "current" },
-  { from: "post-training", to: "model", kind: "feeds", since: "current" },
-  { from: "model", to: "inference", kind: "feeds", since: "current" },
-  { from: "inference", to: "harness", kind: "exchanges", since: "current" },
-  { from: "tools", to: "tool-results", kind: "feeds", since: "current" },
-  { from: "model-benchmarks", to: "model", kind: "spans", since: "current" },
-  { from: "task-evals", to: "harness", kind: "spans", since: "current" },
+  { from: "data", to: "pre-training", kind: "feeds", since: "may" },
+  { from: "pre-training", to: "post-training", kind: "feeds", since: "may" },
+  { from: "post-training", to: "model", kind: "feeds", since: "may" },
+  { from: "model", to: "inference", kind: "feeds", since: "may" },
+  { from: "inference", to: "harness", kind: "exchanges", since: "may" },
+  { from: "context-window", to: "inference", kind: "feeds", since: "may" },
+  { from: "memory", to: "context-window", kind: "feeds", since: "jun" },
+  { from: "tools", to: "tool-results", kind: "feeds", since: "jul" },
+  { from: "tools", to: "runtime", kind: "exchanges", since: "jul" },
+  { from: "model-benchmarks", to: "model", kind: "spans", since: "jun" },
+  { from: "task-evals", to: "harness", kind: "spans", since: "jun" },
 ];

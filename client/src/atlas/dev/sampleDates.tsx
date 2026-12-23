@@ -17,6 +17,7 @@ const joined: Record<string, S> = {
   harness: "s2", loop: "s2", tools: "s2", memory: "s2",
   data: "s3", "pre-training": "s3", "post-training": "s3", permissions: "s3", "tool-results": "s3", evals: "s3",
   retrieval: "s4", "model-benchmarks": "s4", "task-evals": "s4",
+  skills: "s3", "sub-agents": "s3", runtime: "s3",
 };
 const latest = (...ids: string[]) => ids.map((id) => joined[id]).sort().at(-1)!;
 

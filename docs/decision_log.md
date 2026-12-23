@@ -209,3 +209,10 @@ Format: **Decision** / **Why** / **Alternatives considered** / **Sean's call**
 - **Why**: The build can be reviewed without changing the live site.
 - **Alternatives**: Replace the home page now; preview on every push
 - **Sean's call**: Approved
+
+## D-030: Atlas AI content comes from the owner's notes
+- **Date**: 2026-12-23
+- **Decision**: Plates, shapes, links and slider dates in the AI volume are taken from the owner's own notes, replacing the drafts Claude wrote for the sandbox. Eight drawn plates, five shapes, five dated stops (May to Nov 2026). Memory moves out of the context window and feeds it; Skills, Sub-agents and Runtime join the map. Provenance per plate is kept in a comment in `plates.ts`, not on the page. Undrawn ideas with nothing behind them in the notes stay, marked draft in code.
+- **Why**: The user asked where the drafts came from and wanted the map to reflect their own thinking.
+- **Alternatives**: Keep the drafts; show provenance labels on the page (used in the private preview only)
+- **Sean's call**: Reviewed a private preview, then approved putting it in the code (2026-12-23). The 2D map with a time slider stays.
