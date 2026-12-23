@@ -1,6 +1,6 @@
 # Atlas rebuild: the agent sequence
 
-Six agents take the Atlas from review to a live preview. Each writes one handoff document, and the next may not start until the user approves it. The idea is borrowed from [AAMAD](https://github.com/synaptic-ai-consulting/AAMAD), cut down for a static personal site.
+Six agents, one of them twice, take the Atlas from review to a live preview. Each writes one handoff document, and the next may not start until the user approves it. The idea is borrowed from [AAMAD](https://github.com/synaptic-ai-consulting/AAMAD), cut down for a static personal site.
 
 **The Atlas:** volumes (AI first; Payments, Ads and Life later), a map per volume drawn from data, plates that pair an idea with its twin in another field and link across volumes, and a time slider showing how the map grew. Visual reference: [the sandbox](https://claude.ai/artifact/Y3vA512mopd9fDCmGzjwM6).
 
@@ -9,8 +9,9 @@ Six agents take the Atlas from review to a live preview. Each writes one handoff
 | 0 Review | `architect` | `project-context/0-review.md` | the user asks |
 | 1 Define | `product-manager` | `project-context/1-prd.md` | 0 is approved |
 | 2 Build | `designer-frontend` | `project-context/2-build.md` and code | 1 is approved |
+| 2a Short SAD | `architect` | `project-context/2a-sad.md` | 2 is written (runs alongside 2b) |
 | 2b Design review | `ui-ux-designer` | `project-context/2b-design.md` and mockups | 2 is written, before it is approved |
-| 3 Check | `qa` | `project-context/3-qa.md` | 2 and 2b are approved, and accepted design changes are built |
+| 3 Check | `qa` | `project-context/3-qa.md` | 2, 2a and 2b are approved, and accepted design changes are built |
 | 4 Deliver | `devops` | `project-context/4-deploy.md` | 3 is approved |
 
 To run one, say for example "use the product-manager agent".

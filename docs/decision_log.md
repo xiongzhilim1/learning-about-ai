@@ -219,7 +219,7 @@ Format: **Decision** / **Why** / **Alternatives considered** / **Sean's call**
 
 ## D-031: A UI/UX design review joins the Atlas sequence; QA stays light
 - **Date**: 2026-12-23
-- **Decision**: New `ui-ux-designer` agent (phase 2b). It reviews the built Atlas before the build is approved and shows each proposal as a before-and-after picture on one comparison sheet. QA is trimmed to what a visitor sees and does. The architecture review stays the short `0-review.md`; there is no separate SAD.
+- **Decision**: New `ui-ux-designer` agent (phase 2b). It reviews the built Atlas before the build is approved and shows each proposal as a before-and-after picture on one comparison sheet. QA is trimmed to what a visitor sees and does. A short SAD (`2a-sad.md`, one to two pages, written by the architect) describes the Atlas as built and how further volumes fit in.
 - **Why**: The Atlas is a static frontend with little integration risk, so design quality is the bigger risk. The user decides by looking, not reading.
 - **Alternatives**: Keep design inside `designer-frontend` (the builder grading its own design); a full AAMAD-style SAD and QA
 - **Sean's call**: Asked for it (2026-12-23)
