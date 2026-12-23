@@ -75,3 +75,18 @@ Still open: the six questions in section 4. The build can start without those an
 - The audience is a guess: it is the portfolio's lead audience in `CONTEXT.md`, applied to the Atlas.
 - The 17 parts and six plates are draft content until the user confirms them. The sandbox dates (March, June, October and December 2026) are guesses and are not used as history.
 - Links between volumes cannot be checked in a browser until a second volume exists.
+
+## Scope update (2026-12-23)
+
+Status: approved (2026-12-23), from the owner's request for the redesign including C.
+Agent: product-manager
+
+The redesign adds to scope, built in this order, each as its own commit:
+1. The five safer changes in `2b-design.md` (first screen, twins on the map, phone sheet fix, phone lines, small map on each plate).
+2. Bold A as the public map: the machine as one numbered atlas plate with the twins in a margin key and the dates as layers. The flat box map stays as a second view, and is the default on phones if A cannot fit.
+3. Bold B: plates grouped by shape as a specimen sheet.
+4. Bold C: the Atlas as the home page (`/`), with AI as the lit volume and Payments, Ads and Life shown as not yet open. This replaces "a new home page" in section 6. Courses and the old About content stay reachable from the menu and footer, as the mockup shows; their future is still the owner's call. C is the last commit so it can be dropped on its own.
+
+Acceptance: each step keeps every existing `AC-*` passing, works by keyboard and at 390px, and is shown to the owner as screenshots before QA.
+
+Still out of scope: the private learning map (parked in `docs/todo.md`), other volumes' content, and any deployment.
