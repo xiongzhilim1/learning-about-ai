@@ -4,6 +4,17 @@ Persistent backlog for the project. Checked items stay for history. Organized by
 
 ---
 
+## Atlas: next iteration
+
+- [ ] Private learning map (whiteboard) on the owner's Mac, plus an approval list before anything reaches the public map. Parked 2026-12-23 to do the redesign first. Seed data exists in `~/atlas-private/` (outside the repo). Before building, run the personas in order (Product Manager, then UI/UX designer as pictures, then Architect), with the owner's OK between steps.
+  - PM questions still to answer, with suggested answers:
+    1. How often will you add to it? A few times a week, a few minutes each time, after reading or a course.
+    2. How does it grow? Both ways: zoom into a part to split it finer (solutions architect), or add an outer ring you can show or hide (Claude sales).
+    3. Who adds what? The owner edits by hand (add, move, connect, reconnect, rename, delete); what Claude adds is marked as Claude's until accepted.
+    4. What can go public? Only parts, links and twins approved one by one. Notes, positions and unapproved rings stay private.
+    5. Where is it used? Mac only for now, phone later.
+- [ ] Bold option C (the Atlas as the home page) and the whole-site revamp: undecided.
+
 ## Ship-blocking
 
 - [x] Add per-page `<title>` tags (#3 from audit)

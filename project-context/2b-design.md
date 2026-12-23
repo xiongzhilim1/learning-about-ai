@@ -1,6 +1,6 @@
 # Phase 2b: Atlas design review, AI volume
 
-Status: pending
+Status: approved in part (2026-12-23): safer changes 1 to 5, bold A as the public map with the flat map kept as a second view, then bold B. Bold C and the home page are undecided.
 Agent: ui-ux-designer · Date: 2026-12-23 · Reviews the build in `2-build.md` (pending), commit f537f39 on `claude/project-thread-c5d0es`
 
 ## Comparison sheets
