@@ -6,7 +6,7 @@ import Label from "../components/Label";
 import Machine from "../components/Machine";
 import Notice from "../components/Notice";
 import PartPanel from "../components/PartPanel";
-import PlatesByShape from "../components/PlatesByShape";
+import Specimens from "../components/Specimens";
 import Timeline from "../components/Timeline";
 import { changesAt, viewAt } from "../history";
 import type { Volume } from "../types";
@@ -100,7 +100,7 @@ export default function MapPage({ volume }: { volume: Volume }) {
         </>
       )}
 
-      <PlatesByShape view={view} plateHref={plateHref} />
+      <Specimens volume={volume} view={view} plateHref={plateHref} />
     </>
   );
 }

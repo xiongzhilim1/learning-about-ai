@@ -223,3 +223,10 @@ Format: **Decision** / **Why** / **Alternatives considered** / **Sean's call**
 - **Why**: The Atlas is a static frontend with little integration risk, so design quality is the bigger risk. The user decides by looking, not reading.
 - **Alternatives**: Keep design inside `designer-frontend` (the builder grading its own design); a full AAMAD-style SAD and QA
 - **Sean's call**: Asked for it (2026-12-23)
+
+## D-032: The atlas plate is laid out by rule, and phones open on the flat map
+- **Date**: 2026-12-24
+- **Decision**: Bold A places every figure from zone, parent and order (zones stacked, roots in a row, a part with children drawn as a cell with its cells in the middle and the rest on a ring). No part has hand-placed coordinates. Phones open on the flat map; the plate is one tap away and stacks there.
+- **Why**: Hand-placed coordinates would break for other dates and other volumes. At 390px the drawing shrinks to about 40 percent and its numbers cannot be read, so the flat map stays the phone default, as the scope update allows.
+- **Alternatives**: Hand-placed positions per part (closer to the mockup, but per date and per volume); a separate phone drawing (not designed yet)
+- **Sean's call**: Not yet asked; shown as screenshots for review

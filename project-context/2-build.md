@@ -118,3 +118,50 @@ Builds what `2b-design.md` approved in part: safer changes 1 to 5, then bold A, 
 - **Second view.** "Atlas plate" and "Flat map" buttons switch views and add `?view=plate` or `?view=flat` to the link. Wide screens open on the plate. Phones open on the flat map, because at 390px the drawing is too small to read; the plate is still offered and stacks drawing, key and strata.
 - **Tokens.** New `--font-atlas-serif` (Fraunces, already loaded) for figure numbers, the key's twins and the caption. The grid and hatching are drawn from `--border`.
 - **Files.** New `plateLayout.ts`, `components/AtlasPlate.tsx`, `components/Strata.tsx`. Changed `MapPage.tsx`, `PartPanel.tsx` (a `float` option), `Machine.tsx` (`tally` is shared), `useMapUrl.ts` (`view`), `tokens.css`, `atlas.css`.
+
+### Step 3: plates as specimens
+
+- **Specimen sheet.** Under the map, in both views, the drawn plates sit on the dark field inside a paler margin (`bg-card` around `bg-background`, so no new colour). Each is its Roman numeral, its shape drawing, "Title ≈ Twin" and its fields, and the whole specimen is a link to the plate. Plates are grouped under the shape they share, with pairs first so that two plates of one shape sit side by side. A plate without a shape would go under "No shape yet".
+- **Counts from data.** The header names the plate range ("Plates I to VIII") and the caption counts plates and shapes at the chosen date, for example "Eight plates, five shapes." at Nov and "One plate, one shape." at May.
+- **Phone.** Two specimens to a row; groups of one sit side by side. No sideways scroll at 390.
+- **Files.** New `components/Specimens.tsx`; `components/PlatesByShape.tsx` removed, since nothing else used it; `MapPage.tsx`.
+
+### Acceptance criteria after steps 1 to 3
+
+Where each `AC-*` is met now, and what I saw. Not a QA verdict.
+
+| ID | Where it is met | What I checked |
+|---|---|---|
+| AC-01 | `VolumeIndex.tsx`, unchanged | `/atlas` loads, AI opens its map. |
+| AC-02 | `AtlasPlate.tsx` and `plateLayout.ts`, `Machine.tsx` | All 20 parts (the content update added three to the PRD's 17) as figures and in the key, under their zone, in both views. No sideways scroll at 1280 or 390. |
+| AC-03 | `PartPanel.tsx` | Opened from the key by keyboard; on phones, all 20 sheets at three dates with no overlap. |
+| AC-04 | `MapPage.tsx`, `tally` in `Machine.tsx` | The lens still lights figures or boxes, and the pressed lens is filled yellow. The view buttons are a separate group. |
+| AC-05 | `Specimens.tsx`, `PlatePage.tsx` | All eight plates open from the specimen sheet and from part panels. |
+| AC-06 | `PlatePage.tsx` | Unchanged. |
+| AC-07 | `Strata.tsx`, `Timeline.tsx` | Moving through the strata changes figures, lines, key, totals and the change sentence together, at all five dates. |
+| AC-08 | `useMapUrl.ts` | Date, lens, part and view stay in the link after reload. A drag across the strata adds one history entry, and Back undoes it. |
+| AC-09 | `Strata.tsx`, `Timeline.tsx` | An undated volume shows one layer and "The history is still to come." Not seen on screen, since AI is dated and the sample-dates view runs only on the dev server. |
+| AC-10 | `dev/sampleDates.tsx` | Not rechecked. |
+| AC-11 | `tokens.css`, `atlas.css` | Dark edge to edge on every Atlas page checked. |
+| AC-12 | unchanged | Course pages load. |
+| AC-13 | native buttons and links, `Strata.tsx` | Tab reaches the view and lens buttons, every key entry, the strata (arrow keys, Home, End) and every specimen. Escape returns focus to the key. No console errors. With reduced motion, transitions are 0s. |
+
+### New placeholder wording, for the owner to rewrite
+
+- "Lines show only for the part you open." (from the design review's mockup)
+- "All 3 changes" (the fold under the change sentence), and the sentence patterns "Since Sep 2026: Evals reworded." and "Nothing changed since May 2026."
+- "+2 more plates" on a box, "≈ Sleep, +2" in the key
+- On an open box on phones: "→ feeds Context window", with "fed by", "exchanges with", "tests" and "tested by"
+- On a plate: "Memory sits in the harness, under Run time.", "Memory is not on the map at this date." and "Open Memory on the map →"
+- "Atlas plate" and "Flat map"
+- "Fig. 1 to 20 · the machine", "As of Nov 2026", "Strata · how it grew"
+- "Fig. 1 to 20. Yellow figures carry a drawn plate, and the key names each twin.", with "Yellow figures are used by at least one project." and "Yellow figures appear in at least one use of AI in the software life cycle." for the other lenses
+- "→ feeds · ⇄ back and forth · ⇢ dashed, an eval tests it"
+- "Specimens: the plates by shape", "Specimens. Eight plates, five shapes. Where a shape appears twice, two fields share it.", "No two plates share a shape yet." and "No shape yet"
+
+### Left out or not checked
+
+- The plate view on phones is offered but small: the drawing scales to about 40 percent, so the key carries the reading. A phone layout of its own was not drawn.
+- At 1280 by 900 the last four rows of the key fall just below the first screen; the drawing and strata fit.
+- The strata and the flat map's slider are separate controls; the flat view keeps the step 1 strip.
+- Screen-reader output was not listened to; it was read from the roles and labels in the markup.

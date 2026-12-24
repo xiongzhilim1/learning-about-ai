@@ -203,7 +203,8 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 - Replaced the drafted plates, shapes, links and dates with ones from the owner's notes (D-030). Previewed privately first; approved.
 - Build passes. Build approval (`2-build.md`) and QA are still pending.
 
-### 2026-12-24 — Atlas redesign, steps 1 and 2
+### 2026-12-24 — Atlas redesign, steps 1 to 3
 
 - Step 1, the five safer changes from `2b-design.md`: slim slider strip, twins on the map, phone sheet scrolls (checked for all 20 parts), phone lines only for the open part, a small map on each plate. The console 404 was `/favicon.ico`; an empty icon link stops it.
 - Step 2, bold A: the map as one numbered atlas plate laid out from zone, parent and order, with a margin key and strata as the time slider. The flat map stays behind `?view=flat` and is the default on phones.
+- Step 3, bold B: the plates under the map became a specimen sheet grouped by shape, replacing the plain list.
