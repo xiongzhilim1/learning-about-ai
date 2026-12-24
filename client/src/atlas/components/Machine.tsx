@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { count, platesFor, type Changes, type View } from "../history";
+import { count, linkGlyph, partName, platesFor, type Changes, type View } from "../history";
 import type { Part, Volume } from "../types";
 import type { Lens } from "../useMapUrl";
 import Label from "./Label";
@@ -31,22 +31,32 @@ export default function Machine({ volume, view, changes, lens, selected, onSelec
   const isChanged = (id: string) => changes.changed.some((c) => c.kind === "parts" && c.id === id);
 
   function tally(p: Part) {
-    if (!here.has(p.id)) return { lit: false, text: "not yet" };
+    if (!here.has(p.id)) return { lit: false, text: "not yet", twin: undefined };
     if (lens !== "plates") {
       const n = view[lens].filter((e) => e.parts.some((ref) => ref === `${volume.id}/${p.id}`)).length;
-      return { lit: n > 0, text: n ? count(n, units[lens]) : "none yet" };
+      return { lit: n > 0, text: n ? count(n, units[lens]) : "none yet", twin: undefined };
     }
+    // A drawn plate names its twin on the box. Ideas stay a quiet count.
     const plates = platesFor(volume, view, p.id);
-    const n = plates.filter((x) => x.status === "drawn").length;
-    const ideas = plates.length - n;
-    const text = [n && count(n, units.plates), ideas && count(ideas, "idea")].filter(Boolean).join(" · ");
-    return { lit: n > 0, text: text || "none yet" };
+    const drawnPlates = plates.filter((x) => x.status === "drawn");
+    if (drawnPlates.length) {
+      const more = drawnPlates.length - 1;
+      return { lit: true, text: more ? `+${count(more, "more plate", "more plates")}` : "", twin: drawnPlates[0].twin };
+    }
+    return { lit: false, text: plates.length ? count(plates.length, "idea") : "none yet", twin: undefined };
   }
+
+  // Words for the open part's links, shown on phones where only its lines are drawn.
+  const verbs = { feeds: ["feeds", "fed by"], exchanges: ["exchanges with", "exchanges with"], spans: ["tests", "tested by"] } as const;
+  const linkWords = (id: string) =>
+    view.links
+      .filter((l) => l.from === id || l.to === id)
+      .map((l) => `${linkGlyph[l.kind]} ${verbs[l.kind][l.from === id ? 0 : 1]} ${partName(volume, view, l.from === id ? l.to : l.from)}`);
 
   function renderPart(p: Part, depth: number) {
     const children = drawn.filter((c) => c.parent === p.id);
     const present = here.has(p.id);
-    const { lit, text } = tally(p);
+    const { lit, text, twin } = tally(p);
     const mark = isNew(p.id) ? "New" : isChanged(p.id) ? "Changed" : null;
     const open = selected === p.id;
 
@@ -69,10 +79,18 @@ export default function Machine({ volume, view, changes, lens, selected, onSelec
       >
         <span className={children.length ? "font-atlas-mono text-[13px] uppercase tracking-[0.08em]" : "text-[17px] leading-tight"}>{p.name}</span>
         {p.note && <span className="text-[13px] leading-snug text-muted-foreground">{p.note}</span>}
-        <span className={cn("font-atlas-mono text-xs", lit ? "text-primary" : "text-muted-foreground")}>
-          {mark && <span className="mr-2 bg-primary px-1 text-primary-foreground">{mark}</span>}
-          <span className="inline-block">{text}</span>
-        </span>
+        {twin && <span className="text-[14px] leading-snug text-primary">≈ {twin}</span>}
+        {(text || mark) && (
+          <span className={cn("font-atlas-mono text-xs", lit && !twin ? "text-primary" : "text-muted-foreground")}>
+            {mark && <span className="mr-2 bg-primary px-1 text-primary-foreground">{mark}</span>}
+            <span className="inline-block">{text}</span>
+          </span>
+        )}
+        {open && present && (
+          <span className="flex flex-col font-atlas-mono text-[11px] leading-snug text-primary md:hidden">
+            {linkWords(p.id).map((w) => <span key={w}>{w}</span>)}
+          </span>
+        )}
       </button>
     );
 

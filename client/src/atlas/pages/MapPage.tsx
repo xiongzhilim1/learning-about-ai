@@ -38,13 +38,10 @@ export default function MapPage({ volume }: { volume: Volume }) {
   return (
     <>
       <Notice text={volume.notice} />
-      <section className="flex flex-wrap items-end justify-between gap-6">
-        <div className="flex max-w-[720px] flex-col gap-3">
+      <section className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="flex flex-col gap-2">
           <Label className="text-primary">Vol. {volume.numeral} · {volume.name} · The machine</Label>
-          <h1 className="text-[clamp(2.25rem,5vw,4rem)] leading-[1.02]">{volume.headline}</h1>
-          <p className="text-[17px] leading-relaxed text-secondary-foreground">
-            Open any part. Each one carries the plates that explain it. Switch the lens to see which projects, and which software practices, touch which parts.
-          </p>
+          <h1 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.08]">{volume.headline}</h1>
         </div>
         <div className="flex flex-col gap-2">
           <div role="group" aria-label="Lens" className="flex flex-wrap gap-2">
@@ -66,6 +63,7 @@ export default function MapPage({ volume }: { volume: Volume }) {
 
       <Timeline volume={volume} t={t} view={view} changes={changes} onMove={(at, replace) => go({ at }, replace)} />
 
+      <p className="-mb-4 text-sm text-muted-foreground md:hidden sm:-mb-6">Lines show only for the part you open.</p>
       <div className={cn("grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]", part && "max-lg:pb-[58dvh]")}>
         <Machine volume={volume} view={view} changes={changes} lens={lens} selected={part} onSelect={(id) => (id === part ? close() : go({ part: id }))} />
         <PartPanel volume={volume} t={t} view={view} id={part} plateHref={plateHref} onSelect={(id) => go({ part: id })} onClose={close} />

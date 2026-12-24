@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { linkId, type Changes } from "../history";
 import type { PartLink, Zone } from "../types";
+import { NARROW, useMedia } from "../useMedia";
 
 type Box = { left: number; right: number; top: number; bottom: number };
 const mid = (a: number, b: number) => (a + b) / 2;
@@ -73,6 +74,9 @@ export default function LinkLines({ links, changes, selected, zones }: Props) {
     // `ids` stands in for `links`, which is a new array on every render.
   }, [ids, zones]);
 
+  // When the boxes stack on a phone, only the open part's lines can be drawn without crossing labels.
+  const narrow = useMedia(NARROW);
+  const shown = narrow ? links.filter((l) => selected && (l.from === selected || l.to === selected)) : links;
   const fresh = new Set([...changes.added, ...changes.changed].filter((c) => c.kind === "links").map((c) => c.id));
 
   return (
@@ -82,7 +86,7 @@ export default function LinkLines({ links, changes, selected, zones }: Props) {
           <path d="M1 1L8 4L1 7" fill="none" className={id === "lit" ? "stroke-primary" : "stroke-muted-foreground"} />
         </marker>
       ))}
-      {links.map((l) => {
+      {shown.map((l) => {
         const d = paths[linkId(l)];
         if (!d) return null;
         const lit = l.from === selected || l.to === selected || fresh.has(linkId(l));

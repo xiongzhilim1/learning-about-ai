@@ -66,7 +66,7 @@ export default function PartPanel({ volume, t, view, id, plateHref, onSelect, on
       ref={panel}
       id="part-panel"
       aria-label="Part details"
-      className="flex flex-col gap-5 border bg-background p-5 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:max-h-[58dvh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-x-0 max-lg:border-b-0 max-lg:border-primary sm:p-6 lg:sticky lg:top-6"
+      className="flex flex-col gap-5 border bg-background p-5 *:shrink-0 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:max-h-[58dvh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-x-0 max-lg:border-b-0 max-lg:border-primary sm:p-6 lg:sticky lg:top-6"
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4">

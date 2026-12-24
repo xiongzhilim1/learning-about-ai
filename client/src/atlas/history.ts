@@ -75,3 +75,33 @@ const month = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", t
 export const dateLabel = (s: Snapshot) => (s.date ? month.format(new Date(s.date)) : "Current map");
 
 export const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+const list = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+const nouns = { parts: "part", links: "link", plates: "plate", projects: "project", practices: "practice" } as const;
+
+/** One sentence on what changed. Names the changes when there are few, and counts them by kind when there are many. */
+export function changeSentence(changes: Changes, since: string) {
+  const all = [...changes.added, ...changes.changed, ...changes.removed];
+  if (all.length === 0) return `Nothing changed since ${since}.`;
+  const say = (verb: string, items: Change[]) => {
+    if (items.length === 0) return null;
+    if (all.length <= 3) return `${verb} ${list(items.map((c) => c.label.replace(": ", " ")))}`;
+    const byKind = (Object.keys(nouns) as Kind[])
+      .map((k) => {
+        const these = items.filter((c) => c.kind === k);
+        // Ideas are plates that are not drawn yet, so they are counted as ideas.
+        if (k === "plates") {
+          const ideas = these.filter((c) => c.label.endsWith("(idea)")).length;
+          return [ideas && count(ideas, "idea"), these.length - ideas && count(these.length - ideas, "plate")].filter(Boolean).join(" and ");
+        }
+        return these.length ? count(these.length, nouns[k]) : "";
+      })
+      .filter(Boolean);
+    return `${verb} ${list(byKind)}`;
+  };
+  const clauses = [say("added", changes.added), say(all.length <= 3 ? "" : "changed", changes.changed), say("removed", changes.removed)]
+    .filter(Boolean)
+    .map((c) => c!.trim());
+  const text = clauses.join("; ");
+  return `Since ${since}: ${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
+}

@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { useTitle } from "@/lib/useTitle";
 import Label from "../components/Label";
+import MiniMachine from "../components/MiniMachine";
 import Notice from "../components/Notice";
 import ShapeGlyph from "../components/ShapeGlyph";
 import { dateLabel, partName, viewAt } from "../history";
@@ -42,8 +43,16 @@ export default function PlatePage({ volume, id }: { volume: Volume; id: string }
   const parts = plate.parts.map((ref) => {
     const [volumeId, partId] = ref.split("/");
     const home = library.find((v) => v.volume.id === volumeId)!;
-    return { ref, name: partName(home.volume, home.view, partId), href: home.mapHref(partId) };
+    const part = home.view.parts.find((p) => p.id === partId);
+    const parent = part?.parent && home.view.parts.find((p) => p.id === part.parent)?.name;
+    const zone = part && home.volume.zones.find((z) => z.id === part.zone)?.name;
+    const name = partName(home.volume, home.view, partId);
+    // "Memory sits in the harness, under Run time."
+    const the = (n: string) => (n.startsWith("The ") ? `the ${n.slice(4)}` : `the ${n.charAt(0).toLowerCase()}${n.slice(1)}`);
+    const where = !zone ? `${name} is not on the map at this date.` : parent ? `${name} sits in ${the(parent)}, under ${zone}.` : `${name} sits under ${zone}.`;
+    return { ref, home: volumeId, partId, name, where, href: home.mapHref(partId) };
   });
+  const here = parts.filter((p) => p.home === volume.id);
 
   const link = "flex min-h-11 items-center border border-border px-4 py-2 transition-colors hover:border-primary";
   const cell = "flex min-w-0 flex-col gap-1 border border-foreground px-2.5 py-3 sm:px-[18px] sm:py-4";
@@ -102,10 +111,20 @@ export default function PlatePage({ volume, id }: { volume: Volume; id: string }
               ))}
             </section>
           )}
-          <section aria-labelledby="where" className="flex flex-col items-start gap-3">
+          <section aria-labelledby="where" className="flex flex-col gap-3">
             <Label as="h2" id="where">Where it sits on the map</Label>
+            {here.length > 0 && (
+              <Link href={here[0].href} aria-label={`Open ${here[0].name} on the map`} className="block border border-border p-3 transition-colors hover:border-primary">
+                <MiniMachine volume={volume} view={view} lit={new Set(here.map((p) => p.partId))} />
+              </Link>
+            )}
             {parts.map((p) => (
-              <Link key={p.ref} href={p.href} className={link}>{p.name}</Link>
+              <p key={p.ref} className="text-secondary-foreground">
+                {p.where}{" "}
+                <Link href={p.href} className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline">
+                  Open {p.name} on the map →
+                </Link>
+              </p>
             ))}
           </section>
         </div>
