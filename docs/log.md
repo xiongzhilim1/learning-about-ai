@@ -213,3 +213,9 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 ### 2026-12-24 — Atlas QA round 1 fixes
 
 - Fixed D-1 (sample dates kept all three Evals versions live), D-2, D-3, D-5, D-6 and D-7 from `3-qa.md`. D-4 was already met by the link's `aria-label`; no change. Checked in Chrome at both widths; evidence in `.verify/evidence/qa-fixes/`. QA runs again next.
+
+### 2026-12-25: Atlas released to production
+
+- Light QA passed on round 2 (PASS+NOTES, `78b5c5f`). A private preview was checked, then the owner said yes to going live.
+- `main` fast-forwarded to the branch; production deploy `dpl_3oqqmhrB6v3H8Xmdr4pzDc7KxZ7R` at xiongzhilim.vercel.app. Live pages checked on desktop and phone.
+- Backlog: the private learning map, and bringing the cream-themed courses and About page into the Atlas look.

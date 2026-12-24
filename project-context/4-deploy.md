@@ -1,6 +1,6 @@
 # Phase 4: Atlas deploy, AI volume
 
-Status: pending
+Status: approved (2026-12-24), released to production 2026-12-25
 Agent: devops · Date: 2026-12-24 · Preview only. Nothing went to production or `main`.
 
 ## Gate
@@ -82,3 +82,11 @@ Domains, environment variables and Deployment Protection stay as they are. The l
 1. After checking the preview signed in, is it ready for production, and should the branch be merged into `main` first (the steps above assume yes)?
 2. Should the preview stay up for others to see? If so, they would need team access or a share link, and a share link changes protection, which needs its own yes.
 3. QA's note on AC-09 is still open: does the owner accept it as superseded by the real dates?
+
+## Production release (2026-12-25)
+
+The owner said yes to going live ("we can push it?", 2026-12-24, after seeing the preview). The branch was fast-forwarded into `main` at `58ae6ed` and deployed with `vercel deploy --prod` from a clean export of `main`. Production is `dpl_3oqqmhrB6v3H8Xmdr4pzDc7KxZ7R`, aliased to https://xiongzhilim.vercel.app. A first identical production build (`learning-about-4xdh0ov11`) was made a minute earlier by the same command and is superseded.
+
+Checked on the live site at 1280x900 and 390x844: `/`, `/atlas/ai`, `/atlas/ai/plates/memory-sleep`, `/ai/prompt-engineering` and `/about` all return 200, show their headings, have no console errors and no sideways scroll. Screenshots in `.verify/evidence/live/`.
+
+Rollback: `vercel rollback dpl_9hadhQriAVy6MXNRDmmqnuCFUTEU` (the June 2026 build), or Instant Rollback in the dashboard.
