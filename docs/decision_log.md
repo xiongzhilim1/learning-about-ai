@@ -230,3 +230,10 @@ Format: **Decision** / **Why** / **Alternatives considered** / **Sean's call**
 - **Why**: Hand-placed coordinates would break for other dates and other volumes. At 390px the drawing shrinks to about 40 percent and its numbers cannot be read, so the flat map stays the phone default, as the scope update allows.
 - **Alternatives**: Hand-placed positions per part (closer to the mockup, but per date and per volume); a separate phone drawing (not designed yet)
 - **Sean's call**: Not yet asked; shown as screenshots for review
+
+## D-033: Home-page threads are drawn only from plate fields
+- **Date**: 2026-12-24
+- **Decision**: On the Atlas home page, a thread joins AI to an unopened volume only when a drawn plate lists that volume among its fields. Today that gives one thread, to Ads.
+- **Why**: The design review called the mockup's threads a guess; the task asked for threads only where data supports them.
+- **Alternatives**: Draw the mockup's three threads by hand; add an explicit "reaches" field to plates (a data change the owner has not asked for)
+- **Sean's call**: Not yet asked

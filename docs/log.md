@@ -208,3 +208,4 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 - Step 1, the five safer changes from `2b-design.md`: slim slider strip, twins on the map, phone sheet scrolls (checked for all 20 parts), phone lines only for the open part, a small map on each plate. The console 404 was `/favicon.ico`; an empty icon link stops it.
 - Step 2, bold A: the map as one numbered atlas plate laid out from zone, parent and order, with a margin key and strata as the time slider. The flat map stays behind `?view=flat` and is the default on phones.
 - Step 3, bold B: the plates under the map became a specimen sheet grouped by shape, replacing the plain list.
+- Step 4, bold C, its own last commit: `/` opens the Atlas with an orbit drawing; one thread (Retrieval ≈ The ads funnel to Ads) because only that plate names an unopened volume. Courses and About moved to the Atlas menu and footer. All existing course routes still load.

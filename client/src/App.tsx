@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { lazy, Suspense } from "react";
-import { Redirect, Route, Switch } from "wouter";
+import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import SiteShell from "./layouts/SiteShell";
@@ -20,6 +20,12 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Switch>
+            {/* The site opens on the Atlas. */}
+            <Route path="/">
+              <Suspense fallback={<div className="atlas min-h-screen" />}>
+                <AtlasRoutes />
+              </Suspense>
+            </Route>
             <Route path="/atlas/*?">
               <Suspense fallback={<div className="atlas min-h-screen" />}>
                 <AtlasRoutes />
@@ -29,9 +35,6 @@ function App() {
               <SiteShell>
                 <Suspense fallback={null}>
                 <Switch>
-                  <Route path="/">
-                    <Redirect to="/ai/prompt-engineering" />
-                  </Route>
                   <Route path="/about" component={AboutMe} />
                   <Route path="/digital-brain" component={DigitalBrain} />
                   <Route path="/design" component={DesignGuide} />

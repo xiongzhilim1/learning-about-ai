@@ -165,3 +165,17 @@ Where each `AC-*` is met now, and what I saw. Not a QA verdict.
 - At 1280 by 900 the last four rows of the key fall just below the first screen; the drawing and strata fit.
 - The strata and the flat map's slider are separate controls; the flat view keeps the step 1 strip.
 - Screen-reader output was not listened to; it was read from the roles and labels in the markup.
+
+### Step 4: the Atlas as the home page
+
+This step is its own last commit, so it can be dropped alone.
+
+- **`/` opens the Atlas.** It used to redirect to the prompt engineering course. `App.tsx` now sends `/` to the Atlas routes, and `routes.tsx` draws `pages/Home.tsx` there, dark edge to edge.
+- **Orbit drawing.** AI is the lit body with its counts; Payments, Ads and Life sit on the outer orbits as "Not yet open"; the centre counts the shared shapes. Bodies take places on the orbits in the order the volumes are listed. The drawing has a full sentence for screen readers.
+- **Threads only where data supports them.** A dotted thread runs from AI to an unopened volume only when a drawn plate names that volume among its fields. Today that is one thread, Retrieval ≈ The ads funnel to Ads. The mockup's "The region ≈ a cross-border market" to Payments and "Memory ≈ Sleep" to Life are not drawn: the first is an undrawn idea marked draft, and neither plate names Payments or Life as a field.
+- **Courses and About.** The Atlas menu now reads Atlas, AI map, Courses (`/ai`, which opens the first course) and About. The footer repeats them with a short note each. "Main site" is gone, since `/` is now the Atlas. The header name links to `/`.
+- **"See all plates"** opens the AI map at the specimen sheet (`/atlas/ai#by-shape`). `AtlasShell` scrolls to a hash target instead of the top.
+- **Existing routes.** `/ai`, all three courses, `/about`, `/digital-brain`, `/design`, `/atlas`, a plate page and an unknown address all load as before, with no console errors. The old site's own header still links its logo to `/`, which now lands on the Atlas.
+- **AC-11.** "Other pages keep their current look" still holds for every page except `/`, which the scope update changes on purpose.
+- **Placeholder wording.** "AI is drawn first, and the dotted threads show where it already reaches into the others.", "Open Vol. I · AI", "See all plates", "5 shapes", "4 volumes, 1 open. A dotted thread means a plate in one volume already names another field.", the footer notes "4 volumes, 1 open", "prompting, context and harness engineering" and "Xiong Zhi Lim", the menu labels "Atlas", "Courses" and "About", and the page title "Xiong Zhi Lim | An atlas of shapes".
+- **Files.** New `pages/Home.tsx`; changed `App.tsx`, `routes.tsx`, `AtlasShell.tsx`.
