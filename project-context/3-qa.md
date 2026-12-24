@@ -68,6 +68,63 @@ Redesign items from `2-build.md`, checked as a visitor:
 
 AC-10 fails because of D-1. That defect lives only in the dev-only sample-dates fixture, and everything a visitor sees passes: AC-01 to AC-08 and AC-11 to AC-13, at both widths. AC-09 is not tested in part, because no undated volume is left to look at. Under the gate rules, work goes back to `designer-frontend` for D-1, ideally with D-2 to D-5, and then QA runs again. Once D-1 is fixed and the sample view's counts and sentence agree, the expected result is PASS+NOTES, provided the owner accepts AC-09 as superseded by the real dates.
 
+## Round 2 (commit 78b5c5f)
+
+Agent: qa · Date: 2026-12-24 · Commit `78b5c5f` on `claude/project-thread-c5d0es`, clean tree (only the untracked `.playwright-mcp/`). Gates are unchanged from round 1: `2-build.md` and `2a-sad.md` approved (2026-12-24), `2b-design.md` approved in part, and that part covers everything built. I read the "QA round 1 fixes" section of `2-build.md`.
+
+**How it was checked.** `npm run build` exits 0, and its only warning is the existing one about chunks over 500 kB (`build.log`). The build ran under `vite preview` on 127.0.0.1:4190 and the dev server on 127.0.0.1:4191, both in the background, and I stopped both by pid afterwards. Headless Google Chrome was driven by playwright-core at 1280x900 and 390x844 (touch, mobile), by clicks and keys only. Evidence is in `.verify/evidence/qa2/`.
+
+### Defects from round 1
+
+| ID | Result | Evidence |
+|---|---|---|
+| D-1 | Closed | On the dev sample-dates view, there's one Evals box and one Evals key entry at every date in both views, with no duplicate `data-part` and no console errors at either width (round 1 had React duplicate-key errors on every load). The s3 to s4 sentence reads "Added 3 parts, 2 links, 1 idea and 2 plates; changed 1 part; removed 1 part and 1 link." That matches the totals (18 to 20 parts, 10 to 11 links, 6 to 8 plates, 13 to 14 ideas) and the full list ("− Parts: Removed part (test fixture)", "− Links: Evals ⇢ The harness"). `sample-dates.log`, `sample-changes.log`, `flat-counts.log`, `sample-1280-flat-dec.png`, `sample-*-Dec-changes.png` |
+| D-2 | Closed | The tab on `/` reads "Xiong Zhi Lim \| An atlas of shapes" when the page is opened and again after Back from the map, at both widths. The map's title, "AI map \| Atlas \| Xiong Zhi Lim", is unchanged. `defects.log` |
+| D-3 | Closed | In Chrome's accessibility tree, the key button is "19 Evals Changed". `defects.log` |
+| D-4 | Closed, not a defect | The developer's claim holds. On the plate pages for Plate I and Plate II, Chrome's accessibility tree names the small map's link "Open Context window on the map" and "Open Memory on the map", and the long part list isn't in its name. Round 1 read the link's text content and not its accessible name, so that finding was QA's mistake. Note: the small map's link and the text link beside it ("Open Context window on the map →") go to the same place, so a screen reader hears nearly the same link twice. That's acceptable, and I'm not raising it as a defect. `defects.log` |
+| D-5 | Closed | Jun reads "Since May 2026: Added 4 parts, 3 links, 2 ideas and 5 plates." in both views and at both widths. The sample view at s3 reads "Added 9 parts, 6 links, 8 ideas, 1 plate and 1 practice". There's no doubled "and" anywhere. `defects.log`, `smoke-*.log`, `sample-changes.log` |
+| D-6 | Closed | At 390, the orbit labels on `/` have a rim of page colour (`paint-order: stroke`, 8px, `rgb(14,15,13)`), and the orbit lines stop short of "Payments" and "20 parts · 8 plates". `phone-home.png`, `defects.log` |
+| D-7 | Closed | At 390, the small map shows "Model benchmarks" and "Task-specific evals" in full on two lines. No span in it overflows, and nothing scrolls sideways. `phone-plate-minimap.png`, `defects.log` |
+
+### AC-07 and AC-10 on the dev sample-dates view
+
+| ID | Result | Evidence |
+|---|---|---|
+| AC-07 | Pass | Every sample date (s1 to s4) was tried by clicking month buttons in the flat view and strata in the plate view, at both widths, and the strata were also tried with Home, ArrowDown and End. At every date the boxes or figures on the map, the drawn lines (flat view on desktop, and the plate view) and the specimen count match the totals: s1 4/2/2, s2 9/4/4, s3 18/10/6, s4 20/11/8. On the phone the flat view draws lines only for the open part, as in round 1. Removal is now visible: the fixture part is on the map at s2 and s3 and gone at s4, and the sentence and the list say so. Each sentence's arithmetic matches the change in totals between dates. The real AI map was re-run at all five dates in both views and still matches round 1's totals. My first flat-view count was wrong (it counted container parts as absent, and specimen paths as lines), and the `FAIL` lines in `sample-dates.log` come from that. The corrected count is `flat-counts.log`, where every date passes. `flat-counts.log`, `sample-dates.log` (plate view), `smoke-*.log` |
+| AC-10 | Pass | "Sample dates. Test data for checking the slider, not a real history." is shown at the top at both widths. The data is now right (D-1), and no console errors appeared. The lenses at s3 light 2 boxes for Projects and 2 for AI in the SDLC. I didn't re-check that it's absent from production, because nothing in the fix touches routing or the build. Round 1 found it absent. `sample-dates.log`, `sample-desktop-top.png`, `sample-phone-top.png` |
+
+### Regression smoke (preview build, 1280x900 and 390x844)
+
+The changes were small and I found no regressions. `smoke-desktop.log`, `smoke-phone.log`.
+
+- **Home `/`:** dark page, no sideways scroll. "See all plates" goes to `/atlas/ai#by-shape`, and Back returns to `/`. "Open Vol. I · AI" opens the map.
+- **Map, plate view:** the default view on desktop, and also on the phone through the toggle. The counts at all five dates are listed under AC-07. Opening key entry 14 sets `part=memory` and shows the panel, and Escape closes it.
+- **Map, flat view:** the default on the phone. There are 20 boxes and no sideways scroll. Opening a box sets `part`, and Back undoes the box and then the view toggle.
+- **Plate page:** Plate I opens from its specimen. "Same shape as" goes to Plate III, and Back returns. "Open Context window on the map →" opens `/atlas/ai?part=context-window` with the panel showing, and Back returns to the plate and then to the map.
+- **Course page:** `/ai/prompt-engineering` keeps its cream `rgb(245,240,232)` and "Course 1 of 3". A link inside the course opens (desktop: the course home, phone: module 1, "Foundations"), and Back returns.
+- **Console and HTTP errors:** 0 on every page, at both widths, on preview and on the dev sample view.
+
+### Defects, round 2
+
+None open. Critical none, major none, minor none, cosmetic none.
+
+### Not tested in round 2
+
+- AC-01 to AC-06, AC-08, AC-09 and AC-11 to AC-13 were not re-run in full. They stand on round 1, apart from the smoke paths above, which cover parts of AC-01, AC-03, AC-05, AC-08 and AC-12.
+- AC-09 is still not tested in part, for the reason given in round 1.
+- The phone drag on the strata wasn't tested, as in round 1.
+- I didn't re-check that the sample view is absent from the production build.
+- The other existing pages (`/about`, `/digital-brain`, `/design`) weren't reopened. Only one course page was.
+
+### Verdict, round 2
+
+**PASS+NOTES** for commit `78b5c5f`.
+
+D-1 to D-7 are closed. D-4 turned out to be a QA error and not a defect. AC-07 and AC-10 pass on the dev sample-dates view, and the smoke run found no regressions and no console errors. The notes:
+1. AC-09 is still not tested in part. The owner should decide whether it's superseded by the real dates (round 1, open question 1).
+2. The coverage limits are listed under "Not tested in round 2".
+3. The placeholder table below was written at `f8773e0`. Its last row's note about the repeated name no longer applies, because D-2 is fixed.
+
 ## Placeholder wording to rewrite
 
 Every placeholder string listed in `2-build.md`, with where it appears on screen at `f8773e0`. "Seen" means the production build showed it visibly (`placeholders.log`).
