@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
+import { cn } from "@/lib/utils";
 import { dateLabel, linkGlyph, linkId, partName, platesFor, viewAt, type View } from "../history";
 import type { Volume } from "../types";
 import Label from "./Label";
@@ -12,10 +13,12 @@ type Props = {
   plateHref: (id: string) => string;
   onSelect: (id: string) => void;
   onClose: () => void;
+  /** Float over the page on wide screens too, for the atlas plate, which has no room beside it. */
+  float?: boolean;
 };
 
 /** Beside the map on wide screens, a sheet over its lower half on narrow ones. */
-export default function PartPanel({ volume, t, view, id, plateHref, onSelect, onClose }: Props) {
+export default function PartPanel({ volume, t, view, id, plateHref, onSelect, onClose, float = false }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const panel = useRef<HTMLElement>(null);
   const mounted = useRef(false);
@@ -23,15 +26,17 @@ export default function PartPanel({ volume, t, view, id, plateHref, onSelect, on
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
     // The sheet covers the map, so focus follows it and the opened part is kept in sight above it.
-    if (id && mounted.current && !window.matchMedia("(min-width: 64rem)").matches) {
+    const wide = window.matchMedia("(min-width: 64rem)").matches;
+    if (id && mounted.current && (float || !wide)) {
       heading.current?.focus({ preventScroll: true });
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.querySelector(`[data-open="${id}"]`)?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+      document.querySelector(`[data-open="${id}"]`)?.scrollIntoView({ block: wide ? "nearest" : "start", behavior: still ? "auto" : "smooth" });
     }
     mounted.current = true;
   }, [id]);
 
   if (!id) {
+    if (float) return null;
     return (
       <aside id="part-panel" aria-label="Part details" className="flex flex-col gap-4 border border-border p-6 lg:sticky lg:top-6">
         <h2 className="text-2xl">Open a part</h2>
@@ -66,7 +71,10 @@ export default function PartPanel({ volume, t, view, id, plateHref, onSelect, on
       ref={panel}
       id="part-panel"
       aria-label="Part details"
-      className="flex flex-col gap-5 border bg-background p-5 *:shrink-0 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:max-h-[58dvh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-x-0 max-lg:border-b-0 max-lg:border-primary sm:p-6 lg:sticky lg:top-6"
+      className={cn(
+        "flex flex-col gap-5 border bg-background p-5 *:shrink-0 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:max-h-[58dvh] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-x-0 max-lg:border-b-0 max-lg:border-primary sm:p-6",
+        float ? "lg:fixed lg:inset-y-0 lg:right-0 lg:z-40 lg:w-[400px] lg:overflow-y-auto lg:overscroll-contain lg:border-y-0 lg:border-r-0 lg:border-primary" : "lg:sticky lg:top-6",
+      )}
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4">

@@ -7,6 +7,23 @@ import LinkLines from "./LinkLines";
 
 const units: Record<Lens, string> = { plates: "plate", projects: "project", practices: "practice" };
 
+/** What a part's box or figure says under the current lens: a twin, a count, or "not yet". */
+export function tally(volume: Volume, view: View, lens: Lens, p: Part) {
+  if (!view.parts.some((q) => q.id === p.id)) return { lit: false, text: "not yet", twin: undefined, more: 0 };
+  if (lens !== "plates") {
+    const n = view[lens].filter((e) => e.parts.some((ref) => ref === `${volume.id}/${p.id}`)).length;
+    return { lit: n > 0, text: n ? count(n, units[lens]) : "none yet", twin: undefined, more: 0 };
+  }
+  // A drawn plate names its twin on the box. Ideas stay a quiet count.
+  const plates = platesFor(volume, view, p.id);
+  const drawnPlates = plates.filter((x) => x.status === "drawn");
+  if (drawnPlates.length) {
+    const more = drawnPlates.length - 1;
+    return { lit: true, text: more ? `+${count(more, "more plate", "more plates")}` : "", twin: drawnPlates[0].twin, more };
+  }
+  return { lit: false, text: plates.length ? count(plates.length, "idea") : "none yet", twin: undefined, more: 0 };
+}
+
 type Props = {
   volume: Volume;
   view: View;
@@ -30,22 +47,6 @@ export default function Machine({ volume, view, changes, lens, selected, onSelec
   const isNew = (id: string) => changes.added.some((c) => c.kind === "parts" && c.id === id);
   const isChanged = (id: string) => changes.changed.some((c) => c.kind === "parts" && c.id === id);
 
-  function tally(p: Part) {
-    if (!here.has(p.id)) return { lit: false, text: "not yet", twin: undefined };
-    if (lens !== "plates") {
-      const n = view[lens].filter((e) => e.parts.some((ref) => ref === `${volume.id}/${p.id}`)).length;
-      return { lit: n > 0, text: n ? count(n, units[lens]) : "none yet", twin: undefined };
-    }
-    // A drawn plate names its twin on the box. Ideas stay a quiet count.
-    const plates = platesFor(volume, view, p.id);
-    const drawnPlates = plates.filter((x) => x.status === "drawn");
-    if (drawnPlates.length) {
-      const more = drawnPlates.length - 1;
-      return { lit: true, text: more ? `+${count(more, "more plate", "more plates")}` : "", twin: drawnPlates[0].twin };
-    }
-    return { lit: false, text: plates.length ? count(plates.length, "idea") : "none yet", twin: undefined };
-  }
-
   // Words for the open part's links, shown on phones where only its lines are drawn.
   const verbs = { feeds: ["feeds", "fed by"], exchanges: ["exchanges with", "exchanges with"], spans: ["tests", "tested by"] } as const;
   const linkWords = (id: string) =>
@@ -56,7 +57,7 @@ export default function Machine({ volume, view, changes, lens, selected, onSelec
   function renderPart(p: Part, depth: number) {
     const children = drawn.filter((c) => c.parent === p.id);
     const present = here.has(p.id);
-    const { lit, text, twin } = tally(p);
+    const { lit, text, twin } = tally(volume, view, lens, p);
     const mark = isNew(p.id) ? "New" : isChanged(p.id) ? "Changed" : null;
     const open = selected === p.id;
 

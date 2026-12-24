@@ -55,6 +55,7 @@
 @theme inline {
   --font-atlas: 'Inter Tight', system-ui, sans-serif;
   --font-atlas-mono: 'JetBrains Mono', monospace;
+  --font-atlas-serif: 'Fraunces', serif;
 }
 
 /* The page behind the Atlas is dark too, including overscroll and scrollbars. */

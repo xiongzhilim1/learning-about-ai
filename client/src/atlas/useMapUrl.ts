@@ -3,14 +3,14 @@ import type { Volume } from "./types";
 
 const lenses = ["plates", "projects", "practices"] as const;
 export type Lens = (typeof lenses)[number];
-type State = { at: string | null; lens: string | null; part: string | null };
+type State = { at: string | null; lens: string | null; part: string | null; view: string | null };
 
 /** The map's whole view (date, lens, open part) lives in the link, so reload, share and Back all work. */
 export function useMapUrl(volume: Volume) {
   const search = new URLSearchParams(useSearch());
   const [, navigate] = useLocation();
 
-  const state: State = { at: search.get("at"), lens: search.get("lens"), part: search.get("part") };
+  const state: State = { at: search.get("at"), lens: search.get("lens"), part: search.get("part"), view: search.get("view") };
   const found = volume.snapshots.findIndex((s) => s.id === state.at);
   const t = found === -1 ? volume.snapshots.length - 1 : found;
 
@@ -26,6 +26,8 @@ export function useMapUrl(volume: Volume) {
     t,
     lens: lenses.find((l) => l === state.lens) ?? "plates",
     part: volume.parts.some((p) => p.id === state.part) ? state.part : null,
+    /** "plate" or "flat" when the link names one, otherwise null and the page picks by screen width. */
+    view: state.view === "plate" || state.view === "flat" ? state.view : null,
     /** A link to this volume's map at the current date. */
     mapHref: (part?: string) => volume.path + query({ at, part }),
     plateHref: (id: string) => `${volume.path}/plates/${id}${query({ at })}`,

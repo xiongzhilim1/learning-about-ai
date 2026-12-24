@@ -12,6 +12,19 @@
   }
 }
 
+/* The fine square grid behind the atlas plate. */
+.atlas-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Older strata, already laid down. */
+.atlas-hatch {
+  background-image: repeating-linear-gradient(135deg, color-mix(in oklab, var(--border) 45%, transparent) 0 1px, transparent 1px 7px);
+}
+
 .atlas-range {
   width: 100%;
   height: 44px;

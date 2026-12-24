@@ -93,3 +93,28 @@ This says where each one is met and what I saw. It is not a QA verdict.
 ## Content update (2026-12-23)
 
 The AI volume's plates, shapes, links and slider dates now come from the owner's notes (D-030), replacing the sandbox drafts. The map gains Skills, Sub-agents and Runtime, and Memory sits in the harness and feeds the context window. QA should check the new parts and the five dated stops.
+
+
+## Redesign (2026-12-23)
+
+Builds what `2b-design.md` approved in part: safer changes 1 to 5, then bold A, B and C, from the scope update in `1-prd.md` (approved 2026-12-23). One local commit per step, not pushed. QA has not run, and this is not a verdict.
+
+### Step 1: the five safer changes
+
+- **First screen.** The title is one line and the paragraph is gone. The slider is a slim strip: date at the left, the rail with month buttons, the totals at the right, and one sentence on what changed. Long change lists fold under "All N changes". `Timeline.tsx`, `MapPage.tsx`, `changeSentence` in `history.ts`.
+- **Twins on the map.** A part with a drawn plate shows "≈ twin" in yellow, with "+N more plates" when it has several. Parts with only ideas keep a quiet count. `Machine.tsx`.
+- **Phone sheet.** The sheet's sections keep their height and the sheet scrolls (`*:shrink-0` in `PartPanel.tsx`). Checked by script for all 20 parts at Nov, May and Jun at 390x844: no section overlaps the next, and no sideways scroll.
+- **Phone lines.** Below 768px only the open part's lines are drawn, and the open box names them in words, for example "→ feeds Context window". A note above the map says so. `LinkLines.tsx`, `Machine.tsx`, `useMedia.ts`.
+- **Plate locator.** Each plate shows a small copy of the machine with its part filled yellow, and a sentence such as "Memory sits in the harness, under Run time." with a link to open it on the map. `MiniMachine.tsx`, `PlatePage.tsx`.
+- **The earlier 404.** It was `/favicon.ico`: the site has no icon. `client/index.html` now has an empty icon link, so the browser does not ask. No console errors on the pages checked since.
+
+### Step 2: the map as one atlas plate
+
+- **Drawn from data.** `plateLayout.ts` places every part from `zone`, `parent` and `order` only. Zones stack top to bottom; root parts sit in a row; a part with children becomes a large cell, with its own cells in the middle and its other children on a ring. Numbers run zone by zone, depth first. Parts that join later stay as dashed outlines in their place, so nothing moves as the date changes. Checked at all five dates.
+- **Lines.** Inside a zone, straight; between neighbouring zones, a turn on the line between them; between zones further apart, round the left margin. Two lines that would lie on top of each other at one figure are drawn side by side.
+- **Margin key.** Numbered names by zone, with the twin in yellow italic serif. The key buttons are the way in by keyboard and screen reader; the drawing repeats them for pointers and is hidden from screen readers.
+- **Strata.** The time slider is a column of layers, newest on top, each as thick as what was added on that date. Tap a layer, drag across them (one history entry per drag), or use the arrow keys, Home and End. The change sentence and totals sit under it.
+- **Part panel.** Opens over the right edge on wide screens, and as the bottom sheet on phones. Escape or Close returns focus to the key.
+- **Second view.** "Atlas plate" and "Flat map" buttons switch views and add `?view=plate` or `?view=flat` to the link. Wide screens open on the plate. Phones open on the flat map, because at 390px the drawing is too small to read; the plate is still offered and stacks drawing, key and strata.
+- **Tokens.** New `--font-atlas-serif` (Fraunces, already loaded) for figure numbers, the key's twins and the caption. The grid and hatching are drawn from `--border`.
+- **Files.** New `plateLayout.ts`, `components/AtlasPlate.tsx`, `components/Strata.tsx`. Changed `MapPage.tsx`, `PartPanel.tsx` (a `float` option), `Machine.tsx` (`tally` is shared), `useMapUrl.ts` (`view`), `tokens.css`, `atlas.css`.
