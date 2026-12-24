@@ -1,6 +1,6 @@
 # Phase 2: Atlas build, AI volume
 
-Status: pending
+Status: approved (2026-12-24)
 Agent: designer-frontend · Date: 2026-12-20 · Builds `1-prd.md` (approved 2026-12-20), ARCH-001 to ARCH-006
 
 The AI volume is built at `/atlas`. It shows one undated map, because the real dates and projects have not been supplied. Nothing is committed, pushed or deployed. QA has not run.

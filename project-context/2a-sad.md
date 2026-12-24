@@ -1,4 +1,4 @@
-Status: pending
+Status: approved (2026-12-24)
 
 # Phase 2a: Short SAD, the Atlas as built
 
