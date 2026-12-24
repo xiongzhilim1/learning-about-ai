@@ -1,5 +1,5 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
-import { useTitle } from "@/lib/useTitle";
 import Label from "../components/Label";
 import { count, viewAt } from "../history";
 import { shapes } from "../shapes";
@@ -14,6 +14,8 @@ const orbits = [
   { rx: 245, ry: 116 },
 ];
 const C = { x: 300, y: 215 };
+// A rim of page colour behind a label, so the orbit lines stop short of the letters instead of running through them.
+const halo = { paintOrder: "stroke", strokeWidth: 8, strokeLinejoin: "round" } as const;
 const spot = ([o, deg]: [number, number]) => {
   const a = (deg * Math.PI) / 180;
   return { x: C.x + orbits[o].rx * Math.cos(a), y: C.y + orbits[o].ry * Math.sin(a) };
@@ -21,7 +23,10 @@ const spot = ([o, deg]: [number, number]) => {
 
 /** The site opens on the Atlas: the open volume lit, the others waiting, and threads where a plate already reaches one. */
 export default function Home() {
-  useTitle("Xiong Zhi Lim | An atlas of shapes");
+  // Set here, not with useTitle, which would add the name a second time.
+  useEffect(() => {
+    document.title = "Xiong Zhi Lim | An atlas of shapes";
+  }, []);
   const open = volumes.map((v) => {
     const now = viewAt(v, v.snapshots.length - 1);
     return { v, parts: now.parts.length, plates: now.plates.filter((p): p is DrawnPlate => p.status === "drawn") };
@@ -71,7 +76,7 @@ export default function Home() {
             <ellipse key={i} cx={C.x} cy={C.y} rx={o.rx} ry={o.ry} fill="none" className="stroke-border" />
           ))}
           <circle cx={C.x} cy={C.y} r={7} className="fill-foreground" />
-          <text x={C.x} y={C.y + 30} textAnchor="middle" className="fill-muted-foreground font-atlas-mono text-[13px] uppercase tracking-[0.08em]">
+          <text x={C.x} y={C.y + 30} textAnchor="middle" className="stroke-background fill-muted-foreground font-atlas-mono text-[13px] uppercase tracking-[0.08em]" style={halo}>
             {Object.keys(shapes).length} shapes
           </text>
           {threads.map((t) => {
@@ -79,7 +84,7 @@ export default function Home() {
             return (
               <g key={t.label + t.name}>
                 <path d={`M${t.from.x} ${t.from.y}Q${mid.x} ${mid.y} ${t.to.x} ${t.to.y}`} fill="none" strokeDasharray="2 4" strokeWidth={1.5} className="stroke-primary" />
-                <text x={mid.x} y={mid.y + 22} textAnchor="middle" className="fill-primary font-atlas-serif text-[17px] italic">
+                <text x={mid.x} y={mid.y + 22} textAnchor="middle" className="stroke-background fill-primary font-atlas-serif text-[17px] italic" style={halo}>
                   {t.label}
                 </text>
               </g>
@@ -91,15 +96,15 @@ export default function Home() {
                 <circle cx={b.at.x} cy={b.at.y} r={40} className="fill-primary" />
                 <text x={b.at.x} y={b.at.y + 4} textAnchor="middle" className="fill-primary-foreground text-[26px]">{b.name}</text>
                 <text x={b.at.x} y={b.at.y + 22} textAnchor="middle" className="fill-primary-foreground font-atlas-mono text-[13px]">VOL. {b.o!.v.numeral}</text>
-                <text x={b.at.x} y={b.at.y + 64} textAnchor="middle" className="fill-primary font-atlas-mono text-[14px] uppercase tracking-[0.06em]">
+                <text x={b.at.x} y={b.at.y + 64} textAnchor="middle" className="stroke-background fill-primary font-atlas-mono text-[14px] uppercase tracking-[0.06em]" style={halo}>
                   {count(b.o!.parts, "part")} · {count(b.o!.plates.length, "plate")}
                 </text>
               </g>
             ) : (
               <g key={b.name}>
                 <circle cx={b.at.x} cy={b.at.y} r={22} className="fill-background stroke-foreground" />
-                <text x={b.at.x} y={b.at.y + 46} textAnchor="middle" className="fill-foreground text-[22px]">{b.name}</text>
-                <text x={b.at.x} y={b.at.y + 66} textAnchor="middle" className="fill-muted-foreground font-atlas-mono text-[13px] uppercase tracking-[0.06em]">
+                <text x={b.at.x} y={b.at.y + 46} textAnchor="middle" className="stroke-background fill-foreground text-[22px]" style={halo}>{b.name}</text>
+                <text x={b.at.x} y={b.at.y + 66} textAnchor="middle" className="stroke-background fill-muted-foreground font-atlas-mono text-[13px] uppercase tracking-[0.06em]" style={halo}>
                   Not yet open
                 </text>
               </g>

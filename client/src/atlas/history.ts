@@ -87,16 +87,16 @@ export function changeSentence(changes: Changes, since: string) {
     if (items.length === 0) return null;
     if (all.length <= 3) return `${verb} ${list(items.map((c) => c.label.replace(": ", " ")))}`;
     const byKind = (Object.keys(nouns) as Kind[])
-      .map((k) => {
+      .flatMap((k) => {
         const these = items.filter((c) => c.kind === k);
         // Ideas are plates that are not drawn yet, so they are counted as ideas.
         if (k === "plates") {
           const ideas = these.filter((c) => c.label.endsWith("(idea)")).length;
-          return [ideas && count(ideas, "idea"), these.length - ideas && count(these.length - ideas, "plate")].filter(Boolean).join(" and ");
+          return [ideas && count(ideas, "idea"), these.length - ideas && count(these.length - ideas, "plate")];
         }
         return these.length ? count(these.length, nouns[k]) : "";
       })
-      .filter(Boolean);
+      .filter((s): s is string => Boolean(s));
     return `${verb} ${list(byKind)}`;
   };
   const clauses = [say("added", changes.added), say(all.length <= 3 ? "" : "changed", changes.changed), say("removed", changes.removed)]

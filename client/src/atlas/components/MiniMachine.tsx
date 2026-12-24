@@ -13,7 +13,7 @@ export default function MiniMachine({ volume, view, lit }: { volume: Volume; vie
     const on = lit.has(p.id);
     if (!children.length) {
       return (
-        <span key={p.id} className={cn("min-w-0 flex-[1_1_84px] truncate border px-2 py-1 text-[13px]", on ? "border-primary bg-primary text-primary-foreground" : "border-border text-secondary-foreground")}>
+        <span key={p.id} className={cn("min-w-0 flex-[1_1_84px] border px-2 py-1 text-[13px] leading-snug", on ? "border-primary bg-primary text-primary-foreground" : "border-border text-secondary-foreground")}>
           {p.name}
         </span>
       );

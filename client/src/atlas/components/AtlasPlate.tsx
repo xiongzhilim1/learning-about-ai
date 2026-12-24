@@ -122,6 +122,7 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
                           {twin && <span className="font-atlas-serif italic text-primary"> ≈ {twin}{more > 0 && `, +${more}`}</span>}
                           {!twin && lens !== "plates" && lit && <span className="font-atlas-mono text-xs text-primary"> · {text}</span>}
                           {!here.has(f.id) && <span className="font-atlas-mono text-xs"> · not yet</span>}
+                          {mark && " "}
                           {mark && <span className="ml-2 bg-primary px-1 font-atlas-mono text-[11px] text-primary-foreground">{mark}</span>}
                         </span>
                       </button>

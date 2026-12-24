@@ -209,3 +209,7 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 - Step 2, bold A: the map as one numbered atlas plate laid out from zone, parent and order, with a margin key and strata as the time slider. The flat map stays behind `?view=flat` and is the default on phones.
 - Step 3, bold B: the plates under the map became a specimen sheet grouped by shape, replacing the plain list.
 - Step 4, bold C, its own last commit: `/` opens the Atlas with an orbit drawing; one thread (Retrieval ≈ The ads funnel to Ads) because only that plate names an unopened volume. Courses and About moved to the Atlas menu and footer. All existing course routes still load.
+
+### 2026-12-24 — Atlas QA round 1 fixes
+
+- Fixed D-1 (sample dates kept all three Evals versions live), D-2, D-3, D-5, D-6 and D-7 from `3-qa.md`. D-4 was already met by the link's `aria-label`; no change. Checked in Chrome at both widths; evidence in `.verify/evidence/qa-fixes/`. QA runs again next.

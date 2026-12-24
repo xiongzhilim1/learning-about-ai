@@ -179,3 +179,16 @@ This step is its own last commit, so it can be dropped alone.
 - **AC-11.** "Other pages keep their current look" still holds for every page except `/`, which the scope update changes on purpose.
 - **Placeholder wording.** "AI is drawn first, and the dotted threads show where it already reaches into the others.", "Open Vol. I · AI", "See all plates", "5 shapes", "4 volumes, 1 open. A dotted thread means a plate in one volume already names another field.", the footer notes "4 volumes, 1 open", "prompting, context and harness engineering" and "Xiong Zhi Lim", the menu labels "Atlas", "Courses" and "About", and the page title "Xiong Zhi Lim | An atlas of shapes".
 - **Files.** New `pages/Home.tsx`; changed `App.tsx`, `routes.tsx`, `AtlasShell.tsx`.
+
+### QA round 1 fixes (2026-12-24)
+
+Fixes for D-1 to D-7 in `3-qa.md`, checked on the preview build (port 4188) and the dev server (port 4189, sample dates) at 1280x900 and 390x844. Evidence in `.verify/evidence/qa-fixes/` (`checks.log`, `phone-sample.log`, screenshots).
+
+- **D-1.** `dev/sampleDates.tsx` now maps each real date onto a sample date (May s1, Jun s2, Jul and Sep s3, Nov s4) for `until` as well as `since`, and drops a version that would end before it starts. Evals is one box at every sample date, with no duplicate-key error, and each change sentence agrees with the totals (s3 to s4: 18 to 20 parts, "Added 3 parts … removed 1 part").
+- **D-2.** The home page sets its own title, "Xiong Zhi Lim | An atlas of shapes", since `useTitle` adds the name again.
+- **D-3.** A space before the key's "New" or "Changed" mark, so it reads "19 Evals Changed".
+- **D-4.** Not changed. The small map's link already has `aria-label="Open X on the map"`, and Chrome's accessibility tree names it that way. The long string in QA's log is the link's text content, which is `aria-hidden`.
+- **D-5.** Ideas and plates are now separate items in the counted list, so "Added 4 parts, 3 links, 2 ideas and 5 plates."
+- **D-6.** The home orbit labels get a rim of page colour (SVG `paint-order: stroke` with `stroke-background`), so the orbit lines stop short of the letters.
+- **D-7.** The small map's boxes wrap their names instead of cutting them off.
+- **Files.** `dev/sampleDates.tsx`, `history.ts`, `pages/Home.tsx`, `components/AtlasPlate.tsx`, `components/MiniMachine.tsx`.

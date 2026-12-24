@@ -20,10 +20,15 @@ const joined: Record<string, S> = {
   skills: "s3", "sub-agents": "s3", runtime: "s3",
 };
 const latest = (...ids: string[]) => ids.map((id) => joined[id]).sort().at(-1)!;
+// The real dates, squeezed onto the four sample dates, so a part with several versions keeps them in turn.
+const remap: Record<string, S> = { may: "s1", jun: "s2", jul: "s3", sep: "s3", nov: "s4" };
 
 const parts: Part<string, S>[] = [
   ...ai.parts.flatMap((p): Part<string, S>[] => {
-    const now = { ...p, since: joined[p.id], until: undefined };
+    const since = [joined[p.id], remap[p.since]].sort().at(-1)!;
+    const until = p.until === undefined ? undefined : remap[p.until];
+    if (until !== undefined && until <= since) return [];
+    const now = { ...p, since, until };
     if (p.id !== "memory") return [now];
     // Changed: reworded, and moved from the harness into the context window.
     return [
