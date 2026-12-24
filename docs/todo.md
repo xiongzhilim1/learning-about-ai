@@ -13,7 +13,8 @@ Persistent backlog for the project. Checked items stay for history. Organized by
     3. Who adds what? The owner edits by hand (add, move, connect, reconnect, rename, delete); what Claude adds is marked as Claude's until accepted.
     4. What can go public? Only parts, links and twins approved one by one. Notes, positions and unapproved rings stay private.
     5. Where is it used? Mac only for now, phone later.
-- [ ] Bold option C (the Atlas as the home page) and the whole-site revamp: undecided.
+- [x] Bold option C (the Atlas as the home page): built and released 2026-12-25.
+- [ ] Bring the original courses (cream theme, e.g. the prompt engineering course) and the About page into the Atlas look, run through the personas (2026-12-25).
 
 ## Ship-blocking
 
