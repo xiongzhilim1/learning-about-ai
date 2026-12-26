@@ -16,6 +16,8 @@ Persistent backlog for the project. Checked items stay for history. Organized by
 - [x] Bold option C (the Atlas as the home page): built and released 2026-12-25.
 - [ ] Bring the original courses (cream theme, e.g. the prompt engineering course) and the About page into the Atlas look, run through the personas (2026-12-25).
 
+- [ ] About page is hidden (2026-12-26): links removed and `/about` redirects home. `AboutMe.tsx` is kept, already restyled in the Atlas look. Bring it back when the owner is ready.
+
 ## Ship-blocking
 
 - [x] Add per-page `<title>` tags (#3 from audit)

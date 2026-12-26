@@ -2,13 +2,12 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { lazy, Suspense } from "react";
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import SiteShell from "./layouts/SiteShell";
 import AtlasShell from "./atlas/AtlasShell";
 
-const AboutMe = lazy(() => import("@/pages/AboutMe"));
 const DesignGuide = lazy(() => import("@/pages/DesignGuide"));
 const AtlasRoutes = lazy(() => import("./atlas/routes"));
 const DigitalBrain = lazy(() => import("@/pages/DigitalBrain"));
@@ -33,14 +32,11 @@ function App() {
                 <AtlasRoutes />
               </Suspense>
             </Route>
-            {/* About and the courses wear the Atlas header and footer. */}
+            {/* About is hidden for now (2026-12-26); AboutMe.tsx is kept. */}
             <Route path="/about">
-              <AtlasShell>
-                <Suspense fallback={null}>
-                  <AboutMe />
-                </Suspense>
-              </AtlasShell>
+              <Redirect to="/" />
             </Route>
+            {/* The courses wear the Atlas header and footer. */}
             <Route path="/ai">
               <AtlasShell>
                 <Suspense fallback={null}>

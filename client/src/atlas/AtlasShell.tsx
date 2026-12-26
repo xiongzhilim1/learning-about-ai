@@ -7,12 +7,10 @@ const nav = [
   { href: "/atlas", label: "Atlas" },
   { href: "/atlas/ai", label: "AI map" },
   { href: "/ai", label: "Courses" },
-  { href: "/about", label: "About" },
 ];
 const footer = [
   { href: "/atlas", label: "Atlas", note: `${volumes.length + unopened.length} volumes, ${volumes.length} open` },
   { href: "/ai", label: "Courses", note: "prompting, context and harness engineering" },
-  { href: "/about", label: "About", note: "Xiong Zhi Lim" },
 ];
 
 /** A new page starts at the top. Back and Forward keep the scroll position the browser restores. */

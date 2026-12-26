@@ -8,7 +8,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActiveDomain = (slug: string) => location.startsWith(`/${slug}`);
-  const isAbout = location === "/about";
   const isDigitalBrain = location === "/digital-brain";
 
   // No background on the wrapper: the site cream lives on <body> (index.css)
@@ -74,17 +73,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             >
               Digital Brain
             </Link>
-            <Link
-              href="/about"
-              className="px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 no-underline"
-              style={{
-                fontFamily: "'Source Sans 3', sans-serif",
-                background: isAbout ? "rgba(199,91,57,0.08)" : "transparent",
-                color: isAbout ? "#C75B39" : "#4A453E",
-              }}
-            >
-              About
-            </Link>
           </nav>
 
           {/* Mobile Toggle */}
@@ -132,18 +120,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 }}
               >
                 Digital Brain
-              </Link>
-              <Link
-                href="/about"
-                className="px-3 py-2.5 rounded-lg text-sm font-medium no-underline"
-                onClick={() => setMobileOpen(false)}
-                style={{
-                  fontFamily: "'Source Sans 3', sans-serif",
-                  background: isAbout ? "rgba(199,91,57,0.08)" : "transparent",
-                  color: isAbout ? "#C75B39" : "#4A453E",
-                }}
-              >
-                About
               </Link>
             </nav>
           </div>
