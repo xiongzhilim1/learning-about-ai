@@ -244,3 +244,8 @@ Agent: qa · Date: 2026-12-26 · Commit `2206ab7` on `claude/project-thread-c5d0
 Sources: `AGENTS.md`, `2-build.md` ("Courses redesign (2026-12-26)"), `6-courses-design.md` (status line), `docs/research/prompting-goals-vs-steps-2026.md`, `client/src/sections/ai/**`, the pre-build tree at `2beb139`, and the runs in `.verify/evidence/courses-qa/`.
 Assumptions: the coordinator's note that the owner asked for this QA meets the gate for this section. Template brackets such as `[ROLE]` in prompt examples count as content, not placeholders. Code blocks (`pre` and `code`) are excluded from the copy rules, as the build doc does.
 Open question: should D1 and D2 be fixed by hand now, or folded into the editor's read that the build doc already recommends?
+
+### Fixes after courses QA (2026-12-26)
+
+- D1 and D2 fixed: the seven comma splices and the five label separators now read as sentences (colons, "so", parentheses). Checked on the rendered pages; the production-readiness line is a quiz answer, so it was checked in the source.
+- D3 and D4 are low and left for the next pass: the context "Six approaches" figure has no caption or screen-reader description, and some harness pages show raw backticks (present before this build).

@@ -359,7 +359,7 @@ refund requests against Stripe. Real money is at stake.
         kind: "prose",
         heading: "Then five incidents happened",
         body:
-          "Over four weeks of running, the agent produced five distinct failures. Each one is a candidate for a new rule. The rule of thumb: if the failure was the model's fault and could repeat with a different ticket, it ratchets into AGENTS.md. If the failure was structural, the harness let it happen, it ratchets into a hook instead.",
+          "Over four weeks of running, the agent produced five distinct failures. Each one is a candidate for a new rule. The rule of thumb: if the failure was the model's fault and could repeat with a different ticket, it ratchets into AGENTS.md. If the failure was structural (the harness let it happen), it ratchets into a hook instead.",
       },
       {
         kind: "code",
@@ -1055,7 +1055,7 @@ def maybe_compact():
         question:
           "Why not just use a 1M-token model and never worry about this? Memory management feels like a 2024 problem.",
         response:
-          "Three reasons. First: attention degrades with depth. A model with 1M tokens of context still attends best to the first ~50k and the last ~5k; everything in the middle gets fuzzy. Second: context anxiety scales with utilization, not absolute size, a model at 80% of 1M behaves like one at 80% of 200k. Third: cost. You pay for every loaded token on every turn. A 1M-token loop costs ~5x what a well-managed 200k loop costs. Memory discipline isn't a workaround; it's a quality lever.",
+          "Three reasons. First: attention degrades with depth. A model with 1M tokens of context still attends best to the first ~50k and the last ~5k; everything in the middle gets fuzzy. Second: context anxiety scales with utilization, not absolute size: a model at 80% of 1M behaves like one at 80% of 200k. Third: cost. You pay for every loaded token on every turn. A 1M-token loop costs ~5x what a well-managed 200k loop costs. Memory discipline isn't a workaround; it's a quality lever.",
       },
       {
         kind: "anatomy",
@@ -1171,7 +1171,7 @@ def maybe_compact():
         kind: "prose",
         heading: "Two-fold harness structure",
         body:
-          "Anthropic's recommendation for long-running tasks is a two-fold structure: a structured progress file (always JSON, never markdown, markdown gets accidentally rewritten by helpful agents), plus frequent git commits as the durable record of code changes. Together they form a recoverable state model: at any phase boundary, you can wipe the context entirely and rebuild it from these two artifacts. The progress file says what's been done; the git log says how.",
+          "Anthropic's recommendation for long-running tasks is a two-fold structure: a structured progress file (always JSON, never markdown, since markdown gets accidentally rewritten by helpful agents), plus frequent git commits as the durable record of code changes. Together they form a recoverable state model: at any phase boundary, you can wipe the context entirely and rebuild it from these two artifacts. The progress file says what's been done; the git log says how.",
       },
       {
         kind: "diagram",
@@ -1775,7 +1775,7 @@ export async function request_human_approval(args: {
           },
           {
             q: "Production agent looks fine but you can't reproduce a customer-reported refund. What's the diagnostic?",
-            a: "Audit log + state file are the two-source reconciliation. Audit log says 'agent did X, Y, Z'. State file says 'progress was at A, then B'. Stripe's records say 'these refunds happened.' Three sources of truth, if any disagree, you have a bug in the harness, not the model.",
+            a: "Audit log + state file are the two-source reconciliation. Audit log says 'agent did X, Y, Z'. State file says 'progress was at A, then B'. Stripe's records say 'these refunds happened.' Three sources of truth: if any disagree, you have a bug in the harness, not the model.",
           },
           {
             q: "How do you stop the agent in under 60 seconds?",
