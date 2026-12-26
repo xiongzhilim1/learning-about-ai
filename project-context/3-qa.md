@@ -180,3 +180,67 @@ Every placeholder string listed in `2-build.md`, with where it appears on screen
 
 1. Should AC-09 be marked superseded, now that real dates have arrived? If not, it needs an undated test view.
 2. Should the plate view's strata also offer the "All N changes" fold that the flat view has?
+
+## Courses redesign QA (2026-12-26)
+
+Agent: qa · Date: 2026-12-26 · Commit `2206ab7` on `claude/project-thread-c5d0es`, clean tree (only the untracked `.playwright-mcp/`). Checks the "Courses redesign (2026-12-26)" section of `2-build.md`, built from `6-courses-design.md` (approved 2026-12-26), plus the two later commits `9581a8e` (About hidden) and `2206ab7` (placeholders hidden). The coordinator passed on the owner's request for this QA on 2026-12-26 and asked that the courses build be treated as approved for QA. That section of `2-build.md` still says "pending".
+
+### How it was checked
+
+`npm run build` passed (one existing warning: `CanvasScene` is 892 kB, over Vite's 500 kB chunk limit). I served `dist/` with `vite preview` on 127.0.0.1:4196 and drove headless Google Chrome through `playwright-core`, at 1280x900 and 390x844. I stopped the server by its pid afterwards. Evidence is in `.verify/evidence/courses-qa/`: one screenshot per route and viewport (`<width>_<route>.png`), the per-route results in `sweep.json`, figure crops in `fig-*.png`, banner shots in `banner-*.png` and focus shots in `focus-*.png`.
+
+### Results
+
+| Check | Result | Evidence |
+|---|---|---|
+| `npm run build` | Pass | Build output, 2.6 s |
+| 46 routes x 2 viewports: `/`, `/atlas/ai`, `/atlas/ai/plates/context-window`, `/ai`, the PE overview, Techniques, Modules, Exercises, Levels, Resources and Modules 1 to 8, the HE overview, Mental model, Tenets, Modules, Exercises, Levels, Resources and all 9 modules, the CE overview and its 9 pages, `/ai/harness-engineering/simulator` and `/about` | Pass. All 92 loads had 0 console errors, no responses of 400 or above, no sideways scroll (scrollWidth equals clientWidth), a visible h1 and no Not Found page | `sweep.json`, `1280_*.png`, `390_*.png` |
+| `/simulator` redirect | Pass. It lands on `/ai/harness-engineering/modules` | `sweep.json` |
+| No link to `/about`, and `/about` lands on `/` | Pass. There are 0 `/about` hrefs on any route, and `/about` ends at `/` at both widths | `sweep.json` |
+| No "[", "to confirm", "Placeholder", em dash or ellipsis in visible course copy, outside code blocks | Pass, with notes. There are no placeholders, no "last checked" lines and no em dashes. The "[" hits are deliberate template slots (`[ROLE]`, `[text]`) and the numbered source list on CE Resources. "to confirm" appears only inside "confirmation mode" on HE Resources. One "…" sits in an inline code sample written in visible backticks (D4) | `sweep.json` |
+| PE banner text matches exactly | Pass. 1 exact match at both widths | `banner-1280-why-open.png`, `banner-390-why-open.png` |
+| "Why" opens by keyboard | Pass. Tab reaches the summary, a 2px yellow outline shows, Enter opens it and Enter again closes it | `banner-*-focused.png` |
+| The banner's three outbound links | Pass. The Anthropic prompting best practices, OpenAI reasoning best practices and arXiv 2506.07142 links each match the source note and return HTTP 200. They open in a new tab with `rel=noreferrer` | Script output |
+| Redrawn figures render | Pass. The HE overview loop, plus the loop, hooks, phase and three-agent figures, and the CE layers and approaches figures, all show at both widths with no overflow. HE figures carry `role="img"` and an aria-label. The CE figures are real text | `fig-*.png` |
+| Focus visible on the course tabs and the module map rail | Pass. Every tab and the rail's "Open X on the map" link draw a visible yellow outline. Enter on a tab navigates. On phones the rail comes before the lesson in tab order | `focus-tab-*-pe-module3.png`, `focus-rail-*.png` |
+| Reduced motion | Pass. With `prefers-reduced-motion: reduce`, the CE Mental model entrance has no transform and only fades its opacity. Without it, the page slides 18px. | Script output |
+| Visitor path with Back (390) | Pass. I went from the header link Courses, to Start the course, to Start with Module 1, to Module 2, to the "Open Prompts on the map" link (`/atlas/ai?part=prompts`). Back then returned through Module 2, Module 1 and the overview, with no errors | Script output |
+| Copy read for em dash breakage | Fail (D1, D2) | See defects |
+
+### Defects
+
+1. **D1, Medium, copy: the em dash script left comma splices and broken clauses.** The script turned a single em dash into ", " where it joined two clauses, so sentences now run on or read wrong. To reproduce, open the route and find the text:
+   - `/ai/harness-engineering/modules/long-running-tasks`: "a structured progress file (always JSON, never markdown, markdown gets accidentally rewritten by helpful agents)". The meaning is garbled.
+   - `/ai/harness-engineering/modules/memory-context-management`: "context anxiety scales with utilization, not absolute size, a model at 80% of 1M behaves like one at 80% of 200k". The original line had an em dash before "a model" (I checked it against `2beb139`).
+   - `/ai/harness-engineering/modules/the-agent-file`: "If the failure was structural, the harness let it happen, it ratchets into a hook instead."
+   - `/ai/harness-engineering/modules/production-readiness`: "Three sources of truth, if any disagree, you have a bug in the harness".
+   - `/ai/prompt-engineering/modules/1`: "Note: this is a hard cutoff, the model will stop mid-sentence".
+   - `/ai/prompt-engineering/modules/4`: "Zero-Shot CoT is your default, try it first."
+   - `/ai/prompt-engineering/modules/8`: "the best pitches aren't built by writing slides, they're built by finding the right narrative arc first".
+
+   Against the pre-build tree, about 100 em dashes became ", ". Most are fine ("— and" became ", and"). The seven above are the clear breaks I found, and an editor should read the rest.
+2. **D2, Low, copy: a comma followed by a capital letter in lists, where the em dash was a label separator.**
+   - `/ai/prompt-engineering/modules/1`: "Chain-of-Thought (CoT), Making the model show its reasoning" and "Not specifying what 'good' looks like, If you don't define success criteria".
+   - `/ai/prompt-engineering/modules/8`: "1. Depth, Domain-Specific Prompt Systems:", "2. Breadth, The Next Frontier:" and "3. Teaching, The Ultimate Mastery Test:".
+
+   A colon, or a lower-case letter after the comma, would read correctly.
+3. **D3, Low, build record: the CE figures lack what the build doc claims.** `2-build.md` says each redrawn figure has "a key, a caption and a screen-reader description". The CE "Six approaches by token efficiency" figure (`/ai/context-engineering`, `/ai/context-engineering/approaches`) has no `figcaption`. Neither CE figure has a `role="img"` description, though both are readable as text. Either fix the doc or add the caption.
+4. **D4, Low, existing before this build: inline code shows as raw backticks.** HE Exercises shows `` `{ blocked: true, reason: '…', incident: '2026-04-12' }` `` with visible backticks and an ellipsis. Measuring the harness shows about 15 more backtick pairs, and Resources shows 1. This was already in the text before this build.
+
+### Verdict
+
+**PASS+NOTES** for commit `2206ab7`. Every route loads clean at both widths. The About page is gone, the placeholders are hidden, and the banner, its "Why" and its links are correct. Figures, focus and reduced motion behave. D1 is a copy fix worth making before production, because several sentences now read as broken. It does not block a visitor.
+
+### Not checked
+
+- Contrast of the small mono labels and the 50% alpha tab focus outline was not measured. Both looked visible in the screenshots.
+- Only Chrome was tested. Safari and Firefox were not, and neither was a real phone.
+- Interactive widgets inside pages (CE Selector, Visualizer, HE quizzes, "Mark complete") were loaded but not exercised.
+- The copy read was a heuristic scan plus a sample, not a full editorial read.
+- Screen reader output was not listened to.
+
+### Sources, assumptions, open questions
+
+Sources: `AGENTS.md`, `2-build.md` ("Courses redesign (2026-12-26)"), `6-courses-design.md` (status line), `docs/research/prompting-goals-vs-steps-2026.md`, `client/src/sections/ai/**`, the pre-build tree at `2beb139`, and the runs in `.verify/evidence/courses-qa/`.
+Assumptions: the coordinator's note that the owner asked for this QA meets the gate for this section. Template brackets such as `[ROLE]` in prompt examples count as content, not placeholders. Code blocks (`pre` and `code`) are excluded from the copy rules, as the build doc does.
+Open question: should D1 and D2 be fixed by hand now, or folded into the editor's read that the build doc already recommends?
