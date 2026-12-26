@@ -219,3 +219,9 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 - Light QA passed on round 2 (PASS+NOTES, `78b5c5f`). A private preview was checked, then the owner said yes to going live.
 - `main` fast-forwarded to the branch; production deploy `dpl_3oqqmhrB6v3H8Xmdr4pzDc7KxZ7R` at xiongzhilim.vercel.app. Live pages checked on desktop and phone.
 - Backlog: the private learning map, and bringing the cream-themed courses and About page into the Atlas look.
+
+### 2026-12-26: Courses and About in the Atlas look
+
+- Built the approved courses design in order: `/ai` front door (`75756df`), About with words unchanged (`97c064d`), no dead ends with six redrawn figures and Simulator removed (`2dfd9df`), one course layout and module pages with their map place (`da0ab05`, `a587acd`).
+- Shared names (Techniques, Prompting levels, Harness levels), the review's clear-cut copy fixes, em dashes and ellipses removed from course text, and the approved 2026 banner with its sources.
+- Checked all 43 course routes plus About in Chrome at 1280 and 390. Not pushed. Placeholders and gaps in `project-context/2-build.md`.

@@ -192,3 +192,56 @@ Fixes for D-1 to D-7 in `3-qa.md`, checked on the preview build (port 4188) and 
 - **D-6.** The home orbit labels get a rim of page colour (SVG `paint-order: stroke` with `stroke-background`), so the orbit lines stop short of the letters.
 - **D-7.** The small map's boxes wrap their names instead of cutting them off.
 - **Files.** `dev/sampleDates.tsx`, `history.ts`, `pages/Home.tsx`, `components/AtlasPlate.tsx`, `components/MiniMachine.tsx`.
+
+## Courses redesign (2026-12-26)
+
+Status of this section: pending. Built from `5-courses-review.md` and `6-courses-design.md` (both approved 2026-12-26), in the approved order 1, 5, 4, then 2 and 3. Branch `claude/project-thread-c5d0es`, not pushed. Commits: `75756df` (front door), `97c064d` (About), `2dfd9df` (no dead ends), `da0ab05` and `a587acd` (one layout, module pages, copy).
+
+### Design choices
+
+- **One shell.** `/ai`, `/ai/*` and `/about` now render inside `AtlasShell`, so the header, footer and tokens match the Atlas. The cream `SiteShell` is left only for Digital Brain, the design page and Not found.
+- **Yellow only.** The Workshop palette was mapped to Atlas tokens by role (text, surface, border, good, bad). No per-course accent (design open question 1 was answered "yellow" by the mockups). `tokens.css` gained the shadcn names the old pages use (`--muted`, `--secondary`, `--accent`, `--popover`, `--destructive`) and `--good` and `--bad` for weak and strong prompt pairs.
+- **One course layout** (`components/CourseLayout.tsx`): breadcrumb Atlas / Courses / Course / page, then mono tabs with shared names. Context keeps its ten tabs (open question 3 on grouping is still open); Simulator is gone.
+- **Overviews** share a hero (eyebrow "Course n of 3", heading, lede, a dated line, actions) and a "This course on the AI map" box with numbered chips. Modules and Context pages are numbered rows, like the map legend.
+- **Module pages** use a 66ch reading column and a right rail with a reduced `MiniMachine`, the module's parts lit, each part's note and twin, and "Open X on the map". On phones the rail sits above the lesson (first in the DOM too, so focus order matches) and shows only the map box.
+- **Figures.** The four missing Harness diagrams and two Context placeholders became Atlas line figures (loop ring, hook chain, phase bars, three agents, context layers, approaches by token efficiency), each with a key, a caption and a screen-reader description.
+- **Banner** on the Prompt Engineering overview: the owner-approved line, with a "Why" disclosure (native `details`, keyboard and screen-reader friendly) giving the honest caveats and the three top sources from `docs/research/prompting-goals-vs-steps-2026.md`.
+- **Taste references**, borrowed as ideas only, Atlas tokens kept: 84-24.org (long-form technical storytelling with line-art figures and mono labels: the redrawn figures and the "Lesson · 1 of 7" labels), convodesign101.xyz (how a practice evolved over time: the dated 2026 banner), Moontopia (labelled hotspot illustrations: the map rail with lit, labelled parts), and the bvp.com pricing course (an editorial curriculum page: numbered module rows on the overviews and the front door).
+
+### Files
+
+New: `client/src/sections/ai/courseMap.ts`, `courses.ts`, `components/CourseKit.tsx`, `components/CourseLayout.tsx`, `components/Overview.tsx`, `components/ModuleRail.tsx`, `harness-engineering/components/Figures.tsx`, `context-engineering/components/Figures.tsx`.
+Rewritten: `AiLanding.tsx`, `client/src/pages/AboutMe.tsx`, the three course `pages/Home.tsx`, PE `pages/ModulePage.tsx`, HE `pages/ModuleDetail.tsx`.
+Restyled and copy-edited: every other page and content file under `client/src/sections/ai/`, `client/src/App.tsx`, `client/src/atlas/AtlasShell` nav state, `client/src/lib/siteConfig.ts`, the Atlas `tokens.css` and `atlas.css`.
+Deleted: the three course layouts, `layouts/SectionLayout.tsx`, `SimulatorPlaceholder.tsx`.
+Added: `docs/research/prompting-goals-vs-steps-2026.md` (the banner's sources, committed at the coordinator's request).
+
+### Where each approved change is met
+
+| Change | Where |
+|---|---|
+| 1. Courses front door | `/ai`, `AiLanding.tsx`: three numbered cards with counts, chips to `/atlas/ai?part=`, coverage figure ending "No course covers Data yet, and Post-training only lightly." |
+| 5. About in the Atlas look | `/about`, `AboutMe.tsx`; words verified unchanged by a word diff against the old file |
+| 4. No dead ends | Figures above; `/simulator` redirects to Modules; both Levels pages routed at `/levels` and linked from level badges; nine "Story:" tips reframed as "A common pattern" with no invented numbers |
+| 2. One overview layout | `CourseLayout.tsx`, `Overview.tsx`, the three `Home.tsx` |
+| 3. Module page with its map place | `ModuleRail.tsx`, PE `ModulePage.tsx`, HE `ModuleDetail.tsx`; prev and next links; "Claims in this section last checked" under four PE sections |
+| Shared vocabulary (review priority 4) | PE "Techniques" (tenet 2 named Chain-of-Thought, with the Thought Generation note), "Prompting levels" and "Harness levels", "Course" in place of "Mastery" |
+| Clear-cut copy fixes | P1 to P8, P11, P12, P15 to P19, C1 to C5, C7, C11, C12, C16, C18, C20 to C22, H2, H3, H5, H8, H11, H12, X2 to X5, X7, X8 |
+| Owner voice | No em dashes or ellipses left in course prose; the seven left are inside code samples |
+| Keyboard, 390px, reduced motion | Tab order checked on a module page; tabs and the banner's Why open by keyboard; all 43 routes have no horizontal overflow at 390; `MotionConfig reducedMotion="user"` wraps the courses |
+
+### Placeholders for the owner
+
+- `[date to confirm]` on every "Facts last checked" and "Claims in this section last checked" line, and in Module 1's context-window paragraph. No dates were invented.
+- `[who it is for: owner to confirm]` on each front-door card.
+- `[time to confirm]` for the eight Prompt Engineering module durations (Harness keeps its real minutes).
+- The redrawn figure captions are my reading of the old alt text and captions.
+
+### Left out or not checked
+
+- Context tab grouping (design question 3), map panels linking back to modules (question 6), and whether to hide the dated line until a date exists (question 7) are untouched.
+- Digital Brain has no link from the Atlas header (design question 4); its page still uses the cream shell.
+- Review items that needed a judgement call or a source were not changed, for example the Visualizer's model list and prices, Case Studies figures, and P20 and P21.
+- The em dash pass was mechanical, then sampled and fixed by hand; an editor's read of all course text is still worth doing.
+- Contrast of the small mono labels on the grid background was not measured. Checked only in Chrome, at 1280 and 390.
+- The JS bundle is still one chunk over 500 kB (Vite warning, unchanged in kind).
