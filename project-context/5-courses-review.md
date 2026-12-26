@@ -1,6 +1,11 @@
 # Courses and About: content and copy review
 
-Status: pending
+Status: approved (2026-12-26): all five priorities.
+
+Owner's answers (2026-12-26):
+- The harness "Story:" tips are not the owner's; the courses were generated earlier with another AI tool. Reframe or remove every first-person story so nothing reads as the owner's experience.
+- The course text follows the owner's voice rules: no em dashes, no ellipses.
+- A deeper rewrite of the lesson material is not yet decided.
 Agent: product-manager · Date: 2026-12-26 · Asked for by the owner on 2026-12-26 ("have product manager look through the courses content and copywriting")
 Gate: `project-context/0-review.md` is `approved (2026-12-20)`. This file changes no course content. It only proposes changes.
 

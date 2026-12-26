@@ -237,3 +237,10 @@ Format: **Decision** / **Why** / **Alternatives considered** / **Sean's call**
 - **Why**: The design review called the mockup's threads a guess; the task asked for threads only where data supports them.
 - **Alternatives**: Draw the mockup's three threads by hand; add an explicit "reaches" field to plates (a data change the owner has not asked for)
 - **Sean's call**: Not yet asked
+
+## D-034: Course fixes from the PM review
+- **Date**: 2026-12-26
+- **Decision**: Take all five priorities in `5-courses-review.md`: a courses front door, reframe the first-person "Story:" tips, date facts that age, one vocabulary across courses, close dead ends. Course text follows the owner's voice rules (no em dashes or ellipses).
+- **Why**: The stories were generated, not the owner's, and the courses should read in one voice and agree with the Atlas.
+- **Alternatives**: Leave the courses as they are until a full rewrite; fix copy only
+- **Sean's call**: Approved all five (2026-12-26). A deeper lesson rewrite is undecided.
