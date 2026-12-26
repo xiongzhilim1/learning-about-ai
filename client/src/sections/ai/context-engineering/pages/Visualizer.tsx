@@ -66,27 +66,27 @@ export default function Visualizer() {
   const layers: LayerConfig[] = useMemo(() => [
     {
       name: "Static Layer",
-      color: "text-blue-700",
-      bgColor: "bg-blue-100",
-      borderColor: "border-blue-300",
+      color: "text-secondary-foreground",
+      bgColor: "bg-card",
+      borderColor: "border-border",
       tokens: staticTokens,
       description: "System prompt, rules (CLAUDE.md), tool definitions, persona. Cached via KV-cache.",
       components: ["System prompt", "Tool definitions", "Rules/conventions", "Persona/identity"]
     },
     {
       name: "Dynamic Layer",
-      color: "text-amber-700",
-      bgColor: "bg-amber-100",
-      borderColor: "border-amber-300",
+      color: "text-primary",
+      bgColor: "bg-primary/10",
+      borderColor: "border-primary/40",
       tokens: dynamicTokens,
       description: "Retrieved context, compacted history, working memory, scratchpad.",
       components: ["RAG results", "Conversation history", "Working memory", "Todo/scratchpad"]
     },
     {
       name: "Ephemeral Layer",
-      color: "text-green-700",
-      bgColor: "bg-green-100",
-      borderColor: "border-green-300",
+      color: "text-good",
+      bgColor: "bg-good/10",
+      borderColor: "border-good/40",
       tokens: ephemeralTokens,
       description: "Current user message, fresh tool results. Processed once then evicted or promoted.",
       components: ["User message", "Tool results", "Observations", "Current turn data"]
@@ -104,10 +104,10 @@ export default function Visualizer() {
 
   // Utilization health
   const getHealthStatus = () => {
-    if (utilization <= 40) return { status: "Under-utilized", color: "text-blue-600", icon: Info, message: "You have significant headroom. Consider adding more context for better grounding." };
-    if (utilization <= 60) return { status: "Optimal", color: "text-green-600", icon: CheckCircle2, message: "You're in the optimal 40-60% utilization range. Good balance of context and reasoning headroom." };
-    if (utilization <= 80) return { status: "Caution", color: "text-amber-600", icon: AlertTriangle, message: "Approaching high utilization. Quality may degrade. Consider compaction." };
-    return { status: "Danger", color: "text-red-600", icon: AlertTriangle, message: "Context is over-filled. Expect instruction-following degradation and reasoning errors." };
+    if (utilization <= 40) return { status: "Under-utilized", color: "text-secondary-foreground", icon: Info, message: "You have significant headroom. Consider adding more context for better grounding." };
+    if (utilization <= 60) return { status: "Optimal", color: "text-good", icon: CheckCircle2, message: "You're in the optimal 40-60% utilization range. Good balance of context and reasoning headroom." };
+    if (utilization <= 80) return { status: "Caution", color: "text-primary", icon: AlertTriangle, message: "Approaching high utilization. Quality may degrade. Consider compaction." };
+    return { status: "Danger", color: "text-bad", icon: AlertTriangle, message: "Context is over-filled. Expect instruction-following degradation and reasoning errors." };
   };
 
   const health = getHealthStatus();
@@ -123,12 +123,12 @@ export default function Visualizer() {
 
   return (
     <div className="container py-16 md:py-24">
-      <motion.div {...fadeIn} className="max-w-5xl mx-auto">
+      <motion.div {...fadeIn} className="max-w-5xl">
         {/* Header */}
-        <p className="text-sm font-sans font-medium tracking-widest uppercase text-sienna mb-4">
+        <p className="text-sm font-sans font-medium tracking-widest uppercase text-primary mb-4">
           Interactive Tool
         </p>
-        <h1 className="text-3xl md:text-5xl font-bold mb-6" style={{ fontFamily: "'Fraunces', serif" }}>
+        <h1 className="text-3xl md:text-5xl mb-6" style={{ fontFamily: "inherit" }}>
           Context Window Visualizer
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mb-12">
@@ -148,7 +148,7 @@ export default function Visualizer() {
                   <button
                     key={key}
                     onClick={() => applyPreset(key)}
-                    className="text-left p-2 border border-border/50 rounded-md hover:border-primary/30 hover:bg-primary/5 transition-colors"
+                    className="text-left p-2 border border-border/50 hover:border-primary/30 hover:bg-primary/5 transition-colors"
                   >
                     <span className="text-[10px] font-sans font-medium block leading-tight">{preset.label}</span>
                   </button>
@@ -164,7 +164,7 @@ export default function Visualizer() {
               <select
                 value={model}
                 onChange={(e) => handleModelChange(e.target.value)}
-                className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card"
+                className="w-full px-3 py-2 border border-border text-sm bg-card"
               >
                 <option value="claude-3.5-sonnet">Claude 3.5 Sonnet (200K)</option>
                 <option value="gpt-4o">GPT-4o (128K)</option>
@@ -176,9 +176,9 @@ export default function Visualizer() {
 
             {/* Layer Sliders */}
             {[
-              { label: "Static Layer", value: staticTokens, setter: setStaticTokens, max: Math.round(totalWindow * 0.3), color: "accent-blue-600" },
-              { label: "Dynamic Layer", value: dynamicTokens, setter: setDynamicTokens, max: Math.round(totalWindow * 0.7), color: "accent-amber-600" },
-              { label: "Ephemeral Layer", value: ephemeralTokens, setter: setEphemeralTokens, max: Math.round(totalWindow * 0.4), color: "accent-green-600" }
+              { label: "Static Layer", value: staticTokens, setter: setStaticTokens, max: Math.round(totalWindow * 0.3), color: "accent-primary" },
+              { label: "Dynamic Layer", value: dynamicTokens, setter: setDynamicTokens, max: Math.round(totalWindow * 0.7), color: "accent-primary" },
+              { label: "Ephemeral Layer", value: ephemeralTokens, setter: setEphemeralTokens, max: Math.round(totalWindow * 0.4), color: "accent-good" }
             ].map((slider) => (
               <div key={slider.label}>
                 <div className="flex items-center justify-between mb-1">
@@ -202,7 +202,7 @@ export default function Visualizer() {
             ))}
 
             {/* Health Status */}
-            <div className={`p-4 border rounded-lg ${health.color === "text-green-600" ? "bg-green-50/50 border-green-200/50" : health.color === "text-amber-600" ? "bg-amber-50/50 border-amber-200/50" : health.color === "text-red-600" ? "bg-red-50/50 border-red-200/50" : "bg-blue-50/50 border-blue-200/50"}`}>
+            <div className={`p-4 border ${health.color === "text-good" ? "bg-good/10 border-good/40" : health.color === "text-primary" ? "bg-primary/10 border-primary/40" : health.color === "text-bad" ? "bg-bad/10 border-bad/40" : "bg-card border-border"}`}>
               <div className="flex items-center gap-2 mb-1">
                 <HealthIcon className={`w-4 h-4 ${health.color}`} />
                 <span className={`text-sm font-semibold ${health.color}`}>{health.status}</span>
@@ -211,8 +211,8 @@ export default function Visualizer() {
             </div>
 
             {/* Metrics */}
-            <div className="space-y-3 p-4 border border-border/50 rounded-lg bg-card">
-              <h4 className="text-xs font-sans font-semibold uppercase tracking-wider text-muted-foreground">Metrics</h4>
+            <div className="space-y-3 p-4 border border-border/50 bg-card">
+              <h4 className="text-xs font-sans font-normal uppercase tracking-wider text-muted-foreground">Metrics</h4>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <p className="text-xs text-muted-foreground">Utilization</p>
@@ -229,7 +229,7 @@ export default function Visualizer() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Smart Zone</p>
-                  <p className={`text-lg font-mono font-bold ${isInSmartZone ? "text-green-600" : "text-red-600"}`}>
+                  <p className={`text-lg font-mono font-bold ${isInSmartZone ? "text-good" : "text-bad"}`}>
                     {isInSmartZone ? "✓ Inside" : "✗ Outside"}
                   </p>
                 </div>
@@ -240,13 +240,13 @@ export default function Visualizer() {
           {/* Visualization */}
           <div className="lg:col-span-3">
             {/* Bar Visualization */}
-            <div className="border border-border/60 rounded-lg p-6 bg-card mb-6">
-              <h3 className="text-sm font-sans font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+            <div className="border border-border/60 p-6 bg-card mb-6">
+              <h3 className="text-sm font-sans font-normal uppercase tracking-wider text-muted-foreground mb-4">
                 Context Window Layout ({totalWindow.toLocaleString()} tokens total)
               </h3>
 
               {/* Stacked Bar */}
-              <div className="w-full h-16 rounded-lg overflow-hidden flex border border-border/40 mb-4">
+              <div className="w-full h-16 overflow-hidden flex border border-border/40 mb-4">
                 {layers.map((layer) => {
                   const pct = (layer.tokens / totalWindow) * 100;
                   if (pct < 0.5) return null;
@@ -267,11 +267,11 @@ export default function Visualizer() {
                 {/* Headroom */}
                 {reasoningPercent > 1 && (
                   <div
-                    className="bg-gray-50 border-r border-gray-200 flex items-center justify-center"
+                    className="bg-card border-r border-border flex items-center justify-center"
                     style={{ width: `${reasoningPercent}%` }}
                   >
                     {reasoningPercent > 8 && (
-                      <span className="text-xs font-mono text-gray-500">
+                      <span className="text-xs font-mono text-muted-foreground">
                         Headroom {reasoningPercent.toFixed(0)}%
                       </span>
                     )}
@@ -283,12 +283,12 @@ export default function Visualizer() {
               <div className="flex flex-wrap gap-4">
                 {layers.map((layer) => (
                   <div key={layer.name} className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-sm ${layer.bgColor} ${layer.borderColor} border`} />
+                    <div className={`w-3 h-3 ${layer.bgColor} ${layer.borderColor} border`} />
                     <span className="text-xs text-muted-foreground">{layer.name}</span>
                   </div>
                 ))}
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-sm bg-gray-50 border border-gray-200" />
+                  <div className="w-3 h-3 bg-card border border-border" />
                   <span className="text-xs text-muted-foreground">Reasoning Headroom</span>
                 </div>
               </div>
@@ -297,7 +297,7 @@ export default function Visualizer() {
             {/* Layer Details */}
             <div className="space-y-3">
               {layers.map((layer) => (
-                <div key={layer.name} className={`p-4 border rounded-lg ${layer.bgColor}/30 ${layer.borderColor}/50 border`}>
+                <div key={layer.name} className={`p-4 border ${layer.bgColor}/30 ${layer.borderColor}/50 border`}>
                   <div className="flex items-center justify-between mb-2">
                     <h4 className={`text-sm font-semibold ${layer.color}`}>{layer.name}</h4>
                     <span className="text-xs font-mono text-muted-foreground">
@@ -307,7 +307,7 @@ export default function Visualizer() {
                   <p className="text-xs text-muted-foreground mb-2">{layer.description}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {layer.components.map((comp) => (
-                      <span key={comp} className="text-[10px] font-mono px-1.5 py-0.5 bg-background/80 rounded border border-border/30">
+                      <span key={comp} className="text-[10px] font-mono px-1.5 py-0.5 bg-background/80 border border-border/30">
                         {comp}
                       </span>
                     ))}
@@ -317,8 +317,8 @@ export default function Visualizer() {
             </div>
 
             {/* Attention Geography */}
-            <div className="mt-6 p-4 border border-border/50 rounded-lg bg-card">
-              <h4 className="text-sm font-sans font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+            <div className="mt-6 p-4 border border-border/50 bg-card">
+              <h4 className="text-sm font-sans font-normal uppercase tracking-wider text-muted-foreground mb-3">
                 Attention Geography (U-Shaped Curve)
               </h4>
               <div className="relative h-24 w-full">
@@ -329,12 +329,12 @@ export default function Visualizer() {
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
-                    className="text-sienna/60"
+                    className="text-primary/60"
                   />
                   {/* Labels */}
-                  <text x="20" y="10" className="text-[8px] fill-green-600 font-sans">HIGH</text>
-                  <text x="180" y="75" className="text-[8px] fill-red-500 font-sans">LOW</text>
-                  <text x="360" y="10" className="text-[8px] fill-green-600 font-sans">HIGH</text>
+                  <text x="20" y="10" className="text-[8px] fill-good font-sans">HIGH</text>
+                  <text x="180" y="75" className="text-[8px] fill-bad font-sans">LOW</text>
+                  <text x="360" y="10" className="text-[8px] fill-good font-sans">HIGH</text>
                 </svg>
                 <div className="absolute bottom-0 left-0 right-0 flex justify-between text-[10px] text-muted-foreground font-mono px-2">
                   <span>Start (primacy)</span>

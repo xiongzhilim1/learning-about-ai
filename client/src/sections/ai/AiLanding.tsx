@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { useTitle } from "@/lib/useTitle";
 import { CheckedLine, Crumbs, Label, PartChips, Placeholder, abs } from "./components/CourseKit";
-import { courses, mapParts, mapPath, mapZones } from "./courseMap";
+import { mapParts, mapPath, mapZones } from "./courseMap";
+import { courses } from "./courses";
 
 /** The courses front door: three courses in order, and where each sits on the AI map. */
 export default function AiLanding() {

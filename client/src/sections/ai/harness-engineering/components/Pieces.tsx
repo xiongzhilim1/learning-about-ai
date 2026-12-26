@@ -5,12 +5,12 @@ import { Link } from "wouter";
 export function LevelBadge({ level, transition, asLink = false }: { level: string; transition?: string; asLink?: boolean }) {
   const badge = (
     <span
-      className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] tracking-wider border"
-      style={{ background: "rgba(90,126,102,0.1)", borderColor: "rgba(90,126,102,0.3)", color: "#5A7E66" }}
+      className="inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] tracking-wider border"
+      style={{ background: "color-mix(in oklab, var(--primary) 10%, transparent)", borderColor: "color-mix(in oklab, var(--primary) 30%, transparent)", color: "var(--primary)" }}
     >
       <span className="font-semibold">{level}</span>
       {transition && transition !== level && (
-        <span style={{ color: "rgba(90,126,102,0.6)" }}>{transition.replace(level, "").trim()}</span>
+        <span style={{ color: "color-mix(in oklab, var(--primary) 60%, transparent)" }}>{transition.replace(level, "").trim()}</span>
       )}
     </span>
   );
@@ -31,10 +31,10 @@ export function TenetChip({
   const sizeClass = size === "sm" ? "text-[10px] px-1.5 py-0.5" : "text-xs px-2 py-1";
   const inner = (
     <span
-      className={`inline-flex items-center gap-1.5 rounded font-mono tracking-wide border ${sizeClass}`}
+      className={`inline-flex items-center gap-1.5 font-mono tracking-wide border ${sizeClass}`}
       style={{
-        borderColor: `${tenet.accentColor.replace(")", " / 0.4)")}`,
-        backgroundColor: `${tenet.accentColor.replace(")", " / 0.1)")}`,
+        borderColor: `color-mix(in oklab, ${tenet.accentColor} 40%, transparent)`,
+        backgroundColor: `color-mix(in oklab, ${tenet.accentColor} 10%, transparent)`,
         color: tenet.accentColor,
       }}
     >
@@ -64,11 +64,11 @@ export function PageHeader({
       {eyebrow && (
         <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2">{eyebrow}</div>
       )}
-      <h1 className="text-3xl md:text-4xl font-semibold tracking-tight mb-2" style={{ fontFamily: "'Fraunces', serif" }}>
+      <h1 className="text-3xl md:text-4xl tracking-tight mb-2" style={{ fontFamily: "inherit" }}>
         {title}
       </h1>
       {description && (
-        <p className="text-muted-foreground max-w-3xl leading-relaxed" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+        <p className="text-muted-foreground max-w-3xl leading-relaxed" style={{ fontFamily: "inherit" }}>
           {description}
         </p>
       )}
@@ -80,7 +80,7 @@ export function CompletionDot({ complete }: { complete: boolean }) {
   return (
     <span
       className={`inline-block w-2 h-2 rounded-full ${
-        complete ? "bg-emerald-500" : "bg-border"
+ complete ? "bg-good" : "bg-border"
       }`}
     />
   );

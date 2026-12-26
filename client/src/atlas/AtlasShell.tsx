@@ -48,7 +48,7 @@ export default function AtlasShell({ children }: { children: ReactNode }) {
               <Link
                 key={href}
                 href={href}
-                aria-current={path === href ? "page" : undefined}
+                aria-current={path === href || (href === "/ai" && path.startsWith("/ai/")) ? "page" : undefined}
                 className="min-h-11 flex items-center text-muted-foreground hover:text-foreground aria-[current=page]:text-primary"
               >
                 {label}

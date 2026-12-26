@@ -29,7 +29,7 @@ export default function Tenets() {
         />
 
         {/* Quick index */}
-        <div className="rounded-lg border border-border bg-card mb-10">
+        <div className=" border border-border bg-card mb-10">
           <div className="px-4 py-3 border-b border-border">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">index</span>
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground ml-4">7 tenets</span>
@@ -39,14 +39,14 @@ export default function Tenets() {
               <a
                 key={t.id}
                 href={`#${t.id}`}
-                className="flex items-center gap-2 p-2 rounded-md hover:bg-card text-sm"
+                className="flex items-center gap-2 p-2 hover:bg-card text-sm"
               >
                 <span
-                  className="w-7 h-7 rounded flex items-center justify-center font-mono text-xs font-semibold"
+                  className="w-7 h-7 flex items-center justify-center font-mono text-xs font-semibold"
                   style={{
-                    backgroundColor: t.accentColor.replace(")", " / 0.15)"),
+                    backgroundColor: `color-mix(in oklab, ${t.accentColor} 15%, transparent)`,
                     color: t.accentColor,
-                    border: `1px solid ${t.accentColor.replace(")", " / 0.3)")}`,
+                    border: `1px solid color-mix(in oklab, ${t.accentColor} 30%, transparent)`,
                   }}
                 >
                   T{t.number}
@@ -68,13 +68,13 @@ export default function Tenets() {
 }
 
 function TenetSection({ tenet: t }: { tenet: Tenet }) {
-  const accentBg = t.accentColor.replace(")", " / 0.08)");
-  const accentBorder = t.accentColor.replace(")", " / 0.3)");
+  const accentBg = `color-mix(in oklab, ${t.accentColor} 8%, transparent)`;
+  const accentBorder = `color-mix(in oklab, ${t.accentColor} 30%, transparent)`;
 
   return (
     <section
       id={t.id}
-      className="scroll-mt-20 rounded-xl border p-6 md:p-8"
+      className="scroll-mt-20 border p-6 md:p-8"
       style={{
         borderColor: accentBorder,
         background: `linear-gradient(180deg, ${accentBg}, transparent 30%), var(--card)`,
@@ -82,9 +82,9 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
     >
       <div className="flex flex-wrap items-start gap-5 mb-6">
         <div
-          className="w-14 h-14 rounded-lg flex items-center justify-center font-mono text-lg font-semibold flex-shrink-0"
+          className="w-14 h-14 flex items-center justify-center font-mono text-lg font-semibold flex-shrink-0"
           style={{
-            backgroundColor: t.accentColor.replace(")", " / 0.15)"),
+            backgroundColor: `color-mix(in oklab, ${t.accentColor} 15%, transparent)`,
             color: t.accentColor,
             border: `1px solid ${accentBorder}`,
           }}
@@ -93,14 +93,14 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
         </div>
         <div className="flex-1 min-w-0">
           <h2
-            className="text-2xl md:text-3xl font-semibold tracking-tight"
-            style={{ fontFamily: "'Fraunces', serif" }}
+            className="text-2xl md:text-3xl tracking-tight"
+            style={{ fontFamily: "inherit" }}
           >
             {t.title}
           </h2>
           <p
             className="text-muted-foreground mt-1"
-            style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+            style={{ fontFamily: "inherit" }}
           >
             {t.subtitle}
           </p>
@@ -109,14 +109,14 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
 
       <p
         className="text-foreground/90 leading-relaxed mb-6"
-        style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+        style={{ fontFamily: "inherit" }}
       >
         {t.longDefinition}
       </p>
 
       {/* Key Question */}
       <div
-        className="rounded-lg border p-4 mb-6 flex gap-3 items-start"
+        className=" border p-4 mb-6 flex gap-3 items-start"
         style={{ borderColor: accentBorder, backgroundColor: accentBg }}
       >
         <Lightbulb className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: t.accentColor }} />
@@ -128,7 +128,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
 
       <div className="grid lg:grid-cols-2 gap-5 mb-6">
         {/* Best Practices */}
-        <div className="rounded-lg border border-border bg-card">
+        <div className=" border border-border bg-card">
           <div className="px-4 py-3 border-b border-border">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5" style={{ color: t.accentColor }} />
@@ -143,7 +143,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
                 </span>
                 <span
                   className="text-foreground/85"
-                  style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                  style={{ fontFamily: "inherit" }}
                 >
                   {p}
                 </span>
@@ -153,7 +153,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
         </div>
 
         {/* Trigger Phrases */}
-        <div className="rounded-lg border border-border bg-card">
+        <div className=" border border-border bg-card">
           <div className="px-4 py-3 border-b border-border">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5">
               <Quote className="w-3.5 h-3.5" style={{ color: t.accentColor }} />
@@ -165,7 +165,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
               <li key={i}>
                 <div
                   className="text-sm italic text-foreground/85 leading-snug"
-                  style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                  style={{ fontFamily: "inherit" }}
                 >
                   "{p.phrase}"
                 </div>
@@ -178,7 +178,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
 
       {/* Naive vs Engineered */}
       <div className="grid lg:grid-cols-2 gap-5">
-        <div className="rounded-lg border border-destructive/30 bg-card">
+        <div className=" border border-destructive/30 bg-card">
           <div className="px-4 py-3 border-b border-border bg-destructive/10">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-destructive">
               <AlertCircle className="w-3.5 h-3.5" />
@@ -186,14 +186,14 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
             </span>
           </div>
           <div className="px-4 py-3 space-y-3">
-            <pre className="bg-background border border-border rounded-md p-3 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed">
+            <pre className="bg-background border border-border p-3 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed">
               <code>{t.naive.code}</code>
             </pre>
             <div className="text-sm text-foreground/85 leading-relaxed">
               <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">PROBLEM</span>
               <p
                 className="mt-1"
-                style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                style={{ fontFamily: "inherit" }}
               >
                 {t.naive.problem}
               </p>
@@ -201,7 +201,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
           </div>
         </div>
 
-        <div className="rounded-lg border bg-card" style={{ borderColor: accentBorder }}>
+        <div className=" border bg-card" style={{ borderColor: accentBorder }}>
           <div className="px-4 py-3 border-b border-border" style={{ backgroundColor: accentBg }}>
             <span
               className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5"
@@ -212,14 +212,14 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
             </span>
           </div>
           <div className="px-4 py-3 space-y-3">
-            <pre className="bg-background border border-border rounded-md p-3 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed">
+            <pre className="bg-background border border-border p-3 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed">
               <code>{t.engineered.code}</code>
             </pre>
             <div className="text-sm text-foreground/85 leading-relaxed">
               <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">BENEFIT</span>
               <p
                 className="mt-1"
-                style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                style={{ fontFamily: "inherit" }}
               >
                 {t.engineered.benefit}
               </p>

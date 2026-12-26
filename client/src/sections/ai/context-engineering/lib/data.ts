@@ -735,13 +735,24 @@ export const practitionerChecklist: ChecklistSection[] = [
 ];
 
 // ============================================================
-// MAP LINKS: the parts of the Atlas AI map each page covers
+// COURSE PAGES: the order a reader meets them, with the map parts each covers
 // ============================================================
 
-export const pageParts: Record<string, AiPartId[]> = {
-  "mental-model": ["context-window", "inference"],
-  approaches: ["context-window", "retrieval", "memory", "skills", "sub-agents"],
-  tenets: ["context-window", "inference", "retrieval", "skills", "memory", "tool-results", "tools", "sub-agents"],
-  visualizer: ["context-window", "inference"],
-  "case-studies": ["harness"],
-};
+export interface CoursePage {
+  slug: string;
+  title: string;
+  note: string;
+  mapParts: AiPartId[];
+}
+
+export const coursePages: CoursePage[] = [
+  { slug: "mental-model", title: "The Mental Model", note: "What context engineering is, the three layers of a context window, and the seven forces that constrain it.", mapParts: ["context-window", "inference"] },
+  { slug: "approaches", title: "The Six Approaches", note: "Six ways to build the system that assembles what the model sees, and when each one works.", mapParts: ["context-window", "retrieval", "memory", "skills", "sub-agents"] },
+  { slug: "tenets", title: "The Twelve Tenets", note: "Working principles that hold across all six approaches, each shown naive beside engineered.", mapParts: ["context-window", "inference", "retrieval", "skills", "memory", "tool-results", "tools", "sub-agents"] },
+  { slug: "selector", title: "Approach Selector", note: "Six questions about your constraints, and the approach that fits them.", mapParts: [] },
+  { slug: "visualizer", title: "Context Window Visualizer", note: "Plan a token budget across the three layers and see its cost and headroom.", mapParts: ["context-window", "inference"] },
+  { slug: "recipes", title: "Recipes", note: "Code patterns for each tenet, with why each one works.", mapParts: [] },
+  { slug: "case-studies", title: "Case Studies", note: "How three well-known products describe their own context engineering in public.", mapParts: ["harness"] },
+  { slug: "checklist", title: "Practitioner's checklist", note: "The twelve tenets turned into checks to run before you launch.", mapParts: [] },
+  { slug: "sources", title: "Sources", note: "The framework articles, research papers and technical references behind the course.", mapParts: [] },
+];

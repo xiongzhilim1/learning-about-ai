@@ -34,11 +34,11 @@ export default function Checklist() {
     <div className="container py-16 md:py-24">
       <motion.div {...fadeIn}>
         {/* Header */}
-        <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-sm font-sans font-medium tracking-widest uppercase text-sienna mb-4">
+        <div className="max-w-4xl mb-12">
+          <p className="text-sm font-sans font-medium tracking-widest uppercase text-primary mb-4">
             Pre-Flight Check
           </p>
-          <h1 className="text-3xl md:text-5xl font-bold mb-6" style={{ fontFamily: "'Fraunces', serif" }}>
+          <h1 className="text-3xl md:text-5xl mb-6" style={{ fontFamily: "inherit" }}>
             Practitioner's Checklist
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
@@ -47,7 +47,7 @@ export default function Checklist() {
         </div>
 
         {/* Progress Bar */}
-        <div className="max-w-4xl mx-auto mb-8">
+        <div className="max-w-4xl mb-8">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-sans text-muted-foreground">
               {checkedCount} of {totalItems} items checked
@@ -68,7 +68,7 @@ export default function Checklist() {
         </div>
 
         {/* Checklist Sections */}
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div className="max-w-4xl space-y-6">
           {practitionerChecklist.map((section, sectionIdx) => {
             const sectionChecked = section.items.filter((_, i) => checked.has(`${sectionIdx}-${i}`)).length;
             const sectionComplete = sectionChecked === section.items.length;
@@ -76,17 +76,17 @@ export default function Checklist() {
             return (
               <div
                 key={section.title}
-                className={`border rounded-lg p-6 transition-all duration-200 ${
-                  sectionComplete ? "border-green-300 bg-green-50/30" : "border-border/50 bg-card"
+                className={`border p-6 transition-all duration-200 ${
+ sectionComplete ? "border-good/40 bg-good/10" : "border-border/50 bg-card"
                 }`}
               >
                 {/* Section Header */}
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-bold" style={{ fontFamily: "'Fraunces', serif" }}>
+                  <h2 className="text-lg" style={{ fontFamily: "inherit" }}>
                     {section.title}
                   </h2>
-                  <span className={`text-xs font-mono px-2 py-1 rounded ${
-                    sectionComplete ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"
+                  <span className={`text-xs font-mono px-2 py-1 ${
+ sectionComplete ? "bg-good/10 text-good" : "bg-muted text-muted-foreground"
                   }`}>
                     {sectionChecked}/{section.items.length}
                   </span>
@@ -105,12 +105,12 @@ export default function Checklist() {
                           className="w-full text-left flex items-start gap-3 group"
                         >
                           {isChecked ? (
-                            <CheckSquare className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
+                            <CheckSquare className="w-5 h-5 text-good shrink-0 mt-0.5" />
                           ) : (
                             <Square className="w-5 h-5 text-muted-foreground/50 group-hover:text-muted-foreground shrink-0 mt-0.5" />
                           )}
                           <span className={`text-sm leading-relaxed transition-colors ${
-                            isChecked ? "text-muted-foreground line-through" : "text-foreground/80 group-hover:text-foreground"
+ isChecked ? "text-muted-foreground line-through" : "text-foreground/80 group-hover:text-foreground"
                           }`}>
                             {item}
                           </span>
@@ -125,8 +125,8 @@ export default function Checklist() {
         </div>
 
         {/* Summary */}
-        <div className="max-w-4xl mx-auto mt-12 p-8 bg-parchment border border-border/50 rounded-lg">
-          <h3 className="text-xl font-bold mb-4" style={{ fontFamily: "'Fraunces', serif" }}>
+        <div className="max-w-4xl mt-12 p-8 bg-card border border-border/50 ">
+          <h3 className="text-xl font-normal mb-4" style={{ fontFamily: "inherit" }}>
             How to Use This Checklist
           </h3>
           <div className="space-y-3 text-sm text-foreground/80 leading-relaxed">

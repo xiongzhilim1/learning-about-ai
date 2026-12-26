@@ -21,7 +21,7 @@ export const TENETS: Tenet[] = [
     number: 1,
     title: "The Harness is the Artifact",
     subtitle: "Not the model — the system around it.",
-    accentColor: "oklch(0.65 0.15 250)",
+    accentColor: "var(--primary)",
     accentClass: "tenet-1",
     shortDefinition:
       "The model is a commodity input. The harness is where your engineering value lives.",
@@ -76,7 +76,7 @@ fi`,
     number: 2,
     title: "The Cybernetic Loop",
     subtitle: "Feedforward guides + feedback sensors.",
-    accentColor: "oklch(0.72 0.16 70)",
+    accentColor: "var(--primary)",
     accentClass: "tenet-2",
     shortDefinition:
       "A reliable agent is regulated by guides that steer it before action and sensors that correct it after.",
@@ -131,7 +131,7 @@ echo "OK: migration + rollback verified"`,
     number: 3,
     title: "Context is a Budget, Not a Dump",
     subtitle: "Working memory is scarce. Curate ruthlessly.",
-    accentColor: "oklch(0.65 0.14 160)",
+    accentColor: "var(--primary)",
     accentClass: "tenet-3",
     shortDefinition:
       "The context window is the agent's working memory. Filling it with irrelevant content causes context rot and degraded reasoning.",
@@ -182,7 +182,7 @@ context.append({
     number: 4,
     title: "State Must Be Externalized",
     subtitle: "Durable artifacts survive context resets.",
-    accentColor: "oklch(0.68 0.16 50)",
+    accentColor: "var(--primary)",
     accentClass: "tenet-4",
     shortDefinition:
       "Long-running tasks will outlive any context window. The agent must externalize its state into durable, structured artifacts.",
@@ -241,7 +241,7 @@ on_phase_boundary:
     number: 5,
     title: "The Ratchet",
     subtitle: "Every mistake becomes a rule.",
-    accentColor: "oklch(0.65 0.20 25)",
+    accentColor: "var(--primary)",
     accentClass: "tenet-5",
     shortDefinition:
       "Every agent mistake is a permanent signal. The harness tightens with each failure so that specific failure becomes structurally impossible.",
@@ -297,7 +297,7 @@ def execute(cmd):
     number: 6,
     title: "Separation of Generation and Evaluation",
     subtitle: "Don't let the agent grade its own homework.",
-    accentColor: "oklch(0.62 0.18 295)",
+    accentColor: "var(--primary)",
     accentClass: "tenet-6",
     shortDefinition:
       "LLMs are sycophantic graders of their own work. Complex tasks require separating the agent that does the work from the agent that judges it.",
@@ -359,7 +359,7 @@ while not approved:
     number: 7,
     title: "Safe Autonomy",
     subtitle: "Explicit boundaries, not vibes.",
-    accentColor: "oklch(0.65 0.13 195)",
+    accentColor: "var(--primary)",
     accentClass: "tenet-7",
     shortDefinition:
       "To let agents run unattended without losing control, the harness must enforce strict, inspectable boundaries.",

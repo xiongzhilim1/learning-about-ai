@@ -1,5 +1,5 @@
 import { Route, Switch, Router } from "wouter";
-import ContextEngineeringLayout from "./ContextEngineeringLayout";
+import CourseLayout from "../components/CourseLayout";
 import Home from "./pages/Home";
 import MentalModel from "./pages/MentalModel";
 import Approaches from "./pages/Approaches";
@@ -15,7 +15,7 @@ import NotFound from "@/pages/NotFound";
 export default function ContextEngineeringRoutes() {
   return (
     <Router base="/context-engineering">
-      <ContextEngineeringLayout>
+      <CourseLayout slug="context-engineering">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/mental-model" component={MentalModel} />
@@ -29,7 +29,7 @@ export default function ContextEngineeringRoutes() {
           <Route path="/sources" component={Sources} />
           <Route component={NotFound} />
         </Switch>
-      </ContextEngineeringLayout>
+      </CourseLayout>
     </Router>
   );
 }

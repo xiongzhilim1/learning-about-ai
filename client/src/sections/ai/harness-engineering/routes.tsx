@@ -1,5 +1,6 @@
 import { Redirect, Route, Switch, Router } from "wouter";
-import HarnessEngineeringLayout from "./HarnessEngineeringLayout";
+import CourseLayout from "../components/CourseLayout";
+import { MODULES } from "./content/modules";
 import Home from "./pages/Home";
 import MentalModel from "./pages/MentalModel";
 import Tenets from "./pages/Tenets";
@@ -13,7 +14,7 @@ import NotFound from "@/pages/NotFound";
 export default function HarnessEngineeringRoutes() {
   return (
     <Router base="/harness-engineering">
-      <HarnessEngineeringLayout>
+      <CourseLayout slug="harness-engineering" moduleLabel={(slug) => `Module ${MODULES.find((m) => m.slug === slug)?.number ?? ""}`}>
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/mental-model" component={MentalModel} />
@@ -29,7 +30,7 @@ export default function HarnessEngineeringRoutes() {
           </Route>
           <Route component={NotFound} />
         </Switch>
-      </HarnessEngineeringLayout>
+      </CourseLayout>
     </Router>
   );
 }

@@ -75,7 +75,7 @@ export default function Resources() {
         />
 
         {/* Map legend / filter */}
-        <div className="rounded-lg border border-border bg-card p-5 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className=" border border-border bg-card p-5 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-start gap-3">
             <MapIcon className="w-5 h-5 text-primary mt-0.5" />
             <div>
@@ -84,7 +84,7 @@ export default function Resources() {
               </div>
               <div
                 className="text-xs text-muted-foreground mt-1"
-                style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                style={{ fontFamily: "inherit" }}
               >
                 {totalPrimary} marked <span className="text-primary">primary</span> — the
                 must-read core if you only have a weekend.
@@ -94,8 +94,8 @@ export default function Resources() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setMode("all")}
-              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-md border transition-colors ${
-                mode === "all"
+              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition-colors ${
+ mode === "all"
                   ? "bg-primary/15 border-primary/40 text-primary"
                   : "border-border text-muted-foreground hover:text-foreground"
               }`}
@@ -104,8 +104,8 @@ export default function Resources() {
             </button>
             <button
               onClick={() => setMode("primary")}
-              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-md border transition-colors ${
-                mode === "primary"
+              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider border transition-colors ${
+ mode === "primary"
                   ? "bg-primary/15 border-primary/40 text-primary"
                   : "border-border text-muted-foreground hover:text-foreground"
               }`}
@@ -116,7 +116,7 @@ export default function Resources() {
         </div>
 
         {/* Cluster nav */}
-        <div className="rounded-lg border border-border bg-card p-4 mb-10">
+        <div className=" border border-border bg-card p-4 mb-10">
           <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-3 flex items-center gap-2">
             <Compass className="w-3.5 h-3.5" />
             JUMP TO CLUSTER
@@ -126,7 +126,7 @@ export default function Resources() {
               <a
                 key={cluster}
                 href={`#${cluster}`}
-                className="inline-flex items-center gap-2 text-xs px-3 py-1.5 border border-border rounded-md hover:border-primary/40 hover:bg-muted/30 transition-colors"
+                className="inline-flex items-center gap-2 text-xs px-3 py-1.5 border border-border hover:border-primary/40 hover:bg-muted/30 transition-colors"
               >
                 <span className="text-primary">{CLUSTER_ICON[cluster]}</span>
                 <span className="text-foreground/85">{CLUSTER_META[cluster].title}</span>
@@ -146,14 +146,14 @@ export default function Resources() {
           return (
             <section key={cluster} id={cluster} className="mb-14 scroll-mt-24">
               <div className="flex items-start gap-4 mb-5">
-                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 text-primary flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 bg-primary/10 border border-primary/30 text-primary flex items-center justify-center flex-shrink-0">
                   {CLUSTER_ICON[cluster]}
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-3 mb-1">
                     <h2
-                      className="text-xl font-semibold tracking-tight"
-                      style={{ fontFamily: "'Fraunces', serif" }}
+                      className="text-xl tracking-tight"
+                      style={{ fontFamily: "inherit" }}
                     >
                       {meta.title}
                     </h2>
@@ -163,7 +163,7 @@ export default function Resources() {
                   </div>
                   <p
                     className="text-sm text-muted-foreground leading-relaxed max-w-3xl"
-                    style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                    style={{ fontFamily: "inherit" }}
                   >
                     {meta.intro}
                   </p>
@@ -179,14 +179,14 @@ export default function Resources() {
         })}
 
         {/* Attribution */}
-        <div className="rounded-lg border border-border bg-card p-5 mt-8">
+        <div className=" border border-border bg-card p-5 mt-8">
           <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-2">
             <BookOpen className="w-3.5 h-3.5" />
             ATTRIBUTION
           </div>
           <p
             className="text-sm text-foreground/80 leading-relaxed"
-            style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+            style={{ fontFamily: "inherit" }}
           >
             Most of this catalog is curated from{" "}
             <a
@@ -217,13 +217,13 @@ function ResourceCard({ source: s }: { source: Source }) {
       href={s.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="rounded-lg border border-border bg-card p-5 hover:border-primary/40 group block"
+      className=" border border-border bg-card p-5 hover:border-primary/40 group block"
     >
       <div className="flex items-start justify-between gap-3 mb-2">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground truncate">{s.author}</span>
           {s.primary && (
-            <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-primary/15 text-primary border border-primary/30">
+            <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 bg-primary/15 text-primary border border-primary/30">
               primary
             </span>
           )}
@@ -231,20 +231,20 @@ function ResourceCard({ source: s }: { source: Source }) {
         <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
       </div>
       <h3
-        className="font-semibold leading-snug mb-2 group-hover:text-primary transition-colors"
-        style={{ fontFamily: "'Fraunces', serif" }}
+        className="font-normal leading-snug mb-2 group-hover:text-primary transition-colors"
+        style={{ fontFamily: "inherit" }}
       >
         {s.title}
       </h3>
       <p
         className="text-sm text-foreground/80 leading-relaxed mb-3"
-        style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+        style={{ fontFamily: "inherit" }}
       >
         {s.annotation}
       </p>
       <div
         className="text-xs text-foreground/70 leading-relaxed border-l-2 border-primary/30 pl-3 italic"
-        style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+        style={{ fontFamily: "inherit" }}
       >
         {s.whyItMatters}
       </div>

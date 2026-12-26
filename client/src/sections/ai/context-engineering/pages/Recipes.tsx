@@ -603,11 +603,11 @@ async def fan_out_research(
 ];
 
 const categoryLabels: Record<string, { label: string; color: string }> = {
-  layout: { label: "Layout & Structure", color: "bg-blue-50 text-blue-700" },
-  compaction: { label: "Compaction", color: "bg-amber-50 text-amber-700" },
-  retrieval: { label: "Retrieval", color: "bg-purple-50 text-purple-700" },
-  tools: { label: "Tools & Agents", color: "bg-green-50 text-green-700" },
-  memory: { label: "Memory & State", color: "bg-teal-50 text-teal-700" }
+  layout: { label: "Layout & Structure", color: "bg-card text-secondary-foreground" },
+  compaction: { label: "Compaction", color: "bg-primary/10 text-primary" },
+  retrieval: { label: "Retrieval", color: "bg-card text-secondary-foreground" },
+  tools: { label: "Tools & Agents", color: "bg-good/10 text-good" },
+  memory: { label: "Memory & State", color: "bg-good/10 text-good" }
 };
 
 export default function Recipes() {
@@ -629,11 +629,11 @@ export default function Recipes() {
     <div className="container py-16 md:py-24">
       <motion.div {...fadeIn}>
         {/* Header */}
-        <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-sm font-sans font-medium tracking-widest uppercase text-sienna mb-4">
+        <div className="max-w-4xl mb-12">
+          <p className="text-sm font-sans font-medium tracking-widest uppercase text-primary mb-4">
             Implementation Patterns
           </p>
-          <h1 className="text-3xl md:text-5xl font-bold mb-6" style={{ fontFamily: "'Fraunces', serif" }}>
+          <h1 className="text-3xl md:text-5xl mb-6" style={{ fontFamily: "inherit" }}>
             Recipes
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
@@ -642,12 +642,12 @@ export default function Recipes() {
         </div>
 
         {/* Category Filter */}
-        <div className="max-w-4xl mx-auto mb-8">
+        <div className="max-w-4xl mb-8">
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setActiveCategory("all")}
-              className={`px-3 py-1.5 text-xs font-sans font-medium rounded-md transition-colors ${
-                activeCategory === "all" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
+              className={`px-3 py-1.5 text-xs font-sans font-medium transition-colors ${
+ activeCategory === "all" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
               All ({recipes.length})
@@ -658,8 +658,8 @@ export default function Recipes() {
                 <button
                   key={key}
                   onClick={() => setActiveCategory(key)}
-                  className={`px-3 py-1.5 text-xs font-sans font-medium rounded-md transition-colors ${
-                    activeCategory === key ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
+                  className={`px-3 py-1.5 text-xs font-sans font-medium transition-colors ${
+ activeCategory === key ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {label} ({count})
@@ -670,18 +670,18 @@ export default function Recipes() {
         </div>
 
         {/* Recipes */}
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="max-w-4xl space-y-8">
           {filteredRecipes.map((recipe) => (
-            <div key={recipe.id} className="border border-border/60 rounded-lg overflow-hidden bg-card">
+            <div key={recipe.id} className="border border-border/60 overflow-hidden bg-card">
               {/* Recipe Header */}
               <div className="p-6 border-b border-border/40">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className={`text-xs font-sans font-medium px-2 py-0.5 rounded ${categoryLabels[recipe.category].color}`}>
+                  <span className={`text-xs font-sans font-medium px-2 py-0.5 ${categoryLabels[recipe.category].color}`}>
                     {categoryLabels[recipe.category].label}
                   </span>
-                  <span className="text-xs font-mono text-sienna">{recipe.tenet}</span>
+                  <span className="text-xs font-mono text-primary">{recipe.tenet}</span>
                 </div>
-                <h3 className="text-lg font-bold mb-1" style={{ fontFamily: "'Fraunces', serif" }}>
+                <h3 className="text-lg font-normal mb-1" style={{ fontFamily: "inherit" }}>
                   {recipe.title}
                 </h3>
                 <p className="text-sm text-muted-foreground">{recipe.description}</p>
@@ -689,11 +689,11 @@ export default function Recipes() {
 
               {/* Code Block */}
               <div className="relative">
-                <div className="flex items-center justify-between px-4 py-2 bg-[#1e1e2e] border-b border-[#313244]">
-                  <span className="text-xs font-mono text-[#a6adc8]">{recipe.language}</span>
+                <div className="flex items-center justify-between px-4 py-2 bg-[var(--foreground)] border-b border-[var(--foreground)]">
+                  <span className="text-xs font-mono text-[var(--secondary-foreground)]">{recipe.language}</span>
                   <button
                     onClick={() => copyCode(recipe.id, recipe.code)}
-                    className="text-xs font-sans text-[#a6adc8] hover:text-white flex items-center gap-1 transition-colors"
+                    className="text-xs font-sans text-[var(--secondary-foreground)] hover:text-white flex items-center gap-1 transition-colors"
                   >
                     {copiedId === recipe.id ? (
                       <><Check className="w-3 h-3" /> Copied</>
@@ -702,8 +702,8 @@ export default function Recipes() {
                     )}
                   </button>
                 </div>
-                <pre className="p-4 bg-[#1e1e2e] overflow-x-auto text-sm leading-relaxed">
-                  <code className="text-[#cdd6f4] font-mono text-xs">
+                <pre className="p-4 bg-[var(--foreground)] overflow-x-auto text-sm leading-relaxed">
+                  <code className="text-[var(--foreground)] font-mono text-xs">
                     {recipe.code}
                   </code>
                 </pre>
@@ -711,7 +711,7 @@ export default function Recipes() {
 
               {/* Explanation */}
               <div className="p-6 bg-muted/20 border-t border-border/40">
-                <h4 className="text-xs font-sans font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                <h4 className="text-xs font-sans font-normal uppercase tracking-wider text-muted-foreground mb-2">
                   Why This Works
                 </h4>
                 <p className="text-sm text-foreground/80 leading-relaxed">

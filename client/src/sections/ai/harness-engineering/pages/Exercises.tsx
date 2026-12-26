@@ -12,9 +12,9 @@ import {
 import { useState } from "react";
 
 const DIFFICULTY_STYLES: Record<string, string> = {
-  Beginner: "bg-emerald-50 text-emerald-600 border-emerald-600/30",
-  Intermediate: "bg-amber-50 text-amber-600 border-amber-600/30",
-  Advanced: "bg-rose-50 text-rose-600 border-rose-600/30",
+  Beginner: "bg-good/10 text-good border-good/40",
+  Intermediate: "bg-primary/10 text-primary border-primary/40",
+  Advanced: "bg-bad/10 text-bad border-bad/40",
 };
 
 export default function Exercises() {
@@ -37,8 +37,8 @@ export default function Exercises() {
             return (
               <div
                 key={ex.slug}
-                className={`rounded-lg border border-border bg-card transition-all ${
-                  done ? "border-emerald-600/40" : open ? "border-primary/50" : ""
+                className={` border border-border bg-card transition-all ${
+ done ? "border-good/40" : open ? "border-primary/50" : ""
                 }`}
               >
                 <button
@@ -52,9 +52,9 @@ export default function Exercises() {
                         EXERCISE {String(ex.number).padStart(2, "0")}
                       </span>
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded font-mono border ${
-                          DIFFICULTY_STYLES[ex.difficulty]
-                        }`}
+                        className={`text-[10px] px-2 py-0.5 font-mono border ${
+ DIFFICULTY_STYLES[ex.difficulty]
+ }`}
                       >
                         {ex.difficulty.toUpperCase()}
                       </span>
@@ -63,20 +63,20 @@ export default function Exercises() {
                       ))}
                     </div>
                     <h2
-                      className="text-xl font-semibold tracking-tight"
-                      style={{ fontFamily: "'Fraunces', serif" }}
+                      className="text-xl tracking-tight"
+                      style={{ fontFamily: "inherit" }}
                     >
                       {ex.title}
                     </h2>
                     <p
                       className="text-sm text-muted-foreground mt-1 line-clamp-2"
-                      style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                      style={{ fontFamily: "inherit" }}
                     >
                       {ex.scenario}
                     </p>
                   </div>
                   <div
-                    className={`p-1 rounded transition-transform ${open ? "rotate-90" : ""}`}
+                    className={`p-1 transition-transform ${open ? "rotate-90" : ""}`}
                   >
                     <RotateCw className="w-4 h-4 text-muted-foreground" />
                   </div>
@@ -86,7 +86,7 @@ export default function Exercises() {
                   <div className="border-t border-border p-5 space-y-5">
                     <div className="text-sm leading-relaxed text-foreground/85">
                       <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">SCENARIO</span>
-                      <span style={{ fontFamily: "'Source Sans 3', sans-serif" }}>{ex.scenario}</span>
+                      <span style={{ fontFamily: "inherit" }}>{ex.scenario}</span>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-4">
@@ -102,7 +102,7 @@ export default function Exercises() {
                       />
                     </div>
 
-                    <div className="rounded-lg border border-primary/30 bg-card">
+                    <div className=" border border-primary/30 bg-card">
                       <div className="px-4 py-3 border-b border-border bg-primary/10">
                         <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-primary">
                           <ListChecks className="w-3.5 h-3.5" />
@@ -117,7 +117,7 @@ export default function Exercises() {
                             </span>
                             <span
                               className="text-foreground/85"
-                              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                              style={{ fontFamily: "inherit" }}
                             >
                               {step}
                             </span>
@@ -163,18 +163,18 @@ function ExBlock({
 }) {
   const styles = {
     default: "border-border bg-card",
-    success: "border-emerald-600/30 bg-emerald-50/50",
+    success: "border-good/40 bg-good/10",
     muted: "border-border bg-background/40",
   }[tone];
   return (
-    <div className={`rounded-lg border p-4 ${styles}`}>
+    <div className={` border p-4 ${styles}`}>
       <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 mb-2">
         {icon}
         {title}
       </div>
       <p
         className="text-sm text-foreground/85 leading-relaxed"
-        style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+        style={{ fontFamily: "inherit" }}
       >
         {body}
       </p>

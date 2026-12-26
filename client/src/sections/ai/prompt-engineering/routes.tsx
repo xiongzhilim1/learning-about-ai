@@ -1,5 +1,5 @@
 import { Route, Switch, Router } from "wouter";
-import PromptEngineeringLayout from "./PromptEngineeringLayout";
+import CourseLayout from "../components/CourseLayout";
 import Home from "./pages/Home";
 import ModulesListPage from "./pages/ModulesListPage";
 import ModulePage from "./pages/ModulePage";
@@ -12,7 +12,7 @@ import NotFound from "@/pages/NotFound";
 export default function PromptEngineeringRoutes() {
   return (
     <Router base="/prompt-engineering">
-      <PromptEngineeringLayout>
+      <CourseLayout slug="prompt-engineering" moduleLabel={(id) => `Module ${id}`}>
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/modules" component={ModulesListPage} />
@@ -23,7 +23,7 @@ export default function PromptEngineeringRoutes() {
           <Route path="/resources" component={ResourcesPage} />
           <Route component={NotFound} />
         </Switch>
-      </PromptEngineeringLayout>
+      </CourseLayout>
     </Router>
   );
 }

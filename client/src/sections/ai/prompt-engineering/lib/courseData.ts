@@ -51,6 +51,8 @@ export interface ContentSection {
   body: string;
   type: "text" | "example" | "tip" | "exercise-preview";
   promptExample?: { bad?: string; good: string; explanation?: string };
+  /** Holds claims about models, sizes or research that go out of date; the page shows a "last checked" line under it. */
+  checked?: boolean;
 }
 
 export interface ProficiencyLevel {
@@ -67,8 +69,8 @@ export const tenets: Tenet[] = [
     name: "In-Context Learning",
     shortName: "ICL",
     icon: "🔍",
-    color: "#C75B39",
-    colorLight: "rgba(199,91,57,0.10)",
+    color: "var(--primary)",
+    colorLight: "color-mix(in oklab, var(--primary) 10%, transparent)",
     definition: "Providing the LLM with examples of desired input-output pairs within the prompt itself, enabling the model to learn the pattern and apply it to new inputs without any parameter updates.",
     keyQuestion: "Do I have examples to show the model?",
     whenToUse: "Consistent formatting, domain-specific tasks, style matching, classification tasks, and any scenario where showing is more effective than telling.",
@@ -93,11 +95,11 @@ export const tenets: Tenet[] = [
   },
   {
     id: 2,
-    name: "Thought Generation",
+    name: "Chain-of-Thought",
     shortName: "CoT",
     icon: "🧠",
-    color: "#5A7E66",
-    colorLight: "rgba(90,126,102,0.10)",
+    color: "var(--primary)",
+    colorLight: "color-mix(in oklab, var(--primary) 10%, transparent)",
     definition: "Prompting the LLM to articulate its reasoning process step-by-step before arriving at a conclusion, making the model's logic transparent and improving accuracy on complex tasks.",
     keyQuestion: "Does this task require reasoning or multi-step logic?",
     whenToUse: "Mathematical calculations, logical analysis, multi-step problem solving, decision justification, comparative analysis, and any task where showing work improves accuracy.",
@@ -126,8 +128,8 @@ export const tenets: Tenet[] = [
     name: "Decomposition",
     shortName: "DEC",
     icon: "🧩",
-    color: "#9E8A3A",
-    colorLight: "rgba(158,138,58,0.15)",
+    color: "var(--primary)",
+    colorLight: "color-mix(in oklab, var(--primary) 15%, transparent)",
     definition: "Breaking complex problems into smaller, manageable sub-questions or sub-tasks, solving each independently, and then synthesizing the results into a comprehensive solution.",
     keyQuestion: "Is this too complex for a single prompt?",
     whenToUse: "Strategy documents, comprehensive plans, multi-faceted research, complex analysis, proposal generation, and any task that has multiple distinct components.",
@@ -155,8 +157,8 @@ export const tenets: Tenet[] = [
     name: "Ensembling",
     shortName: "ENS",
     icon: "🎭",
-    color: "#6B4D96",
-    colorLight: "rgba(107,77,150,0.10)",
+    color: "var(--primary)",
+    colorLight: "color-mix(in oklab, var(--primary) 10%, transparent)",
     definition: "Using multiple prompts, perspectives, or variations to solve the same problem, then aggregating the diverse responses to produce a more robust, well-rounded solution.",
     keyQuestion: "Is this high-stakes enough to warrant multiple perspectives?",
     whenToUse: "Critical decisions, client-facing content, high-stakes communications, strategy development, and any scenario where a single perspective might miss important angles.",
@@ -184,8 +186,8 @@ export const tenets: Tenet[] = [
     name: "Self-Criticism",
     shortName: "SC",
     icon: "🪞",
-    color: "#A33D5C",
-    colorLight: "rgba(163,61,92,0.10)",
+    color: "var(--primary)",
+    colorLight: "color-mix(in oklab, var(--primary) 10%, transparent)",
     definition: "Prompting the LLM to critique, evaluate, and iteratively improve its own outputs through structured review cycles, producing progressively higher-quality results.",
     keyQuestion: "Should I validate and refine this output before using it?",
     whenToUse: "Final deliverables, complex writing, client-facing content, proposals, any high-quality output where first drafts are rarely sufficient.",
@@ -241,11 +243,13 @@ export const modules: Module[] = [
       },
       {
         title: "Tokens, Context Windows, and Why They Matter",
+        checked: true,
         type: "text",
         body: "Every model has a context window — a maximum number of tokens it can process in a single conversation. Think of it as the model's working memory. Everything must fit inside this window: your system prompt, your instructions, any examples you provide, the conversation history, AND the model's response.\n\nCurrent context window sizes (as of early 2026):\n• GPT-4o: 128K tokens (~96,000 words)\n• Claude 3.5 Sonnet: 200K tokens (~150,000 words)\n• Gemini 1.5 Pro: 2M tokens (~1.5M words)\n• Llama 3: 128K tokens (~96,000 words)\n\nThese numbers sound enormous, but they fill up faster than you'd expect — especially when you're providing examples, context documents, or having multi-turn conversations.\n\nPractical implications for your prompting:\n\n1. Long prompts eat into response space. If your prompt uses 80% of the context window, the model only has 20% left for its response. Be strategic about what you include.\n\n2. Relevant context beats more context. Don't dump everything you have into the prompt. Select the information that's actually relevant to the task. A focused 500-word prompt with the right context will outperform a 5,000-word prompt with everything including the kitchen sink.\n\n3. Recency bias is real. In very long contexts, models tend to pay more attention to content at the beginning and end of the prompt. If you're providing a long document, put the most important instructions at the start and the task at the end.\n\n4. Token count ≠ word count. Special characters, code, and non-English languages often use more tokens per word. When working near the limit, use a tokenizer tool to check your actual token count.",
       },
       {
         title: "What LLMs Are Good At (and What They're Not)",
+        checked: true,
         type: "tip",
         body: "Setting realistic expectations is the difference between productive AI use and constant frustration. Here's an honest assessment:\n\nWhat LLMs excel at:\n• Synthesis and summarization — condensing large amounts of information into structured summaries\n• Reformatting and transformation — converting data between formats (prose to table, email to bullet points, code to documentation)\n• Brainstorming and ideation — generating diverse options, angles, and approaches you might not have considered\n• Pattern matching and classification — categorizing text, identifying sentiment, extracting entities\n• Writing and editing — drafting, rewriting, adjusting tone, and improving clarity\n• Translation — between languages, between technical and non-technical, between formats\n• Explaining complex topics — breaking down difficult concepts into accessible language\n\nWhat LLMs struggle with:\n• Real-time or recent information — models have a training cutoff date and don't know what happened yesterday\n• Precise mathematics — they can reason about math conceptually but make arithmetic errors; use a calculator for exact numbers\n• Guaranteed factual accuracy — they can 'hallucinate' plausible-sounding but false information with complete confidence\n• Counting and spatial reasoning — surprisingly weak at tasks like 'how many r's in strawberry'\n• Memory between conversations — each conversation starts fresh unless you explicitly provide context\n• Verifying their own claims — they can't fact-check themselves against external sources\n• Truly novel reasoning — they recombine patterns from training data rather than reasoning from first principles\n\nThe practical takeaway: use LLMs as powerful first-draft generators and thinking partners, not as authoritative sources of truth. Always verify critical facts, double-check numbers, and apply your own judgment to the output.",
       },
@@ -261,6 +265,7 @@ export const modules: Module[] = [
       },
       {
         title: "Temperature, Sampling, and Other Controls",
+        checked: true,
         type: "tip",
         body: "Beyond your prompt text, most AI platforms expose parameters that influence how the model generates its response. Understanding the key ones helps you fine-tune outputs for different tasks.\n\nTemperature (0-2): Controls randomness in token selection. At temperature 0, the model always picks the single most likely next token — producing deterministic, consistent outputs. At temperature 1+, it samples more broadly from probable tokens — producing more varied, creative, and sometimes surprising outputs.\n\nPractical temperature guide:\n• 0 - 0.3: Factual analysis, data extraction, classification, code generation. You want consistency and accuracy.\n• 0.4 - 0.7: Business writing, summaries, explanations. Balanced between consistency and natural variation.\n• 0.8 - 1.2: Creative brainstorming, ideation, storytelling. You want diversity and unexpected connections.\n• 1.3+: Experimental. Outputs become increasingly random and may lose coherence.\n\nTop-p (nucleus sampling, 0-1): An alternative to temperature. Instead of adjusting randomness across all tokens, top-p considers only the smallest set of tokens whose cumulative probability exceeds p. Top-p of 0.9 means the model considers tokens that together account for 90% of the probability mass. Lower values = more focused; higher values = more diverse. Most users should adjust either temperature OR top-p, not both.\n\nMax tokens: Sets a hard limit on response length. Useful when you need concise outputs or want to prevent the model from rambling. Note: this is a hard cutoff — the model will stop mid-sentence if it hits the limit. It's better to specify desired length in your prompt ('respond in under 200 words') and use max tokens as a safety net.\n\nSystem prompt vs. user prompt: Many platforms let you set a 'system prompt' that defines the AI's overall behavior, separate from your specific request. System prompts are ideal for persistent instructions (role, tone, constraints) that apply across an entire conversation. User prompts are for specific tasks.\n\nFor most prompting work, the defaults are fine. Focus your energy on writing better prompts — that's where 90% of the improvement comes from. Adjust parameters only when you have a specific reason.",
       },
@@ -422,6 +427,7 @@ export const modules: Module[] = [
     content: [
       {
         title: "Why Reasoning Prompts Matter",
+        checked: true,
         type: "text",
         body: "In Module 3, you learned to control who the AI is and how it communicates. Now we tackle how it thinks. This module is where you cross from L2 (AI Assisted) to L3 (AI Accelerated) — the level where you can get the model to produce genuine analysis, not just pattern-matched responses.\n\nBy default, LLMs don't reason — they predict the most likely next token. When you ask 'Should we increase ad spend?', the model generates a plausible-sounding answer by pattern-matching against similar text in its training data. It's not actually analyzing your situation.\n\nReasoning prompts change this. By forcing the model to show its work — to think step by step, explore multiple paths, or verify its own logic — you activate a fundamentally different mode of operation. Research by Wei et al. (2022) showed that Chain-of-Thought prompting improves accuracy by 10-40% on reasoning tasks. That's not a marginal improvement — it's the difference between a useful tool and a unreliable one.",
       },

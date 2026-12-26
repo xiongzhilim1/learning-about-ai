@@ -27,7 +27,7 @@ export default function MentalModel() {
         />
 
         {/* Equation */}
-        <div className="rounded-lg border border-border bg-card mb-10">
+        <div className=" border border-border bg-card mb-10">
           <div className="px-4 py-3 border-b border-border">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">core.equation</span>
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground ml-4">canonical</span>
@@ -50,7 +50,7 @@ export default function MentalModel() {
             </div>
             <p
               className="text-sm text-muted-foreground mt-6 max-w-3xl"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               The Agent is the complete running system. The LLM is the probabilistic reasoning
               engine — the CPU. The Harness is everything else: the loop that drives the cycle, the
@@ -69,26 +69,26 @@ export default function MentalModel() {
                 <button
                   key={c.id}
                   onClick={() => setActive(c.id)}
-                  className={`w-full text-left p-4 rounded-lg border transition-all ${
-                    active === c.id
-                      ? "border-primary/60 bg-card"
+                  className={`w-full text-left p-4 border transition-all ${
+ active === c.id
+ ? "border-primary/60 bg-card"
                       : "border-border bg-card/40 hover:border-primary/30"
                   }`}
                   style={
                     active === c.id
                       ? {
-                          boxShadow: `0 0 0 1px ${c.color.replace(")", " / 0.4)")}, 0 4px 16px ${c.color.replace(")", " / 0.15)")}`,
+                          boxShadow: `0 0 0 1px color-mix(in oklab, ${c.color} 40%, transparent), 0 4px 16px color-mix(in oklab, ${c.color} 15%, transparent)`,
                         }
                       : undefined
                   }
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-9 h-9 rounded-md flex items-center justify-center"
+                      className="w-9 h-9 flex items-center justify-center"
                       style={{
-                        backgroundColor: c.color.replace(")", " / 0.12)"),
+                        backgroundColor: `color-mix(in oklab, ${c.color} 12%, transparent)`,
                         color: c.color,
-                        border: `1px solid ${c.color.replace(")", " / 0.3)")}`,
+                        border: `1px solid color-mix(in oklab, ${c.color} 30%, transparent)`,
                       }}
                     >
                       {ICONS[c.id]}
@@ -99,7 +99,7 @@ export default function MentalModel() {
                     </div>
                     <ArrowRight
                       className={`w-4 h-4 transition-opacity ${
-                        active === c.id ? "opacity-100 text-primary" : "opacity-0"
+ active === c.id ? "opacity-100 text-primary" : "opacity-0"
                       }`}
                     />
                   </div>
@@ -109,7 +109,7 @@ export default function MentalModel() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-lg border border-border bg-card sticky top-20">
+            <div className=" border border-border bg-card sticky top-20">
               <div className="px-4 py-3 border-b border-border">
                 <div className="flex items-center gap-2">
                   <span
@@ -122,30 +122,30 @@ export default function MentalModel() {
               </div>
               <div className="px-4 py-3">
                 <h3
-                  className="text-2xl font-semibold tracking-tight mb-1"
-                  style={{ fontFamily: "'Fraunces', serif" }}
+                  className="text-2xl font-normal tracking-tight mb-1"
+                  style={{ fontFamily: "inherit" }}
                 >
                   {activeComp.name}
                 </h3>
                 <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-4">{activeComp.role}</div>
                 <p
                   className="text-foreground/85 leading-relaxed mb-6"
-                  style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                  style={{ fontFamily: "inherit" }}
                 >
                   {activeComp.description}
                 </p>
 
                 <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2">EXAMPLE</div>
-                <pre className="bg-background border border-border rounded-md p-3 text-xs font-mono overflow-x-auto whitespace-pre-wrap">
+                <pre className="bg-background border border-border p-3 text-xs font-mono overflow-x-auto whitespace-pre-wrap">
                   <code>{activeComp.example}</code>
                 </pre>
 
                 <div className="mt-6 grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 rounded-md bg-muted/50 border border-border">
+                  <div className="p-3 bg-muted/50 border border-border">
                     <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">SHAPES</div>
                     <div>What the LLM sees and can do.</div>
                   </div>
-                  <div className="p-3 rounded-md bg-muted/50 border border-border">
+                  <div className="p-3 bg-muted/50 border border-border">
                     <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">CONSTRAINS</div>
                     <div>What the LLM cannot bypass.</div>
                   </div>
@@ -156,33 +156,33 @@ export default function MentalModel() {
         </div>
 
         {/* Visual flow */}
-        <div className="mt-12 rounded-lg border border-border bg-card">
+        <div className="mt-12 border border-border bg-card">
           <div className="px-4 py-3 border-b border-border">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">flow.sketch</span>
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground ml-4">one loop iteration</span>
           </div>
           <div className="px-4 py-3">
             <div className="grid grid-cols-1 md:grid-cols-7 items-stretch gap-2 text-xs font-mono">
-              <FlowStep label="State" sub="rehydrate" color="#b08040" />
+              <FlowStep label="State" sub="rehydrate" color="var(--primary)" />
               <FlowArrow />
-              <FlowStep label="Context" sub="render" color="#3d9970" />
+              <FlowStep label="Context" sub="render" color="var(--primary)" />
               <FlowArrow />
-              <FlowStep label="LLM" sub="reason" color="#4a7ebf" />
+              <FlowStep label="LLM" sub="reason" color="var(--primary)" />
               <FlowArrow />
-              <FlowStep label="Hook" sub="pre-tool" color="#8b5fbf" />
+              <FlowStep label="Hook" sub="pre-tool" color="var(--primary)" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-7 items-stretch gap-2 text-xs font-mono mt-2">
-              <FlowStep label="State" sub="commit" color="#b08040" />
+              <FlowStep label="State" sub="commit" color="var(--primary)" />
               <FlowArrowReverse />
-              <FlowStep label="Context" sub="append" color="#3d9970" />
+              <FlowStep label="Context" sub="append" color="var(--primary)" />
               <FlowArrowReverse />
-              <FlowStep label="Hook" sub="post-tool" color="#8b5fbf" />
+              <FlowStep label="Hook" sub="post-tool" color="var(--primary)" />
               <FlowArrowReverse />
-              <FlowStep label="Tool" sub="execute" color="#c49040" />
+              <FlowStep label="Tool" sub="execute" color="var(--primary)" />
             </div>
             <p
               className="text-xs text-muted-foreground mt-6 max-w-3xl"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               One loop iteration moves left-to-right on the top row and right-to-left on the
               bottom: the harness rehydrates state, renders context, calls the LLM, runs pre-tool
@@ -208,13 +208,13 @@ function EquationPart({
   const styles = {
     primary: "border-primary/40 bg-primary/10 text-primary",
     muted: "border-border bg-background/50 text-foreground",
-    accent: "border-emerald-600/40 bg-emerald-50 text-emerald-600",
+    accent: "border-good/40 bg-good/10 text-good",
   }[tone];
   return (
-    <div className={`p-5 rounded-lg border text-center ${styles}`}>
+    <div className={`p-5 border text-center ${styles}`}>
       <div
         className="text-2xl font-semibold tracking-tight"
-        style={{ fontFamily: "'Fraunces', serif" }}
+        style={{ fontFamily: "inherit" }}
       >
         {label}
       </div>
@@ -226,10 +226,10 @@ function EquationPart({
 function FlowStep({ label, sub, color }: { label: string; sub: string; color: string }) {
   return (
     <div
-      className="p-3 rounded-md border text-center"
+      className="p-3 border text-center"
       style={{
-        borderColor: `${color}66`,
-        backgroundColor: `${color}14`,
+        borderColor: `color-mix(in oklab, ${color} 40%, transparent)`,
+        backgroundColor: `color-mix(in oklab, ${color} 8%, transparent)`,
         color,
       }}
     >

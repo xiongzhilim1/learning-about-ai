@@ -110,12 +110,12 @@ const typeIcons: Record<string, React.ReactNode> = {
 };
 
 const typeColors: Record<string, { bg: string; text: string }> = {
-  paper: { bg: "rgba(120,90,160,0.08)", text: "#785AA0" },
-  guide: { bg: "rgba(199,91,57,0.08)", text: "#C75B39" },
-  course: { bg: "rgba(123,158,135,0.08)", text: "#5A7E66" },
-  tool: { bg: "rgba(196,163,90,0.08)", text: "#9E8A3A" },
-  article: { bg: "rgba(45,42,38,0.06)", text: "#5A5550" },
-  video: { bg: "rgba(180,70,100,0.08)", text: "#B44664" },
+  paper: { bg: "color-mix(in oklab, var(--primary) 8%, transparent)", text: "var(--primary)" },
+  guide: { bg: "color-mix(in oklab, var(--primary) 8%, transparent)", text: "var(--primary)" },
+  course: { bg: "color-mix(in oklab, var(--primary) 8%, transparent)", text: "var(--primary)" },
+  tool: { bg: "color-mix(in oklab, var(--primary) 8%, transparent)", text: "var(--primary)" },
+  article: { bg: "color-mix(in oklab, var(--card) 6%, transparent)", text: "var(--secondary-foreground)" },
+  video: { bg: "color-mix(in oklab, var(--primary) 8%, transparent)", text: "var(--primary)" },
 };
 
 export default function ResourcesPage() {
@@ -124,26 +124,26 @@ export default function ResourcesPage() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden" style={{ minHeight: "280px" }}>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #2D2A26 0%, #3D3530 50%, #4A3F38 100%)" }}>
-          <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 80% 30%, rgba(120,90,160,0.15) 0%, transparent 60%)" }} />
-          <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 20% 70%, rgba(199,91,57,0.1) 0%, transparent 50%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, var(--card) 0%, var(--card) 50%, var(--card) 100%)" }}>
+          <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 80% 30%, color-mix(in oklab, var(--primary) 15%, transparent) 0%, transparent 60%)" }} />
+          <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 20% 70%, color-mix(in oklab, var(--primary) 10%, transparent) 0%, transparent 50%)" }} />
         </div>
         <div className="container relative z-10 py-14 md:py-18">
           <span
             className="text-xs font-semibold tracking-widest uppercase mb-3 block"
-            style={{ color: "#C4A3D4", fontFamily: "'Source Sans 3', sans-serif" }}
+            style={{ color: "var(--foreground)", fontFamily: "inherit" }}
           >
             Further Reading
           </span>
           <h1
-            className="text-3xl md:text-5xl font-bold mb-4"
-            style={{ fontFamily: "'Fraunces', serif", color: "#FAF7F2" }}
+            className="text-3xl md:text-5xl mb-4"
+            style={{ fontFamily: "inherit", color: "var(--foreground)" }}
           >
             Resources & References
           </h1>
           <p
             className="text-base md:text-lg"
-            style={{ color: "#D4CFC8", fontFamily: "'Source Sans 3', sans-serif", maxWidth: "560px" }}
+            style={{ color: "var(--secondary-foreground)", fontFamily: "inherit", maxWidth: "560px" }}
           >
             Curated collection of academic papers, official guides, courses, and tools
             to deepen your prompt engineering expertise beyond this course.
@@ -160,63 +160,63 @@ export default function ResourcesPage() {
               href={resource.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-5 rounded-xl border transition-all duration-300 hover:shadow-lg hover:scale-[1.01] no-underline block"
-              style={{ background: "#FDFBF7", borderColor: "#E8E0D4" }}
+              className="p-5 border transition-all duration-300 hover:scale-[1.01] no-underline block"
+              style={{ background: "transparent", borderColor: "var(--border)" }}
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                <div className="w-9 h-9 flex items-center justify-center shrink-0"
                   style={{ background: typeColors[resource.type].bg, color: typeColors[resource.type].text }}>
                   {typeIcons[resource.type]}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded"
+                    <span className="text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 "
                       style={{
                         background: typeColors[resource.type].bg,
                         color: typeColors[resource.type].text,
-                        fontFamily: "'Source Sans 3', sans-serif",
+                        fontFamily: "inherit",
                       }}>
                       {resource.type}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold mb-1.5" style={{ fontFamily: "'Fraunces', serif", color: "#2D2A26" }}>
+                  <h3 className="text-base font-normal mb-1.5" style={{ fontFamily: "inherit", color: "var(--foreground)" }}>
                     {resource.title}
                   </h3>
-                  <p className="text-xs leading-relaxed mb-3" style={{ color: "#5A5550", fontFamily: "'Source Sans 3', sans-serif" }}>
+                  <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--secondary-foreground)", fontFamily: "inherit" }}>
                     {resource.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {resource.tags.map((tag) => (
                       <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full"
                         style={{
-                          background: "#F0EBE3",
-                          color: "#6B6560",
-                          fontFamily: "'Source Sans 3', sans-serif",
+                          background: "transparent",
+                          color: "var(--muted-foreground)",
+                          fontFamily: "inherit",
                         }}>
                         {tag}
                       </span>
                     ))}
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 shrink-0 mt-1" style={{ color: "#7A7570" }} />
+                <ExternalLink className="w-4 h-4 shrink-0 mt-1" style={{ color: "var(--muted-foreground)" }} />
               </div>
             </a>
           ))}
         </div>
 
         {/* Attribution */}
-        <div className="mt-12 p-6 rounded-xl border" style={{ background: "#F5F0E8", borderColor: "#E8E0D4" }}>
-          <h3 className="text-lg font-bold mb-3" style={{ fontFamily: "'Fraunces', serif", color: "#2D2A26" }}>
+        <div className="mt-12 p-6 border" style={{ background: "transparent", borderColor: "var(--border)" }}>
+          <h3 className="text-lg font-normal mb-3" style={{ fontFamily: "inherit", color: "var(--foreground)" }}>
             About This Course
           </h3>
-          <p className="text-sm leading-relaxed mb-3" style={{ color: "#4A453E", fontFamily: "'Source Sans 3', sans-serif" }}>
+          <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--foreground)", fontFamily: "inherit" }}>
             The Prompting Mastery training program is built on the taxonomy established in
             "The Prompt Report: A Systematic Survey of Prompting Techniques" by Schulhoff et al. (2024).
             The 5 Core Tenets — In-Context Learning, Thought Generation, Decomposition, Ensembling,
             and Self-Criticism — represent the five meta-categories of text-based prompting techniques
             identified in this comprehensive survey of 58+ techniques.
           </p>
-          <p className="text-sm leading-relaxed" style={{ color: "#4A453E", fontFamily: "'Source Sans 3', sans-serif" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--foreground)", fontFamily: "inherit" }}>
             The proficiency framework (L0-L5) provides a structured progression path from AI novice
             to AI-native practitioner, with each level building on the tenet mastery of the previous level.
             Course exercises are designed to develop practical skills at each proficiency level through

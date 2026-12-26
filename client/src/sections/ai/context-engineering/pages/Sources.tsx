@@ -11,9 +11,9 @@ const fadeIn = {
 };
 
 const categoryConfig = {
-  framework: { label: "Framework Articles", icon: BookOpen, color: "text-blue-700 bg-blue-50" },
-  research: { label: "Research Papers", icon: FlaskConical, color: "text-purple-700 bg-purple-50" },
-  technical: { label: "Technical References", icon: Wrench, color: "text-emerald-700 bg-emerald-50" }
+  framework: { label: "Framework Articles", icon: BookOpen, color: "text-secondary-foreground bg-card" },
+  research: { label: "Research Papers", icon: FlaskConical, color: "text-secondary-foreground bg-card" },
+  technical: { label: "Technical References", icon: Wrench, color: "text-good bg-good/10" }
 };
 
 type Category = "all" | "framework" | "research" | "technical";
@@ -32,11 +32,11 @@ export default function Sources() {
     <div className="container py-16 md:py-24">
       <motion.div {...fadeIn}>
         {/* Header */}
-        <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-sm font-sans font-medium tracking-widest uppercase text-sienna mb-4">
+        <div className="max-w-4xl mb-12">
+          <p className="text-sm font-sans font-medium tracking-widest uppercase text-primary mb-4">
             The Library
           </p>
-          <h1 className="text-3xl md:text-5xl font-bold mb-6" style={{ fontFamily: "'Fraunces', serif" }}>
+          <h1 className="text-3xl md:text-5xl mb-6" style={{ fontFamily: "inherit" }}>
             Source Catalog
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
@@ -46,7 +46,7 @@ export default function Sources() {
 
 
         {/* Filter Tabs */}
-        <div className="max-w-5xl mx-auto mb-8">
+        <div className="max-w-5xl mb-8">
           <div className="flex flex-wrap gap-2">
             {[
               { key: "all" as Category, label: `All (${sources.length})` },
@@ -57,9 +57,9 @@ export default function Sources() {
               <button
                 key={tab.key}
                 onClick={() => setFilter(tab.key)}
-                className={`px-4 py-2 text-sm font-sans rounded-md transition-colors ${
-                  filter === tab.key
-                    ? "bg-primary text-primary-foreground"
+                className={`px-4 py-2 text-sm font-sans transition-colors ${
+ filter === tab.key
+ ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -70,7 +70,7 @@ export default function Sources() {
         </div>
 
         {/* Sources List */}
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-5xl">
           <div className="space-y-3">
             {filtered.map((source) => {
               const config = categoryConfig[source.category];
@@ -81,7 +81,7 @@ export default function Sources() {
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block p-5 border border-border/50 rounded-lg hover:border-primary/30 hover:shadow-sm transition-all duration-200 bg-card group"
+                  className="block p-5 border border-border/50 hover:border-primary/30 transition-all duration-200 bg-card group"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-4 flex-1">
@@ -90,7 +90,7 @@ export default function Sources() {
                       </span>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-foreground group-hover:text-sienna transition-colors">
+                          <h3 className="font-normal text-foreground group-hover:text-primary transition-colors">
                             {source.title}
                           </h3>
                           <ExternalLink className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -103,7 +103,7 @@ export default function Sources() {
                         </p>
                       </div>
                     </div>
-                    <span className={`text-xs font-sans font-medium px-2 py-1 rounded shrink-0 flex items-center gap-1 ${config.color}`}>
+                    <span className={`text-xs font-sans font-medium px-2 py-1 shrink-0 flex items-center gap-1 ${config.color}`}>
                       <Icon className="w-3 h-3" />
                       {source.category}
                     </span>
@@ -115,18 +115,18 @@ export default function Sources() {
         </div>
 
         {/* Summary Stats */}
-        <div className="max-w-5xl mx-auto mt-12 p-6 bg-parchment border border-border/50 rounded-lg">
+        <div className="max-w-5xl mt-12 p-6 bg-card border border-border/50 ">
           <div className="grid grid-cols-3 gap-6 text-center">
             <div>
-              <p className="text-2xl font-bold text-sienna font-mono">{frameworkSources.length}</p>
+              <p className="text-2xl font-bold text-primary font-mono">{frameworkSources.length}</p>
               <p className="text-xs font-sans text-muted-foreground mt-1">Framework Articles</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-sienna font-mono">{researchSources.length}</p>
+              <p className="text-2xl font-bold text-primary font-mono">{researchSources.length}</p>
               <p className="text-xs font-sans text-muted-foreground mt-1">Research Papers</p>
             </div>
             <div>
-              <p className="text-2xl font-bold text-sienna font-mono">{technicalSources.length}</p>
+              <p className="text-2xl font-bold text-primary font-mono">{technicalSources.length}</p>
               <p className="text-xs font-sans text-muted-foreground mt-1">Technical References</p>
             </div>
           </div>

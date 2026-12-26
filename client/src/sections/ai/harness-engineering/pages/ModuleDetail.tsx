@@ -1,4 +1,4 @@
-import { LevelBadge, PageHeader, TenetChip } from "@/sections/ai/harness-engineering/components/Pieces";
+import { PageHeader, TenetChip } from "@/sections/ai/harness-engineering/components/Pieces";
 import { Button } from "@/components/ui/button";
 import { MODULES, Section } from "@/sections/ai/harness-engineering/content/modules";
 import { SOURCES_BY_ID } from "@/sections/ai/harness-engineering/content/sources";
@@ -6,16 +6,12 @@ import { useTitle } from "@/lib/useTitle";
 import { HarnessFigure } from "@/sections/ai/harness-engineering/components/Figures";
 import {
   AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
   Bot,
   BookOpen,
   Brain,
   CheckCircle2,
   ChevronRight,
-  Clock,
   Database,
-  GraduationCap,
   HelpCircle,
   Info,
   Lightbulb,
@@ -28,6 +24,8 @@ import {
 } from "lucide-react";
 import { Link, useParams } from "wouter";
 import { useState } from "react";
+import { Label } from "../../components/CourseKit";
+import { MapRail, ModuleGrid, PrevNext, SectionList } from "../../components/ModuleRail";
 
 export default function ModuleDetail() {
   useTitle("Module Detail — Harness Engineering");
@@ -65,61 +63,43 @@ export default function ModuleDetail() {
     });
   };
 
+  const headed = m.sections.map((s, i) => ({ s, i, title: sectionTitle(s) })).filter((x) => x.title);
+
   return (
     <>
-      <div className="container py-10 max-w-4xl">
-        <Link
-          href="/modules"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4"
-          style={{ fontFamily: "'Source Sans 3', sans-serif" }}
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          All modules
-        </Link>
-
-        {/* Header */}
-        <div className="border-b border-border pb-6 mb-8">
-          <div className="flex items-center gap-3 mb-3 flex-wrap">
-            <LevelBadge level={m.level} transition={m.levelTransition} asLink />
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-              <Clock className="w-3 h-3" />
-              <span className="font-mono">{m.estimatedReadingMinutes} min read</span>
-            </span>
-            <span className="font-mono text-xs text-muted-foreground">
-              · MODULE {String(m.number).padStart(2, "0")} of {MODULES.length}
-            </span>
-          </div>
-          <h1
-            className="text-3xl md:text-4xl font-semibold tracking-tight mb-3"
-            style={{ fontFamily: "'Fraunces', serif" }}
-          >
-            {m.title}
-          </h1>
-          <p
-            className="text-muted-foreground leading-relaxed text-lg max-w-3xl"
-            style={{ fontFamily: "'Source Sans 3', sans-serif" }}
-          >
-            {m.summary}
-          </p>
-          <div className="flex flex-wrap gap-1.5 mt-4">
-            {m.tenetIds.map((id) => (
-              <TenetChip key={id} tenetId={id} />
-            ))}
-          </div>
+      <header className="flex flex-col gap-4">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-atlas-mono text-[13px] uppercase tracking-[0.06em] text-primary">
+          <span>Module {m.number} of {MODULES.length}</span>
+          <span aria-hidden="true">·</span>
+          <Link href="/levels" className="underline underline-offset-4 hover:text-foreground">Harness level {m.levelTransition.replace("→", "to")}</Link>
+          <span aria-hidden="true">·</span>
+          <span>{m.estimatedReadingMinutes} min read</span>
+        </p>
+        <h1 className="text-[clamp(2.25rem,5vw,4rem)] leading-[1.05]">{m.title}</h1>
+        <p className="max-w-[66ch] text-lg leading-relaxed text-secondary-foreground">{m.summary}</p>
+        <div className="flex flex-wrap gap-1.5">
+          {m.tenetIds.map((id) => (
+            <TenetChip key={id} tenetId={id} />
+          ))}
         </div>
+      </header>
 
+      <ModuleGrid
+        rail={<MapRail parts={m.mapParts} />}
+        railExtra={headed.length > 0 && <SectionList titles={headed.map((x) => x.title!)} />}
+      >
         {/* RefundCo case-study context */}
         <div
-          className="rounded-lg border border-border bg-card mb-8"
-          style={{ borderColor: "#5A7E6640", background: "#5A7E6615" }}
+          className=" border border-border bg-card"
+          style={{ borderColor: "color-mix(in oklab, var(--primary) 25%, transparent)", background: "color-mix(in oklab, var(--primary) 8%, transparent)" }}
         >
           <div
             className="px-4 py-3 border-b border-border"
-            style={{ background: "#5A7E6615" }}
+            style={{ background: "color-mix(in oklab, var(--primary) 8%, transparent)" }}
           >
             <span
               className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5"
-              style={{ color: "#5A7E66" }}
+              style={{ color: "var(--primary)" }}
             >
               <Microscope className="w-3.5 h-3.5" />
               REFUNDCO · CASE STUDY CONTEXT
@@ -128,7 +108,7 @@ export default function ModuleDetail() {
           <div className="px-4 py-3">
             <p
               className="text-sm text-foreground/85 leading-relaxed"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               {m.caseStudyContext}
             </p>
@@ -136,20 +116,20 @@ export default function ModuleDetail() {
         </div>
 
         {/* Learning outcomes */}
-        <div className="rounded-lg border border-border bg-card mb-10">
+        <div className=" border border-border bg-card">
           <div className="px-4 py-3 border-b border-border">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5">
-              <Target className="w-3.5 h-3.5" style={{ color: "#5A7E66" }} />
+              <Target className="w-3.5 h-3.5" style={{ color: "var(--primary)" }} />
               LEARNING OUTCOMES
             </span>
           </div>
           <ul className="px-4 py-3 space-y-2.5">
             {m.learningOutcomes.map((o, i) => (
               <li key={i} className="flex gap-2.5 text-sm">
-                <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "#5A7E66" }} />
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "var(--primary)" }} />
                 <span
                   className="text-foreground/85"
-                  style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                  style={{ fontFamily: "inherit" }}
                 >
                   {o}
                 </span>
@@ -158,49 +138,34 @@ export default function ModuleDetail() {
           </ul>
         </div>
 
-        {/* Sections */}
-        <article className="space-y-6">
-          {m.sections.map((s, i) => (
-            <SectionRenderer key={i} section={s} />
-          ))}
+        <article className="flex flex-col gap-8">
+          {m.sections.map((s, i) => {
+            const at = headed.findIndex((x) => x.i === i);
+            return (
+              <div key={i} id={at >= 0 ? `section-${at + 1}` : undefined} className="scroll-mt-6">
+                <SectionRenderer section={s} />
+              </div>
+            );
+          })}
         </article>
 
-        {/* Coach Tips */}
-        <div
-          className="mt-10 rounded-lg border border-border bg-card"
-          style={{ borderColor: "#5A7E6640", background: "#5A7E6615" }}
-        >
-          <div
-            className="px-4 py-3 border-b border-border"
-            style={{ background: "#5A7E6615" }}
-          >
-            <span
-              className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5"
-              style={{ color: "#5A7E66" }}
-            >
-              <GraduationCap className="w-3.5 h-3.5" />
-              COACH'S TIPS
-            </span>
-          </div>
-          <ul className="px-4 py-3 space-y-3">
-            {m.coachTips.map((tip, i) => (
-              <li key={i} className="flex gap-3 text-sm">
-                <span className="font-mono text-xs mt-1" style={{ color: "#5A7E66" }}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span
-                  className="text-foreground/90 leading-relaxed"
-                  style={{ fontFamily: "'Source Sans 3', sans-serif" }}
-                >
-                  {tip}
-                </span>
-              </li>
-            ))}
+        <section aria-labelledby="coach" className="flex flex-col gap-4">
+          <h2 id="coach" className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">Coach's tips</h2>
+          <ul className="flex flex-col gap-3">
+            {m.coachTips.map((tip, i) => {
+              const pattern = tip.startsWith("A common pattern: ");
+              return (
+                <li key={i} className={"flex max-w-[66ch] flex-col gap-1.5 text-[17px] leading-relaxed text-secondary-foreground" + (pattern ? " border-l-2 border-primary bg-card px-5 py-4" : " border-b border-border pb-3")}>
+                  {pattern && <Label as="span" className="text-primary">A common pattern</Label>}
+                  {pattern ? tip.slice("A common pattern: ".length).replace(/^./, (c) => c.toUpperCase()) : tip}
+                </li>
+              );
+            })}
           </ul>
-        </div>
+        </section>
 
         {/* Further reading (annotated) */}
-        <div className="mt-6 rounded-lg border border-border bg-card">
+        <div className="border border-border bg-card">
           <div className="px-4 py-3 border-b border-border">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5" />
@@ -230,14 +195,14 @@ export default function ModuleDetail() {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="block group hover:bg-muted/30 -mx-2 px-2 py-2 rounded transition-colors"
+                    className="block group hover:bg-muted/30 -mx-2 px-2 py-2 transition-colors"
                   >
                     <div className="flex items-start gap-2">
-                      <ChevronRight className="w-3.5 h-3.5 flex-shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" style={{ color: "#5A7E66" }} />
+                      <ChevronRight className="w-3.5 h-3.5 flex-shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" style={{ color: "var(--primary)" }} />
                       <div className="min-w-0">
                         <div
-                          className="font-medium text-foreground/95 group-hover:text-emerald-700 transition-colors"
-                          style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                          className="font-medium text-foreground/95 group-hover:text-good transition-colors"
+                          style={{ fontFamily: "inherit" }}
                         >
                           {title}
                         </div>
@@ -252,7 +217,7 @@ export default function ModuleDetail() {
                         {r.note && (
                           <div
                             className="text-xs text-foreground/75 mt-1.5 leading-relaxed border-l-2 pl-2"
-                            style={{ borderColor: "#5A7E6640" }}
+                            style={{ borderColor: "color-mix(in oklab, var(--primary) 25%, transparent)" }}
                           >
                             {r.note}
                           </div>
@@ -267,14 +232,14 @@ export default function ModuleDetail() {
         </div>
 
         {/* Mark complete + nav */}
-        <div className="mt-10 rounded-lg border border-border bg-card p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+        <div className="border border-border bg-card p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
           <div>
-            <div className="font-medium" style={{ fontFamily: "'Fraunces', serif" }}>
+            <div className="font-medium" style={{ fontFamily: "inherit" }}>
               Finished this module?
             </div>
             <div
               className="text-sm text-muted-foreground"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               Mark as read to keep your place in the series.
             </div>
@@ -286,7 +251,7 @@ export default function ModuleDetail() {
           >
             {done ? (
               <>
-                <CheckCircle2 className="w-4 h-4 mr-1.5 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 mr-1.5 text-good" />
                 Marked complete · click to undo
               </>
             ) : (
@@ -298,63 +263,22 @@ export default function ModuleDetail() {
           </Button>
         </div>
 
-        <div className="mt-8 grid sm:grid-cols-2 gap-3">
-          {prev ? (
-            <Link
-              href={`/modules/${prev.slug}`}
-              className="rounded-lg border border-border bg-card p-4 hover:border-emerald-600/40 group"
-            >
-              <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1 flex items-center gap-1">
-                <ArrowLeft className="w-3 h-3" />
-                PREVIOUS
-              </div>
-              <div
-                className="font-medium text-sm group-hover:text-emerald-700 transition-colors"
-                style={{ fontFamily: "'Fraunces', serif" }}
-              >
-                {prev.title}
-              </div>
-            </Link>
-          ) : (
-            <div />
-          )}
-          {next ? (
-            <Link
-              href={`/modules/${next.slug}`}
-              className="rounded-lg border border-border bg-card p-4 hover:border-emerald-600/40 group text-right"
-            >
-              <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1 flex items-center gap-1 justify-end">
-                NEXT
-                <ArrowRight className="w-3 h-3" />
-              </div>
-              <div
-                className="font-medium text-sm group-hover:text-emerald-700 transition-colors"
-                style={{ fontFamily: "'Fraunces', serif" }}
-              >
-                {next.title}
-              </div>
-            </Link>
-          ) : (
-            <Link
-              href="/exercises"
-              className="rounded-lg border border-border bg-card p-4 hover:border-emerald-600/40 group text-right"
-            >
-              <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1 flex items-center gap-1 justify-end">
-                ALL MODULES DONE — TRY
-                <ArrowRight className="w-3 h-3" />
-              </div>
-              <div
-                className="font-medium text-sm group-hover:text-emerald-700 transition-colors"
-                style={{ fontFamily: "'Fraunces', serif" }}
-              >
-                Hands-on exercises
-              </div>
-            </Link>
-          )}
-        </div>
-      </div>
+        <PrevNext
+          prev={prev && { href: `/modules/${prev.slug}`, label: `Module ${prev.number}`, title: prev.title }}
+          next={next && { href: `/modules/${next.slug}`, label: `Module ${next.number}`, title: next.title }}
+          end={{ href: "/exercises", label: "All modules done", title: "Hands-on exercises" }}
+        />
+      </ModuleGrid>
     </>
   );
+}
+
+/** The heading a section shows, if it has one, for the module's section list. */
+function sectionTitle(s: Section): string | undefined {
+  if ("heading" in s && s.heading) return s.heading;
+  if (s.kind === "naive-vs-engineered") return "Naive against engineered";
+  if (s.kind === "self-check") return "Self-check";
+  return undefined;
 }
 
 // =============================================================================
@@ -365,11 +289,11 @@ const ACTOR_META: Record<
   "user" | "llm" | "tool" | "hook" | "state",
   { icon: React.ComponentType<{ className?: string }>; color: string; label: string }
 > = {
-  user: { icon: UserIcon, color: "text-sky-600", label: "USER" },
-  llm: { icon: Brain, color: "text-blue-600", label: "LLM" },
-  tool: { icon: Wrench, color: "text-violet-600", label: "TOOL" },
-  hook: { icon: Shield, color: "text-amber-600", label: "HOOK" },
-  state: { icon: Database, color: "text-emerald-600", label: "STATE" },
+  user: { icon: UserIcon, color: "text-secondary-foreground", label: "USER" },
+  llm: { icon: Brain, color: "text-secondary-foreground", label: "LLM" },
+  tool: { icon: Wrench, color: "text-secondary-foreground", label: "TOOL" },
+  hook: { icon: Shield, color: "text-primary", label: "HOOK" },
+  state: { icon: Database, color: "text-good", label: "STATE" },
 };
 
 function SectionRenderer({ section }: { section: Section }) {
@@ -378,15 +302,15 @@ function SectionRenderer({ section }: { section: Section }) {
       <section>
         {section.heading && (
           <h2
-            className="text-2xl font-semibold tracking-tight mb-3"
-            style={{ fontFamily: "'Fraunces', serif" }}
+            className="text-2xl tracking-tight mb-3"
+            style={{ fontFamily: "inherit" }}
           >
             {section.heading}
           </h2>
         )}
         <p
           className="text-foreground/85 leading-relaxed"
-          style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+          style={{ fontFamily: "inherit" }}
         >
           {section.body}
         </p>
@@ -395,7 +319,7 @@ function SectionRenderer({ section }: { section: Section }) {
   }
   if (section.kind === "code") {
     return (
-      <section className="rounded-lg border border-border bg-card">
+      <section className=" border border-border bg-card">
         <div className="px-4 py-3 border-b border-border">
           <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{section.heading || "code"}</span>
           <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground ml-2">{section.lang}</span>
@@ -417,39 +341,39 @@ function SectionRenderer({ section }: { section: Section }) {
     const tones = {
       tip: {
         icon: Lightbulb,
-        border: "border-emerald-600/40",
-        bg: "bg-emerald-50",
-        text: "text-emerald-700",
+        border: "border-good/40",
+        bg: "bg-good/10",
+        text: "text-good",
       },
       warn: {
         icon: AlertTriangle,
-        border: "border-amber-500/40",
-        bg: "bg-amber-50",
-        text: "text-amber-700",
+        border: "border-primary/40",
+        bg: "bg-primary/10",
+        text: "text-primary",
       },
       insight: {
         icon: Info,
-        border: "border-emerald-600/40",
-        bg: "bg-emerald-50",
-        text: "text-emerald-700",
+        border: "border-good/40",
+        bg: "bg-good/10",
+        text: "text-good",
       },
     };
     const t = tones[section.tone];
     const Icon = t.icon;
     return (
-      <section className={`rounded-lg border p-4 ${t.border} ${t.bg}`}>
+      <section className={` border p-4 ${t.border} ${t.bg}`}>
         <div className="flex gap-3">
           <Icon className={`w-5 h-5 flex-shrink-0 mt-0.5 ${t.text}`} />
           <div>
             <div
               className={`font-semibold mb-1 ${t.text}`}
-              style={{ fontFamily: "'Fraunces', serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               {section.heading}
             </div>
             <p
               className="text-sm text-foreground/85 leading-relaxed"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               {section.body}
             </p>
@@ -461,7 +385,7 @@ function SectionRenderer({ section }: { section: Section }) {
   if (section.kind === "naive-vs-engineered") {
     return (
       <section className="grid lg:grid-cols-2 gap-4">
-        <div className="rounded-lg border border-border bg-card border-destructive/30">
+        <div className=" border border-border bg-card border-destructive/30">
           <div className="px-4 py-3 border-b border-border bg-destructive/10">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-destructive">
               <AlertTriangle className="w-3.5 h-3.5" />
@@ -474,15 +398,15 @@ function SectionRenderer({ section }: { section: Section }) {
             </pre>
             <div className="p-4 border-t border-border text-sm text-foreground/85">
               <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">PROBLEM</span>
-              <p className="mt-1" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+              <p className="mt-1" style={{ fontFamily: "inherit" }}>
                 {section.naive.problem}
               </p>
             </div>
           </div>
         </div>
-        <div className="rounded-lg border border-border bg-card border-emerald-600/30">
-          <div className="px-4 py-3 border-b border-border bg-emerald-50">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-emerald-600">
+        <div className=" border border-border bg-card border-good/40">
+          <div className="px-4 py-3 border-b border-border bg-good/10">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-good">
               <CheckCircle2 className="w-3.5 h-3.5" />
               ENGINEERED HARNESS
             </span>
@@ -493,7 +417,7 @@ function SectionRenderer({ section }: { section: Section }) {
             </pre>
             <div className="p-4 border-t border-border text-sm text-foreground/85">
               <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">BENEFIT</span>
-              <p className="mt-1" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+              <p className="mt-1" style={{ fontFamily: "inherit" }}>
                 {section.engineered.benefit}
               </p>
             </div>
@@ -504,9 +428,9 @@ function SectionRenderer({ section }: { section: Section }) {
   }
   if (section.kind === "when-this-hurts") {
     return (
-      <section className="rounded-lg border border-border bg-card">
-        <div className="px-4 py-3 border-b border-border bg-amber-50">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-amber-700">
+      <section className=" border border-border bg-card">
+        <div className="px-4 py-3 border-b border-border bg-primary/10">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-primary">
             <AlertTriangle className="w-3.5 h-3.5" />
             WHEN THIS HURTS
           </span>
@@ -516,13 +440,13 @@ function SectionRenderer({ section }: { section: Section }) {
             <div key={i} className="grid md:grid-cols-12 gap-3 text-sm">
               <div className="md:col-span-5">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">SIGNAL</div>
-                <div className="text-foreground/90" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+                <div className="text-foreground/90" style={{ fontFamily: "inherit" }}>
                   {item.signal}
                 </div>
               </div>
               <div className="md:col-span-7">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">LIKELY CAUSE</div>
-                <div className="text-foreground/80" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+                <div className="text-foreground/80" style={{ fontFamily: "inherit" }}>
                   {item.cause}
                 </div>
               </div>
@@ -541,9 +465,9 @@ function SectionRenderer({ section }: { section: Section }) {
 
   if (section.kind === "worked-trace") {
     return (
-      <section className="rounded-lg border border-border bg-card border-sky-500/30">
-        <div className="px-4 py-3 border-b border-border bg-sky-50">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-sky-700">
+      <section className=" border border-border bg-card border-border">
+        <div className="px-4 py-3 border-b border-border bg-card">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-secondary-foreground">
             <Bot className="w-3.5 h-3.5" />
             WORKED TRACE · {section.heading.toUpperCase()}
           </span>
@@ -551,7 +475,7 @@ function SectionRenderer({ section }: { section: Section }) {
         <div className="px-4 py-3">
           <p
             className="text-sm text-foreground/85 leading-relaxed mb-4 italic"
-            style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+            style={{ fontFamily: "inherit" }}
           >
             {section.scenario}
           </p>
@@ -573,7 +497,7 @@ function SectionRenderer({ section }: { section: Section }) {
                     <div className="font-medium text-foreground/95">{turn.label}</div>
                     <div
                       className="text-foreground/75 mt-0.5 leading-relaxed"
-                      style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                      style={{ fontFamily: "inherit" }}
                     >
                       {turn.detail}
                     </div>
@@ -583,10 +507,10 @@ function SectionRenderer({ section }: { section: Section }) {
             })}
           </ol>
           <div className="mt-5 pt-4 border-t border-border">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground text-sky-700 mb-1">TAKEAWAY</div>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground text-secondary-foreground mb-1">TAKEAWAY</div>
             <p
               className="text-sm text-foreground/90 leading-relaxed"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               {section.takeaway}
             </p>
@@ -598,20 +522,20 @@ function SectionRenderer({ section }: { section: Section }) {
 
   if (section.kind === "objection") {
     return (
-      <section className="rounded-lg border border-violet-500/40 bg-violet-50 p-4">
+      <section className=" border border-border bg-card p-4">
         <div className="flex gap-3">
-          <HelpCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-violet-600" />
+          <HelpCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-secondary-foreground" />
           <div className="min-w-0">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground text-violet-600 mb-1">COMMON OBJECTION</div>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground text-secondary-foreground mb-1">COMMON OBJECTION</div>
             <p
               className="text-sm font-medium text-foreground/95 mb-2 leading-relaxed"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               "{section.question}"
             </p>
             <p
               className="text-sm text-foreground/85 leading-relaxed"
-              style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{ fontFamily: "inherit" }}
             >
               {section.response}
             </p>
@@ -623,9 +547,9 @@ function SectionRenderer({ section }: { section: Section }) {
 
   if (section.kind === "anatomy") {
     return (
-      <section className="rounded-lg border border-border bg-card border-rose-500/30">
-        <div className="px-4 py-3 border-b border-border bg-rose-50">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-rose-700">
+      <section className=" border border-border bg-card border-bad/40">
+        <div className="px-4 py-3 border-b border-border bg-bad/10">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-bad">
             <ScrollText className="w-3.5 h-3.5" />
             ANATOMY OF A FAILURE · {section.heading.toUpperCase()}
           </span>
@@ -633,25 +557,25 @@ function SectionRenderer({ section }: { section: Section }) {
         <div className="px-4 py-3 space-y-3 text-sm">
           <div>
             <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">FAILURE</div>
-            <p className="text-foreground/85 leading-relaxed" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+            <p className="text-foreground/85 leading-relaxed" style={{ fontFamily: "inherit" }}>
               {section.failure}
             </p>
           </div>
           <div>
             <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">TRIGGER</div>
-            <p className="text-foreground/85 leading-relaxed" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+            <p className="text-foreground/85 leading-relaxed" style={{ fontFamily: "inherit" }}>
               {section.trigger}
             </p>
           </div>
           <div>
             <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">DETECT</div>
-            <p className="text-foreground/85 leading-relaxed" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+            <p className="text-foreground/85 leading-relaxed" style={{ fontFamily: "inherit" }}>
               {section.detect}
             </p>
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1 text-emerald-600">PREVENT</div>
-            <p className="text-foreground/90 leading-relaxed" style={{ fontFamily: "'Source Sans 3', sans-serif" }}>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1 text-good">PREVENT</div>
+            <p className="text-foreground/90 leading-relaxed" style={{ fontFamily: "inherit" }}>
               {section.prevent}
             </p>
           </div>
@@ -662,9 +586,9 @@ function SectionRenderer({ section }: { section: Section }) {
 
   if (section.kind === "self-check") {
     return (
-      <section className="rounded-lg border border-border bg-card border-emerald-600/30">
-        <div className="px-4 py-3 border-b border-border bg-emerald-50">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-emerald-600">
+      <section className=" border border-border bg-card border-good/40">
+        <div className="px-4 py-3 border-b border-border bg-good/10">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-good">
             <CheckCircle2 className="w-3.5 h-3.5" />
             SELF-CHECK
           </span>
@@ -678,16 +602,16 @@ function SectionRenderer({ section }: { section: Section }) {
             {section.questions.map((q, i) => (
               <li key={i} className="text-sm">
                 <details className="group">
-                  <summary className="cursor-pointer list-none flex gap-2 items-start hover:text-emerald-700 transition-colors">
-                    <span className="font-mono text-emerald-600 text-xs mt-0.5 flex-shrink-0">
+                  <summary className="cursor-pointer list-none flex gap-2 items-start hover:text-good transition-colors">
+                    <span className="font-mono text-good text-xs mt-0.5 flex-shrink-0">
                       Q{i + 1}.
                     </span>
-                    <span className="font-medium text-foreground/95 flex-1 group-open:text-emerald-700">
+                    <span className="font-medium text-foreground/95 flex-1 group-open:text-good">
                       {q.q}
                     </span>
                     <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5 group-open:rotate-90 transition-transform" />
                   </summary>
-                  <div className="mt-2 ml-6 pl-3 border-l-2 border-emerald-600/40 text-foreground/80 leading-relaxed">
+                  <div className="mt-2 ml-6 pl-3 border-l-2 border-good/40 text-foreground/80 leading-relaxed">
                     {q.a}
                   </div>
                 </details>

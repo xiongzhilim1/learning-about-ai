@@ -144,10 +144,10 @@ export default function CaseStudies() {
       {/* Header */}
       <section className="container py-16">
         <motion.div {...fadeIn}>
-          <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-sienna mb-3">
+          <p className="text-xs font-sans font-semibold uppercase tracking-[0.2em] text-primary mb-3">
             Production Systems
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: "'Fraunces', serif" }}>
+          <h1 className="text-4xl md:text-5xl mb-6" style={{ fontFamily: "inherit" }}>
             Case Studies
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
@@ -160,7 +160,7 @@ export default function CaseStudies() {
       {/* Comparison Matrix */}
       <section className="container pb-12">
         <motion.div {...fadeIn} className="overflow-x-auto">
-          <table className="w-full text-sm border border-border/40 rounded-lg overflow-hidden">
+          <table className="w-full text-sm border border-border/40 overflow-hidden">
             <thead>
               <tr className="bg-muted/30">
                 <th className="text-left p-3 font-semibold">Dimension</th>
@@ -226,22 +226,22 @@ export default function CaseStudies() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.23, 1, 0.32, 1] }}
-              className="border border-border/40 rounded-lg overflow-hidden"
+              className="border border-border/40 overflow-hidden"
             >
               {/* Case Study Header */}
               <div className="p-6 md:p-8 bg-muted/20 border-b border-border/30">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-sienna/10 rounded-lg">
-                    <cs.icon className="w-6 h-6 text-sienna" />
+                  <div className="p-3 bg-primary/10 ">
+                    <cs.icon className="w-6 h-6 text-primary" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-baseline gap-3 mb-1">
-                      <h2 className="text-2xl font-bold" style={{ fontFamily: "'Fraunces', serif" }}>
+                      <h2 className="text-2xl" style={{ fontFamily: "inherit" }}>
                         {cs.name}
                       </h2>
                       <span className="text-sm text-muted-foreground italic">{cs.tagline}</span>
                     </div>
-                    <a href={cs.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-sienna hover:underline">
+                    <a href={cs.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline">
                       {cs.source} →
                     </a>
                   </div>
@@ -252,13 +252,13 @@ export default function CaseStudies() {
               <div className="p-6 md:p-8 space-y-8">
                 {/* Architecture */}
                 <div>
-                  <h3 className="text-sm font-sans font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-sans font-normal uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
                     <Layers className="w-4 h-4" /> Architecture
                   </h3>
                   <div className="grid md:grid-cols-2 gap-2">
                     {cs.architecture.map((item, i) => (
                       <div key={i} className="flex items-start gap-2 text-sm">
-                        <span className="text-sienna mt-1">•</span>
+                        <span className="text-primary mt-1">•</span>
                         <span>{item}</span>
                       </div>
                     ))}
@@ -267,11 +267,11 @@ export default function CaseStudies() {
 
                 {/* Approaches Used */}
                 <div>
-                  <h3 className="text-sm font-sans font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                  <h3 className="text-sm font-sans font-normal uppercase tracking-wider text-muted-foreground mb-3">
                     Approaches Used
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    <span className="px-3 py-1 bg-sienna/10 text-sienna text-xs font-semibold rounded-full border border-sienna/20">
+                    <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full border border-primary/20">
                       Primary: {cs.primaryApproach}
                     </span>
                     {cs.secondaryApproaches.map((a, i) => (
@@ -284,12 +284,12 @@ export default function CaseStudies() {
 
                 {/* Key Decisions */}
                 <div>
-                  <h3 className="text-sm font-sans font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                  <h3 className="text-sm font-sans font-normal uppercase tracking-wider text-muted-foreground mb-3">
                     Key Context Engineering Decisions
                   </h3>
                   <div className="space-y-3">
                     {cs.keyDecisions.map((kd, i) => (
-                      <div key={i} className="p-3 bg-muted/10 border border-border/20 rounded-md">
+                      <div key={i} className="p-3 bg-muted/10 border border-border/20 ">
                         <p className="text-sm font-medium text-foreground mb-1">{kd.decision}</p>
                         <p className="text-xs text-muted-foreground">{kd.rationale}</p>
                       </div>
@@ -299,13 +299,13 @@ export default function CaseStudies() {
 
                 {/* Tenets Applied */}
                 <div>
-                  <h3 className="text-sm font-sans font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-sans font-normal uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
                     <BookOpen className="w-4 h-4" /> Tenets Applied
                   </h3>
                   <div className="grid md:grid-cols-2 gap-3">
                     {cs.tenetsApplied.map((t, i) => (
-                      <div key={i} className="p-3 border border-border/30 rounded-md">
-                        <p className="text-xs font-semibold text-sienna mb-1">{t.tenet}</p>
+                      <div key={i} className="p-3 border border-border/30 ">
+                        <p className="text-xs font-semibold text-primary mb-1">{t.tenet}</p>
                         <p className="text-xs text-muted-foreground">{t.how}</p>
                       </div>
                     ))}
@@ -313,14 +313,14 @@ export default function CaseStudies() {
                 </div>
 
                 {/* Key Insight */}
-                <div className="p-4 bg-sienna/5 border border-sienna/20 rounded-lg">
-                  <h3 className="text-sm font-semibold text-sienna mb-2">Key Insight</h3>
+                <div className="p-4 bg-primary/5 border border-primary/20 ">
+                  <h3 className="text-sm font-normal text-primary mb-2">Key Insight</h3>
                   <p className="text-sm text-foreground/80 leading-relaxed">{cs.keyInsight}</p>
                 </div>
 
                 {/* Counterpoint */}
-                <div className="p-4 bg-muted/20 border border-border/30 rounded-lg">
-                  <h3 className="text-sm font-semibold text-muted-foreground mb-2 flex items-center gap-2">
+                <div className="p-4 bg-muted/20 border border-border/30 ">
+                  <h3 className="text-sm font-normal text-muted-foreground mb-2 flex items-center gap-2">
                     <AlertTriangle className="w-3.5 h-3.5" /> Counterpoint / Limitation
                   </h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">{cs.counterpoint}</p>
@@ -333,14 +333,14 @@ export default function CaseStudies() {
 
       {/* Synthesis Section */}
       <section className="container pb-16">
-        <motion.div {...fadeIn} className="p-6 md:p-8 border border-border/40 rounded-lg bg-muted/10">
-          <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: "'Fraunces', serif" }}>
+        <motion.div {...fadeIn} className="p-6 md:p-8 border border-border/40 bg-muted/10">
+          <h2 className="text-2xl mb-6" style={{ fontFamily: "inherit" }}>
             Synthesis: What the Case Studies Reveal
           </h2>
           
           <div className="space-y-6 text-sm text-foreground/80 leading-relaxed">
             <div>
-              <h3 className="font-semibold text-foreground mb-2">1. Cognitive Architecture Dominates Production</h3>
+              <h3 className="font-normal text-foreground mb-2">1. Cognitive Architecture Dominates Production</h3>
               <p>
                 Two of three systems (Manus, Devin) chose Cognitive Architecture as their primary approach. 
                 The third (Cursor) uses it as a secondary. This suggests that for long-running, multi-step tasks, 
@@ -350,7 +350,7 @@ export default function CaseStudies() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-foreground mb-2">2. The Multi-Agent Debate Is Resolved</h3>
+              <h3 className="font-normal text-foreground mb-2">2. The Multi-Agent Debate Is Resolved</h3>
               <p>
                 The apparent tension between Anthropic (pro-sub-agents) and Devin (anti-multi-agent) resolves 
                 cleanly: <strong>parallelize exploration, serialize decision-making.</strong> Sub-agents are safe 
@@ -361,7 +361,7 @@ export default function CaseStudies() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-foreground mb-2">3. "Less Is More" Is Universal</h3>
+              <h3 className="font-normal text-foreground mb-2">3. "Less Is More" Is Universal</h3>
               <p>
                 Despite different architectures, all three converge on the same principle: the context window 
                 should contain the <em>minimum necessary</em> information, not the <em>maximum available</em>. 
@@ -371,7 +371,7 @@ export default function CaseStudies() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-foreground mb-2">4. Compaction Is an ML Problem</h3>
+              <h3 className="font-normal text-foreground mb-2">4. Compaction Is an ML Problem</h3>
               <p>
                 Devin fine-tuned a dedicated model for compression. Manus uses intelligent condensation at 
                 defined thresholds. Cursor saves to files and retrieves on demand. The common thread: 
@@ -384,17 +384,17 @@ export default function CaseStudies() {
           {/* Navigation */}
           <div className="mt-8 pt-6 border-t border-border/30 flex flex-wrap gap-4">
             <Link href="/approaches">
-              <span className="inline-flex items-center gap-2 text-sm text-sienna hover:underline">
+              <span className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
                 <ArrowRight className="w-4 h-4" /> Compare with the Six Approaches
               </span>
             </Link>
             <Link href="/tenets">
-              <span className="inline-flex items-center gap-2 text-sm text-sienna hover:underline">
+              <span className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
                 <ArrowRight className="w-4 h-4" /> See all 12 Canonical Tenets
               </span>
             </Link>
             <Link href="/checklist">
-              <span className="inline-flex items-center gap-2 text-sm text-sienna hover:underline">
+              <span className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
                 <ArrowRight className="w-4 h-4" /> Practitioner's Checklist
               </span>
             </Link>

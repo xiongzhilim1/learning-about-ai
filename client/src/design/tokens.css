@@ -50,12 +50,24 @@
   --primary: #E9C122;
   --primary-foreground: #0E0F0D;
   --ring: #E9C122;
+  /* Roles the course pages use: quieter surfaces, and good against bad in side-by-side examples. */
+  --muted: #161714;
+  --secondary: #1C1D19;
+  --accent: #1C1D19;
+  --accent-foreground: #E8E6DF;
+  --popover: #1C1D19;
+  --popover-foreground: #E8E6DF;
+  --destructive: #E5826B;
+  --good: #8FC79A;
+  --bad: #E5826B;
 }
 
 @theme inline {
   --font-atlas: 'Inter Tight', system-ui, sans-serif;
   --font-atlas-mono: 'JetBrains Mono', monospace;
   --font-atlas-serif: 'Fraunces', serif;
+  --color-good: var(--good);
+  --color-bad: var(--bad);
 }
 
 /* The page behind the Atlas is dark too, including overscroll and scrollbars. */

@@ -22,8 +22,8 @@ export default function Modules() {
             return (
               <div
                 key={m.slug}
-                className={`rounded-lg border border-border bg-card p-5 transition-colors ${
-                  done ? "border-emerald-600/40" : "hover:border-primary/40"
+                className={` border border-border bg-card p-5 transition-colors ${
+ done ? "border-good/40" : "hover:border-primary/40"
                 }`}
               >
                 <div className="grid lg:grid-cols-12 gap-5 items-start">
@@ -43,14 +43,14 @@ export default function Modules() {
                       </span>
                     </div>
                     <h2
-                      className="text-xl font-semibold tracking-tight mb-1.5"
-                      style={{ fontFamily: "'Fraunces', serif" }}
+                      className="text-xl tracking-tight mb-1.5"
+                      style={{ fontFamily: "inherit" }}
                     >
                       {m.title}
                     </h2>
                     <p
                       className="text-muted-foreground leading-relaxed text-sm"
-                      style={{ fontFamily: "'Source Sans 3', sans-serif" }}
+                      style={{ fontFamily: "inherit" }}
                     >
                       {m.summary}
                     </p>
@@ -65,7 +65,7 @@ export default function Modules() {
                     <Link href={`/modules/${m.slug}`}>
                       <span
                         className="inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
-                        style={{ color: "#5A7E66", fontFamily: "'Source Sans 3', sans-serif" }}
+                        style={{ color: "var(--primary)", fontFamily: "inherit" }}
                       >
                         Open module <ArrowRight className="w-3.5 h-3.5" />
                       </span>
