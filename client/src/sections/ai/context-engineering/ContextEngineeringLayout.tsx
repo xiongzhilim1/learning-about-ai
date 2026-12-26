@@ -109,9 +109,9 @@ export default function ContextEngineeringLayout({ children }: { children: React
       {location !== "/" && (
         <div className="container py-3">
           <div className="flex items-center gap-1.5 text-xs" style={{ fontFamily: "'Source Sans 3', sans-serif", color: "#6B6560" }}>
-            <a href="/" className="hover:underline no-underline" style={{ color: "#6B6560" }}>Home</a>
+            <a href="/atlas" className="hover:underline no-underline" style={{ color: "#6B6560" }}>Atlas</a>
             <ChevronRight className="w-3 h-3" />
-            <a href="/ai" className="hover:underline no-underline" style={{ color: "#6B6560" }}>AI Education</a>
+            <a href="/ai" className="hover:underline no-underline" style={{ color: "#6B6560" }}>Courses</a>
             <ChevronRight className="w-3 h-3" />
             <Link href="/" className="hover:underline no-underline" style={{ color: "#6B6560" }}>Context Engineering</Link>
             <ChevronRight className="w-3 h-3" />

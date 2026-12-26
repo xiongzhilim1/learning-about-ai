@@ -3,6 +3,8 @@
  * All module content, tenets, exercises, and proficiency framework data
  */
 
+import type { AiPartId } from "@/atlas/volumes/ai/map";
+
 export interface Tenet {
   id: number;
   name: string;
@@ -37,6 +39,8 @@ export interface Module {
   tenetIds: number[];
   targetLevel: string;
   duration: string;
+  /** Parts of the Atlas AI map this module covers, most central first. */
+  mapParts: AiPartId[];
   topics: string[];
   keyTakeaways: string[];
   content: ContentSection[];
@@ -216,6 +220,7 @@ export const modules: Module[] = [
     tenetIds: [],
     targetLevel: "L0 → L1",
     duration: "10 min",
+    mapParts: ["pre-training", "model", "inference", "context-window"],
     topics: ["How LLMs process language", "Tokens and tokenization", "Context windows and their limits", "Temperature and sampling", "Why prompt structure matters"],
     keyTakeaways: [
       "LLMs predict the next token based on patterns in training data — they don't 'understand' in the human sense",
@@ -274,6 +279,7 @@ export const modules: Module[] = [
     tenetIds: [1],
     targetLevel: "L1 → L2",
     duration: "12 min",
+    mapParts: ["prompts"],
     topics: ["Writing unambiguous instructions", "Zero-shot vs. few-shot prompting", "Output format specification", "Constraint setting", "The CRAFT framework"],
     keyTakeaways: [
       "Ambiguity is the enemy of good outputs — every vague word is a chance for the model to go off-track",
@@ -342,6 +348,7 @@ export const modules: Module[] = [
     tenetIds: [1],
     targetLevel: "L2",
     duration: "10 min",
+    mapParts: ["prompts"],
     topics: ["Role assignment techniques", "Audience targeting", "Brand voice calibration", "Tone spectrum control", "Multi-persona conversations"],
     keyTakeaways: [
       "Assigning a specific expert role activates relevant knowledge patterns in the model",
@@ -404,6 +411,7 @@ export const modules: Module[] = [
     tenetIds: [2],
     targetLevel: "L2 → L3",
     duration: "15 min",
+    mapParts: ["inference", "post-training"],
     topics: ["Chain-of-Thought (CoT) prompting", "Zero-CoT vs. Explicit CoT", "Tree-of-Thought exploration", "Step-by-step reasoning", "Reasoning verification"],
     keyTakeaways: [
       "Adding 'Let's think step by step' can improve accuracy by 10-40% on reasoning tasks",
@@ -472,6 +480,7 @@ export const modules: Module[] = [
     tenetIds: [3],
     targetLevel: "L3",
     duration: "15 min",
+    mapParts: ["prompts", "loop"],
     topics: ["Sequential decomposition", "Parallel decomposition", "Hierarchical decomposition", "Sub-prompt design", "Output synthesis"],
     keyTakeaways: [
       "Complex tasks almost always produce better results when decomposed into focused sub-tasks",
@@ -533,6 +542,7 @@ export const modules: Module[] = [
     tenetIds: [5],
     targetLevel: "L3 → L4",
     duration: "12 min",
+    mapParts: ["evals"],
     topics: ["Generate-Critique-Revise cycles", "Role-based critique", "Adversarial review", "Checklist validation", "Measurable improvement"],
     keyTakeaways: [
       "First drafts from AI should be treated as starting points, not final outputs",
@@ -595,6 +605,7 @@ export const modules: Module[] = [
     tenetIds: [4],
     targetLevel: "L4 → L5",
     duration: "15 min",
+    mapParts: ["harness", "sub-agents", "loop"],
     topics: ["Multi-perspective generation", "Aggregation methods", "Prompt chaining", "Meta-prompting", "Prompt templates and libraries"],
     keyTakeaways: [
       "Ensembling multiple perspectives produces more robust outputs than any single prompt",
@@ -658,6 +669,7 @@ export const modules: Module[] = [
     tenetIds: [1, 2, 3, 4, 5],
     targetLevel: "L5",
     duration: "15 min",
+    mapParts: ["prompts", "skills"],
     topics: ["Enterprise deal strategy", "Crisis response", "Vertical expansion", "Pitch creation", "Objection handling playbooks"],
     keyTakeaways: [
       "Real-world problems rarely need just one tenet — mastery means knowing which combination to apply",

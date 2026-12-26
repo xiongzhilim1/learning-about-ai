@@ -1,3 +1,5 @@
+import type { AiPartId } from "@/atlas/volumes/ai/map";
+
 // Context Engineering Mastery (Vol. 2) — Rebuilt Data Model
 // Zero-based from first principles. Audited as super-learner + master teacher.
 
@@ -731,3 +733,15 @@ export const practitionerChecklist: ChecklistSection[] = [
     ]
   }
 ];
+
+// ============================================================
+// MAP LINKS: the parts of the Atlas AI map each page covers
+// ============================================================
+
+export const pageParts: Record<string, AiPartId[]> = {
+  "mental-model": ["context-window", "inference"],
+  approaches: ["context-window", "retrieval", "memory", "skills", "sub-agents"],
+  tenets: ["context-window", "inference", "retrieval", "skills", "memory", "tool-results", "tools", "sub-agents"],
+  visualizer: ["context-window", "inference"],
+  "case-studies": ["harness"],
+};

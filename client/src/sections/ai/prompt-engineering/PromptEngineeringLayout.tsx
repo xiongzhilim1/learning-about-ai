@@ -126,12 +126,12 @@ export default function PromptEngineeringLayout({ children }: { children: React.
             className="flex items-center gap-1.5 text-xs"
             style={{ fontFamily: "'Source Sans 3', sans-serif", color: "#6B6560" }}
           >
-            <a href="/" className="hover:underline no-underline" style={{ color: "#6B6560" }}>
-              Home
+            <a href="/atlas" className="hover:underline no-underline" style={{ color: "#6B6560" }}>
+              Atlas
             </a>
             <ChevronRight className="w-3 h-3" />
             <a href="/ai" className="hover:underline no-underline" style={{ color: "#6B6560" }}>
-              AI Education
+              Courses
             </a>
             <ChevronRight className="w-3 h-3" />
             <Link href="/" className="hover:underline no-underline" style={{ color: "#6B6560" }}>

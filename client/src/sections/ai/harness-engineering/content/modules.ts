@@ -13,6 +13,8 @@
 //   Stakes:         Real money. Every action is auditable.
 // =============================================================================
 
+import type { AiPartId } from "@/atlas/volumes/ai/map";
+
 export type Section =
   | { kind: "prose"; heading?: string; body: string }
   | { kind: "code"; heading?: string; lang: string; code: string; caption?: string }
@@ -60,6 +62,8 @@ export type Module = {
   levelTransition: string;
   tenetIds: string[];
   estimatedReadingMinutes: number;
+  /** Parts of the Atlas AI map this module covers, most central first. */
+  mapParts: AiPartId[];
   summary: string;
   caseStudyContext: string; // What state RefundCo is in at the start of this module
   learningOutcomes: string[];
@@ -80,6 +84,7 @@ export const MODULES: Module[] = [
     levelTransition: "L0 → L1",
     tenetIds: ["harness-is-artifact"],
     estimatedReadingMinutes: 14,
+    mapParts: ["harness", "loop"],
     summary:
       "Why a raw LLM is not an agent, and why the harness — not the model — is the surface where reliability is engineered. We'll meet RefundCo, our running case study, and watch a single agent loop play out turn by turn.",
     caseStudyContext:
@@ -311,6 +316,7 @@ class Harness:
     levelTransition: "L1 → L2",
     tenetIds: ["the-ratchet", "context-budget"],
     estimatedReadingMinutes: 16,
+    mapParts: ["memory", "skills"],
     summary:
       "How to design AGENTS.md as a living, ratcheted instruction surface — and why the size of your context window depends on it. We'll watch RefundCo's AGENTS.md evolve through five real incidents.",
     caseStudyContext:
@@ -524,6 +530,7 @@ def on_context_inject(ticket):
     levelTransition: "L2",
     tenetIds: ["cybernetic-loop"],
     estimatedReadingMinutes: 14,
+    mapParts: ["skills", "prompts"],
     summary:
       "The feedforward half of the cybernetic loop — how to shape agent behavior before it acts, using sprint contracts and on-demand skills. RefundCo writes its first sprint contract.",
     caseStudyContext:
@@ -737,6 +744,7 @@ verdict = evaluator.grade(contract, artifact)`,
     levelTransition: "L2 → L3",
     tenetIds: ["cybernetic-loop", "harness-is-artifact"],
     estimatedReadingMinutes: 17,
+    mapParts: ["permissions", "tools", "tool-results"],
     summary:
       "The feedback half of the cybernetic loop — how hooks and tests inject corrections back into the agent before failures propagate. RefundCo builds the hook chain that catches its three worst incidents structurally.",
     caseStudyContext:
@@ -972,6 +980,7 @@ hooks.afterToolCall.run([
     levelTransition: "L3",
     tenetIds: ["context-budget"],
     estimatedReadingMinutes: 15,
+    mapParts: ["context-window", "memory"],
     summary:
       "Treating the context window as a working-memory budget — when to compact, when to offload, and when to wipe and rehydrate. RefundCo's agent starts choking on long Stripe webhook dumps. We fix it.",
     caseStudyContext:
@@ -1144,6 +1153,7 @@ def maybe_compact():
     levelTransition: "L3 → L4",
     tenetIds: ["state-externalization"],
     estimatedReadingMinutes: 18,
+    mapParts: ["memory", "loop"],
     summary:
       "Designing agents that can run for hours or days — by externalizing state into JSON files and using git as durable memory. RefundCo's agent now needs to clear a 200-ticket backlog overnight without dropping anything.",
     caseStudyContext:
@@ -1394,6 +1404,7 @@ def rehydrate(context):
     levelTransition: "L4 → L5",
     tenetIds: ["separation-of-concerns"],
     estimatedReadingMinutes: 19,
+    mapParts: ["sub-agents", "evals"],
     summary:
       "Anthropic's GAN-inspired architecture for complex tasks — separating planning, generation, and evaluation into distinct agents with distinct contexts. RefundCo splits its monolithic agent into three roles to break sycophantic self-grading.",
     caseStudyContext:
@@ -1613,6 +1624,7 @@ verdict  = evaluator.grade(contract, artifact)
     levelTransition: "L5",
     tenetIds: ["safe-autonomy"],
     estimatedReadingMinutes: 20,
+    mapParts: ["permissions", "runtime"],
     summary:
       "Shipping autonomous agents that act on real systems — with structural safety, human-in-the-loop escalation, and the observability you'd expect from any production service. RefundCo's agent goes live, with kill switches.",
     caseStudyContext:
@@ -1825,6 +1837,7 @@ export async function request_human_approval(args: {
     levelTransition: "L5",
     tenetIds: ["cybernetic-loop", "the-ratchet", "harness-is-artifact"],
     estimatedReadingMinutes: 22,
+    mapParts: ["evals", "task-evals", "model-benchmarks"],
     summary:
       "You can’t engineer what you can’t measure. This module covers eval design for stateful agents, the OpenTelemetry GenAI semantic conventions, the benchmark landscape (SWE-bench, GAIA, Terminal-Bench, τ-Bench, OSWorld, WebArena), and a full walk-through of Ralph — twelve lines of bash that demonstrate every tenet at once. RefundCo learns to grade itself.",
     caseStudyContext:

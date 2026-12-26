@@ -6,12 +6,14 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import SiteShell from "./layouts/SiteShell";
+import AtlasShell from "./atlas/AtlasShell";
 
 const AboutMe = lazy(() => import("@/pages/AboutMe"));
 const DesignGuide = lazy(() => import("@/pages/DesignGuide"));
 const AtlasRoutes = lazy(() => import("./atlas/routes"));
 const DigitalBrain = lazy(() => import("@/pages/DigitalBrain"));
 const AiRoutes = lazy(() => import("./sections/ai/routes"));
+const AiLanding = lazy(() => import("./sections/ai/AiLanding"));
 
 function App() {
   return (
@@ -30,6 +32,14 @@ function App() {
               <Suspense fallback={<div className="atlas min-h-screen" />}>
                 <AtlasRoutes />
               </Suspense>
+            </Route>
+            {/* The courses front door wears the Atlas header and footer. */}
+            <Route path="/ai">
+              <AtlasShell>
+                <Suspense fallback={null}>
+                  <AiLanding />
+                </Suspense>
+              </AtlasShell>
             </Route>
             <Route>
               <SiteShell>
