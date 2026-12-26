@@ -1,6 +1,6 @@
 # Courses and About in the Atlas look: design review
 
-Status: pending
+Status: approved (2026-12-26): all five, in the order 1, 5, 4, then 2 and 3. The bar is reader friendly, more visuals, insightful.
 
 Agent: ui-ux-designer · Date: 2026-12-26 · Asked for by the owner on 2026-12-26 (bring the cream course pages and the About page into the Atlas look; show it as pictures before any code)
 Gate: `project-context/2-build.md` is `approved (2026-12-24)`. Builds on `project-context/5-courses-review.md`, `approved (2026-12-26): all five priorities`. This file changes no code. Nothing in `client/` was edited and nothing was committed.
