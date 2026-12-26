@@ -3,6 +3,7 @@
  * Filterable by tenet and difficulty, with expandable exercise cards
  */
 import { useState } from "react";
+import { Link } from "wouter";
 import { exercises, tenets } from "@/sections/ai/prompt-engineering/lib/courseData";
 import { useTitle } from "@/lib/useTitle";
 import { ChevronDown, ChevronUp, Target, ListChecks, Sparkles } from "lucide-react";
@@ -56,8 +57,9 @@ export default function ExercisesPage() {
             className="text-base md:text-lg"
             style={{ color: "#D4CFC8", fontFamily: "'Source Sans 3', sans-serif", maxWidth: "520px" }}
           >
-            Progressive exercises for each Core Tenet. Start with beginner drills and work up to
-            advanced capstone projects that combine all five tenets.
+            Fifteen exercises, from beginner drills to advanced challenges, each built around one
+            technique; the capstones that combine all five are in{" "}
+            <Link href="/modules/8" className="underline">Module 8</Link>.
           </p>
         </div>
       </section>

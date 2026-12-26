@@ -14,6 +14,7 @@
 // =============================================================================
 
 import type { AiPartId } from "@/atlas/volumes/ai/map";
+import type { FigureId } from "../components/Figures";
 
 export type Section =
   | { kind: "prose"; heading?: string; body: string }
@@ -25,7 +26,8 @@ export type Section =
       engineered: { code: string; lang?: string; benefit: string };
     }
   | { kind: "when-this-hurts"; items: { signal: string; cause: string }[] }
-  | { kind: "diagram"; heading: string; src: string; alt: string; caption?: string }
+  // Drawn in code by components/Figures.tsx; the alt text says the same in words.
+  | { kind: "diagram"; heading: string; figure: FigureId; alt: string; caption?: string }
   | {
       kind: "worked-trace";
       heading: string;
@@ -117,10 +119,10 @@ export const MODULES: Module[] = [
       {
         kind: "diagram",
         heading: "The loop, drawn",
-        src: "/manus-storage/loop_daea3969.png",
+        figure: "loop",
         alt: "Diagram of the agent loop showing rehydrate, render, LLM, parse tool, pre-tool hook, execute tool, post-tool hook, append, checkpoint, and goal check.",
         caption:
-          "Five components labeled across one iteration. The LLM (blue) emits a tool call. Hooks (amber) gate it. State (green) is the only thing that survives between iterations.",
+          "Five components across one iteration. The LLM (the filled ring) emits a tool call, hooks (the dashed rings) gate it, and state (the squares) is the only thing that survives between iterations.",
       },
       {
         kind: "code",
@@ -270,7 +272,7 @@ class Harness:
       "If you find yourself writing 'CRITICAL' or 'NEVER' in all caps in a system prompt, stop. That instruction belongs in a hook.",
       "Read your AGENTS.md as if you'd never seen it — every line should trace to a real failure mode.",
       "When onboarding a new model, run your full harness test suite before changing a single instruction.",
-      "Story: I once watched a senior engineer spend three days A/B-testing prompts to fix a 'creativity bug.' The actual bug was a tool that returned UTF-8 garbage on Tuesdays. The harness was invisible to him; the model was the only suspect he could see.",
+      "A common pattern: an engineer spends days A/B-testing prompts to fix a 'creativity bug', when the real fault is a tool that returns garbled text on some days, because the harness is invisible to them and the model is the only suspect they can see.",
       "When triaging an agent failure, name the five components out loud and ask which one let the failure happen. The answer is usually obvious within 30 seconds.",
     ],
     furtherReading: [
@@ -483,7 +485,7 @@ def on_context_inject(ticket):
     coachTips: [
       "When you remove a rule, write a one-line note explaining what changed (model upgrade, framework change, etc.). Future-you will thank present-you.",
       "Run a quarterly 'AGENTS.md audit' — prune any rule whose triggering incident is older than two model generations.",
-      "Story: a team I worked with discovered their 6,000-token AGENTS.md was 70% rules from a model that had been deprecated. The team had treated the file as append-only. They cut it to 900 tokens overnight and got back two thousand tokens of actual reasoning headroom.",
+      "A common pattern: a team treats AGENTS.md as append-only until most of its rules were written for a model they no longer use. Cutting it back to the rules that still earn their place hands thousands of tokens of reasoning room back to the model.",
       "When a teammate proposes a new rule, ask: 'what's the ticket number?' If they can't name one, the rule is speculation, not engineering.",
       "If a hook would catch the failure, prefer the hook. AGENTS.md is the place for things only the model can decide. Hooks are for things the model should never even attempt.",
     ],
@@ -698,7 +700,7 @@ verdict = evaluator.grade(contract, artifact)`,
       "If the sprint contract takes more than 10 minutes to write, the task is too big. Split it.",
       "Have the human approver sign the contract before the agent writes a single line of code. The cost of a contract revision is minutes; the cost of an artifact rewrite is hours.",
       "Persist contracts as files in the repo. They become the long-term record of what 'done' meant — invaluable for audits and onboarding.",
-      "Story: I once had a Planner agent that wrote contracts so vague the Generator finished in 12 seconds and the Evaluator passed in 8. Nothing useful happened. The fix: require contracts to include at least one numeric acceptance criterion or one runnable test name. Vibes are not contracts.",
+      "A common pattern: a Planner writes contracts so vague that the Generator finishes in seconds and the Evaluator passes the work just as fast, and nothing useful happens. The fix is to require every contract to include at least one numeric acceptance criterion or one runnable test name, because vibes are not contracts.",
       "Skills should look like a senior engineer's onboarding doc for the domain — not a complete reference. If the skill is over 500 tokens, it's probably two skills.",
     ],
     furtherReading: [
@@ -765,7 +767,7 @@ verdict = evaluator.grade(contract, artifact)`,
       {
         kind: "diagram",
         heading: "Hooks are the policy boundary",
-        src: "/manus-storage/hooks_167e85f8.png",
+        figure: "hooks",
         alt: "Diagram showing pre-tool hooks (redactSecrets, enforceAllowList, blockDestructiveBash), tool execution, then post-tool hooks (validateJsonShape, pnpm tsc, vitest, snapshotForReview), with rejected and stderr paths feeding back into the LLM.",
         caption:
           "The pre-chain (policy) decides whether the tool runs. The post-chain (validation) decides whether the result is acceptable. Both fail closed: the LLM sees the error and self-corrects in the same loop iteration.",
@@ -933,7 +935,7 @@ hooks.afterToolCall.run([
     coachTips: [
       "Treat slow hooks as a bug. Profile and optimize like any production hot path.",
       "Make hook output verbose only on failure. On success, a single OK line is enough.",
-      "Story: a team I worked with chained 11 post-tool hooks because each was 'cheap.' Total: 8 seconds. Looked fine. But the cumulative latency caused the agent to lose its train of thought, and they saw a measurable quality drop. They merged half the hooks into a single 'lint & types' check. Quality recovered.",
+      "A common pattern: a team chains a long run of post-tool hooks because each one is 'cheap', and the latency adds up until the agent loses its train of thought and quality drops. Merging related hooks into one 'lint and types' check usually brings it back.",
       "Order pre-tool hooks cheapest-first. A regex check before a network call before an LLM-judge. Bail at the first rejection.",
       "When you write a new hook, also write the test that proves it would have caught last week's incident. If you can't write that test, you don't have a hook — you have a hope.",
     ],
@@ -1106,7 +1108,7 @@ def maybe_compact():
     coachTips: [
       "Instrument context utilization. Make it a first-class metric, not an afterthought. You cannot manage memory you cannot measure.",
       "Practice resets in dev. If your agent can't survive a wipe, your state externalization is broken (Module 6 will fix that).",
-      "Story: I once watched an agent get noticeably 'tired' across a long session — slower, vaguer, more hedging. The fix was a context reset, not a model swap. The model was fine; the context was the bottleneck.",
+      "A common pattern: an agent seems to get 'tired' across a long session, turning slower, vaguer and more hedging. The fix is a context reset, not a model swap, because the model is fine and the context is the bottleneck.",
       "When in doubt, prefer offloading over compaction. Offloaded content is recoverable; compacted content is not.",
       "Set the compaction threshold at 60%, not 90%. By the time you're at 90%, the model has already started behaving worse — you've waited too long.",
     ],
@@ -1174,7 +1176,7 @@ def maybe_compact():
       {
         kind: "diagram",
         heading: "What happens at a phase boundary",
-        src: "/manus-storage/phase_4384c20b.png",
+        figure: "phase",
         alt: "Diagram showing Phase 1 with 78k tokens of context, a phase boundary checking preconditions (git clean, tests green, feature done), then wiping context to 0 and rehydrating from AGENTS.md, feature_list.json, and git log into Phase 2 with 3k tokens of context.",
         caption:
           "The 'aha' moment: the harness deliberately throws away 78k tokens of working memory because everything important has been written to durable state. The fresh phase starts with 3k tokens of crisp context.",
@@ -1357,7 +1359,7 @@ def rehydrate(context):
     coachTips: [
       "Commit early, commit often. Each completed subtask is a commit.",
       "Treat refund_progress.json as a database, not a document. Read-modify-write atomically.",
-      "Story: a team I worked with kept their progress file in /tmp because 'it's fine.' One reboot later, 14 hours of agent work was gone, but the agent kept reporting success because in-context state was intact. Move durable state to durable disk before you need to.",
+      "A common pattern: a team keeps its progress file in /tmp because 'it's fine', a reboot wipes hours of agent work, and the agent keeps reporting success because its in-context state is still intact. Move durable state to durable disk before you need to.",
       "Test rehydrate() in CI. Kill an agent mid-session, run rehydrate, assert the new agent picks up the correct next ticket. If you skip this test, you'll discover the bug in production.",
       "Make the harness, not the agent, responsible for writing the progress file. Agents will lie to themselves about progress; the harness only writes when a tool call returns success.",
     ],
@@ -1425,7 +1427,7 @@ def rehydrate(context):
       {
         kind: "diagram",
         heading: "Three roles, three contexts",
-        src: "/manus-storage/three_agent_58fdca31.png",
+        figure: "three-agent",
         alt: "Diagram showing a vague task flowing into a Planner agent which produces a sprint contract, requiring human approval, then the Generator agent producing an artifact, which is graded by an Evaluator in a fresh context. On reject, reasons are injected into Generator context for retry.",
         caption:
           "The Evaluator's box is intentionally drawn separate. It runs in a different process with a different system prompt and (often) a different model invocation. The cost is real but minor compared to the cost of shipped defects.",
@@ -1577,7 +1579,7 @@ verdict  = evaluator.grade(contract, artifact)
     coachTips: [
       "Persist sprint contracts as files. They become the long-term record of what 'done' meant.",
       "Cap retries. If the Generator can't satisfy the Evaluator after 3 attempts, escalate to a human.",
-      "Story: a team I worked with ran the Evaluator with the same model and prompt as the Generator and called it a day. Approval rate: 100%. They added a strict prompt and a separate process. Approval rate dropped to 71%. Quality jumped immediately. The Evaluator was always the lever; they had been pulling on a stuffed one.",
+      "A common pattern: a team runs the Evaluator with the same model and prompt as the Generator, and it approves almost everything. Giving it a strict prompt and its own process makes the approval rate fall and the quality rise, because the Evaluator was always the lever and it had been pulling on a stuffed one.",
       "When the Evaluator rejects, log the reason verbatim into the Generator context — don't summarize. The Generator needs to see the specific words.",
       "Run the Evaluator with a smaller (cheaper) model than the Generator if you can. Grading is often easier than producing, and the Evaluator's freshness matters more than its raw capability.",
     ],
@@ -1785,7 +1787,7 @@ export async function request_human_approval(args: {
     coachTips: [
       "Run a 'fire drill': pretend the agent went rogue and prove you can stop it in <60 seconds. If you can't, you're not production-ready.",
       "Audit your tool allow-list quarterly. Tools accumulate; remove unused ones.",
-      "Story: a team I knew had perfect logging, perfect metrics, and a runaway agent at 3am. Nobody got paged because their alarm was on 'errors' and the agent's retry loop returned no errors. Add alarms for stalls, plateaus, and 'too quiet' — not just failures.",
+      "A common pattern: a team has thorough logging and metrics and still misses a runaway agent overnight, because the alarm fires on errors and a retry loop returns none. Add alarms for stalls, plateaus and runs that go 'too quiet', not just for failures.",
       "Make the audit log append-only and shipped to a system the agent cannot write to (e.g., S3 with PutObject only). The agent should not be able to cover its tracks.",
       "Treat the harness like a service: it has SLOs, dashboards, on-call, and runbooks. If you wouldn't deploy it like a service, don't deploy it autonomously.",
     ],
@@ -2002,7 +2004,7 @@ export async function request_human_approval(args: {
     coachTips: [
       "Single-step evals on every PR. Full-run evals nightly. Multi-turn evals weekly. Don’t mix the cadences — they’re measuring different things.",
       "Always run a no-skill baseline next to your real agent. The day you can’t beat it, the suite is broken.",
-      "Story: a team I worked with celebrated a 7-point pass-rate gain after a prompt rewrite. They noticed two weeks later their eval had a single ‘safe default’ed up by accident, masking the regression. The no-skill baseline would have caught it on day one.",
+      "A common pattern: a team celebrates a pass-rate gain after a prompt rewrite, and only later finds that one eval case had quietly fallen back to a safe default, which hid a regression. A no-skill baseline would have caught it on the first day.",
       "Cost and latency are eval dimensions, not afterthoughts. A 'better' agent that costs 3x and runs 2x slower is not better in production.",
       "Every incident becomes a permanent eval case. If it doesn’t, the ratchet hasn’t fully closed.",
       "Adopt OTel `gen_ai` conventions before you need them. The cost is hours; the cost of not adopting them is months.",

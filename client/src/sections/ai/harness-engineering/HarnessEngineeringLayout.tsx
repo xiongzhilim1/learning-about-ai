@@ -7,7 +7,6 @@ import {
   Layers,
   FlaskConical,
   Library,
-  PlayCircle,
   Menu,
   X,
   ChevronRight,
@@ -19,8 +18,8 @@ const navItems = [
   { href: "/tenets", label: "Tenets", icon: Scroll },
   { href: "/modules", label: "Modules", icon: Layers },
   { href: "/exercises", label: "Exercises", icon: FlaskConical },
+  { href: "/levels", label: "Levels", icon: Layers },
   { href: "/resources", label: "Resources", icon: Library },
-  { href: "/simulator", label: "Simulator", icon: PlayCircle },
 ];
 
 export default function HarnessEngineeringLayout({ children }: { children: React.ReactNode }) {

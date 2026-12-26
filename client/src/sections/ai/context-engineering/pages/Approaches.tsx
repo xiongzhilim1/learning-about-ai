@@ -1,7 +1,8 @@
 import { useTitle } from "@/lib/useTitle";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Check, X, Link as LinkIcon, Map } from "lucide-react";
+import { ArrowRight, Check, X, Link as LinkIcon } from "lucide-react";
+import { ApproachesFigure } from "@/sections/ai/context-engineering/components/Figures";
 import { approaches, tenets } from "@/sections/ai/context-engineering/lib/data";
 import { useState } from "react";
 
@@ -38,9 +39,8 @@ export default function Approaches() {
           </p>
         </div>
 
-        {/* Map placeholder */}
-        <div className="max-w-5xl mx-auto mb-12 rounded-lg overflow-hidden border border-border/60 shadow-sm bg-gradient-to-r from-sienna/5 via-sienna/10 to-sienna/5 h-48 md:h-64 flex items-center justify-center">
-          <Map className="w-16 h-16 text-sienna/30" />
+        <div className="max-w-5xl mx-auto mb-12">
+          <ApproachesFigure />
         </div>
 
         {/* Comparison Matrix */}

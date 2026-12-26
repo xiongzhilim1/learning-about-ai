@@ -6,6 +6,7 @@ import ModulePage from "./pages/ModulePage";
 import TenetsPage from "./pages/TenetsPage";
 import ExercisesPage from "./pages/ExercisesPage";
 import ResourcesPage from "./pages/ResourcesPage";
+import FrameworkPage from "./pages/FrameworkPage";
 import NotFound from "@/pages/NotFound";
 
 export default function PromptEngineeringRoutes() {
@@ -18,6 +19,7 @@ export default function PromptEngineeringRoutes() {
           <Route path="/modules/:id" component={ModulePage} />
           <Route path="/tenets" component={TenetsPage} />
           <Route path="/exercises" component={ExercisesPage} />
+          <Route path="/levels" component={FrameworkPage} />
           <Route path="/resources" component={ResourcesPage} />
           <Route component={NotFound} />
         </Switch>

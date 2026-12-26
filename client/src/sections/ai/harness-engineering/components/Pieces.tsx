@@ -1,8 +1,9 @@
 import { TENETS } from "@/sections/ai/harness-engineering/content/tenets";
 import { Link } from "wouter";
 
-export function LevelBadge({ level, transition }: { level: string; transition?: string }) {
-  return (
+/** With `asLink`, the badge opens the Levels page that explains it. */
+export function LevelBadge({ level, transition, asLink = false }: { level: string; transition?: string; asLink?: boolean }) {
+  const badge = (
     <span
       className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] tracking-wider border"
       style={{ background: "rgba(90,126,102,0.1)", borderColor: "rgba(90,126,102,0.3)", color: "#5A7E66" }}
@@ -13,6 +14,7 @@ export function LevelBadge({ level, transition }: { level: string; transition?: 
       )}
     </span>
   );
+  return asLink ? <Link href="/levels" aria-label={`Harness level ${transition ?? level}, what the levels mean`}>{badge}</Link> : badge;
 }
 
 export function TenetChip({

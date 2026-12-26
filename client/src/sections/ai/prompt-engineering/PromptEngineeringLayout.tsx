@@ -21,6 +21,7 @@ const navItems = [
   { href: "/tenets", label: "5 Core Tenets", icon: Compass },
   { href: "/modules", label: "Modules", icon: Layers },
   { href: "/exercises", label: "Exercises", icon: FlaskConical },
+  { href: "/levels", label: "Levels", icon: Layers },
   { href: "/resources", label: "Resources", icon: Library },
 ];
 

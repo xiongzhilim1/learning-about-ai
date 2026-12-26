@@ -58,9 +58,9 @@ export default function ModulePage() {
             <span className="flex items-center gap-1 text-xs" style={{ color: "#A09B93", fontFamily: "'Source Sans 3', sans-serif" }}>
               <Clock className="w-3.5 h-3.5" /> {mod.duration}
             </span>
-            <span className="text-xs px-2 py-0.5 rounded" style={{ background: "rgba(123,158,135,0.2)", color: "#A8D5B8", fontFamily: "'Source Sans 3', sans-serif" }}>
-              {mod.targetLevel}
-            </span>
+            <Link href="/levels" className="text-xs px-2 py-0.5 rounded underline" style={{ background: "rgba(123,158,135,0.2)", color: "#A8D5B8", fontFamily: "'Source Sans 3', sans-serif" }}>
+              Prompting level {mod.targetLevel}
+            </Link>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ fontFamily: "'Fraunces', serif", color: "#FAF7F2" }}>
             {mod.title}

@@ -1,4 +1,4 @@
-import { Route, Switch, Router } from "wouter";
+import { Redirect, Route, Switch, Router } from "wouter";
 import HarnessEngineeringLayout from "./HarnessEngineeringLayout";
 import Home from "./pages/Home";
 import MentalModel from "./pages/MentalModel";
@@ -7,7 +7,7 @@ import Modules from "./pages/Modules";
 import ModuleDetail from "./pages/ModuleDetail";
 import Exercises from "./pages/Exercises";
 import Resources from "./pages/Resources";
-import SimulatorPlaceholder from "./pages/SimulatorPlaceholder";
+import Proficiency from "./pages/Proficiency";
 import NotFound from "@/pages/NotFound";
 
 export default function HarnessEngineeringRoutes() {
@@ -21,8 +21,12 @@ export default function HarnessEngineeringRoutes() {
           <Route path="/modules" component={Modules} />
           <Route path="/modules/:slug" component={ModuleDetail} />
           <Route path="/exercises" component={Exercises} />
+          <Route path="/levels" component={Proficiency} />
           <Route path="/resources" component={Resources} />
-          <Route path="/simulator" component={SimulatorPlaceholder} />
+          {/* The Simulator is not built yet; old links land on the modules. */}
+          <Route path="/simulator">
+            <Redirect to="/modules" replace />
+          </Route>
           <Route component={NotFound} />
         </Switch>
       </HarnessEngineeringLayout>

@@ -44,10 +44,6 @@ export default function Sources() {
           </p>
         </div>
 
-        {/* Hero placeholder */}
-        <div className="max-w-5xl mx-auto mb-12 rounded-lg overflow-hidden border border-border/60 shadow-sm bg-gradient-to-r from-sienna/5 via-sienna/10 to-sienna/5 h-48 md:h-64 flex items-center justify-center">
-          <BookOpen className="w-16 h-16 text-sienna/30" />
-        </div>
 
         {/* Filter Tabs */}
         <div className="max-w-5xl mx-auto mb-8">

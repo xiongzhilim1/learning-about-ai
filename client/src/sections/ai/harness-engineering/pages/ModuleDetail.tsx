@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { MODULES, Section } from "@/sections/ai/harness-engineering/content/modules";
 import { SOURCES_BY_ID } from "@/sections/ai/harness-engineering/content/sources";
 import { useTitle } from "@/lib/useTitle";
+import { HarnessFigure } from "@/sections/ai/harness-engineering/components/Figures";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -13,7 +14,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
-  Cpu,
   Database,
   GraduationCap,
   HelpCircle,
@@ -80,7 +80,7 @@ export default function ModuleDetail() {
         {/* Header */}
         <div className="border-b border-border pb-6 mb-8">
           <div className="flex items-center gap-3 mb-3 flex-wrap">
-            <LevelBadge level={m.level} transition={m.levelTransition} />
+            <LevelBadge level={m.level} transition={m.levelTransition} asLink />
             <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
               <Clock className="w-3 h-3" />
               <span className="font-mono">{m.estimatedReadingMinutes} min read</span>
@@ -535,28 +535,8 @@ function SectionRenderer({ section }: { section: Section }) {
 
   // ── New section kinds ────────────────────────────────────────────────────
   if (section.kind === "diagram") {
-    return (
-      <section className="rounded-lg border border-border bg-card">
-        <div className="px-4 py-3 border-b border-border">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5">
-            <Cpu className="w-3.5 h-3.5" style={{ color: "#5A7E66" }} />
-            DIAGRAM · {section.heading.toUpperCase()}
-          </span>
-        </div>
-        <div className="px-4 py-3 bg-muted/50 p-4">
-          <img
-            src={section.src}
-            alt={section.alt}
-            className="w-full rounded border border-border bg-white"
-          />
-          {section.caption && (
-            <p className="mt-3 text-xs text-muted-foreground italic leading-relaxed">
-              {section.caption}
-            </p>
-          )}
-        </div>
-      </section>
-    );
+    // Each module has at most one figure, so it is Fig. 1 of its module.
+    return <HarnessFigure id={section.figure} n={1} heading={section.heading} alt={section.alt} caption={section.caption} />;
   }
 
   if (section.kind === "worked-trace") {

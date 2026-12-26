@@ -2,7 +2,7 @@ import { useTitle } from "@/lib/useTitle";
 import { Button } from "@/components/ui/button";
 import { MODULES } from "@/sections/ai/harness-engineering/content/modules";
 import { TENETS } from "@/sections/ai/harness-engineering/content/tenets";
-import { ArrowRight, BookOpen, ChevronRight, Clock, PlayCircle, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronRight, Clock, Target } from "lucide-react";
 import { Link } from "wouter";
 
 const SAGE = "#5A7E66";
@@ -55,10 +55,9 @@ export default function Home() {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
-              <Link href="/simulator">
+              <Link href="/modules">
                 <Button size="lg" variant="outline" className="bg-card gap-2">
-                  <PlayCircle className="w-4 h-4" />
-                  Open the Simulator
+                  Browse the nine modules
                 </Button>
               </Link>
             </div>

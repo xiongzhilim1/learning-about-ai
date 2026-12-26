@@ -1,7 +1,8 @@
 import { useTitle } from "@/lib/useTitle";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { LayersFigure } from "@/sections/ai/context-engineering/components/Figures";
 import { foundationalConcepts, skillsVsSubAgents } from "@/sections/ai/context-engineering/lib/data";
 
 const fadeIn = {
@@ -38,9 +39,8 @@ export default function MentalModel() {
           </ul>
         </div>
 
-        {/* Hero placeholder */}
-        <div className="mb-16 rounded-lg overflow-hidden border border-border/60 shadow-sm bg-gradient-to-r from-sienna/5 via-sienna/10 to-sienna/5 h-48 md:h-64 flex items-center justify-center">
-          <BookOpen className="w-16 h-16 text-sienna/30" />
+        <div className="mb-16">
+          <LayersFigure />
         </div>
 
         {/* Core Definition */}
