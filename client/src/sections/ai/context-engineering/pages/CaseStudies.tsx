@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { ArrowRight, Layers, FileCode, Bot, Cpu, BookOpen, AlertTriangle } from "lucide-react";
 
 /*
- * DESIGN: Cartographer's Workshop — Case Studies page
+ * DESIGN: Cartographer's Workshop, Case Studies page
  * Warm parchment backgrounds, serif headings, structured analysis cards
  * Each case study: architecture diagram (text), approaches used, tenets applied, key insight
  */
@@ -40,7 +40,7 @@ const caseStudies: CaseStudy[] = [
     source: "Manus Blog, 2025",
     sourceUrl: "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",
     icon: Cpu,
-    overview: "Manus is a general-purpose AI agent that averages 50 tool calls per task with a 100:1 input-to-output token ratio. Their engineering team treats context engineering as the single most important discipline — more important than model selection, prompting technique, or tool design. Their key metric is KV-cache hit rate, which they monitor as obsessively as a trading firm monitors latency.",
+    overview: "Manus is a general-purpose AI agent that averages 50 tool calls per task with a 100:1 input-to-output token ratio. Their engineering team treats context engineering as the single most important discipline: more important than model selection, prompting technique, or tool design. Their key metric is KV-cache hit rate, which they monitor as obsessively as a trading firm monitors latency.",
     architecture: [
       "Single-agent with append-only prompt layout",
       "Static layer: system prompt + tool definitions (stable, cached)",
@@ -53,18 +53,18 @@ const caseStudies: CaseStudy[] = [
     primaryApproach: "Cognitive Architecture / Memory Palace",
     secondaryApproaches: ["Rules Engineering (structured markdown instructions)", "Modular RAG (sub-agents for research tasks)"],
     keyDecisions: [
-      { decision: "Timestamps placed LAST in the prompt, never first", rationale: "A timestamp at position 0 invalidates the entire KV-cache every second. Moving it to the end preserves cache for the stable prefix — saving 10x on token costs." },
+      { decision: "Timestamps placed LAST in the prompt, never first", rationale: "A timestamp at position 0 invalidates the entire KV-cache every second. Moving it to the end preserves cache for the stable prefix: saving 10x on token costs." },
       { decision: "Tool definitions kept stable; availability controlled via logit masking", rationale: "Removing/adding tool definitions between turns invalidates the cache. Logit masking achieves the same effect (model cannot select masked tools) while preserving the cached prefix." },
       { decision: "Todo.md recitation at the end of context", rationale: "After 30+ tool calls, the original objective drifts into the attention dead zone. Reciting the current plan near the generation position exploits recency bias to keep the agent on track." },
-      { decision: "Errors are NEVER removed from context", rationale: "Erasing a failed 'pip install tensorflow' means the agent will try it again. The error message is the highest-signal token in context — it prevents infinite retry loops." }
+      { decision: "Errors are NEVER removed from context", rationale: "Erasing a failed 'pip install tensorflow' means the agent will try it again. The error message is the highest-signal token in context: it prevents infinite retry loops." }
     ],
     tenetsApplied: [
       { tenet: "Token Economics (#2)", how: "KV-cache hit rate is their #1 production metric. They coined 'Stochastic Graduate Descent' for the manual process of optimizing context layout." },
       { tenet: "Attention Geography (#8)", how: "Todo.md recitation exploits the U-shaped attention curve. Critical instructions at start (primacy) and end (recency)." },
-      { tenet: "File System as Memory (#9)", how: "Core architectural principle. The file system is their 'disk' — context window is 'RAM.' Documents are saved to files, only paths + summaries kept in context." },
+      { tenet: "File System as Memory (#9)", how: "Core architectural principle. The file system is their 'disk': context window is 'RAM.' Documents are saved to files, only paths + summaries kept in context." },
       { tenet: "Errors Are Evidence (#7)", how: "Failed actions and their error messages are treated as the highest-signal tokens. Never compacted, never removed." }
     ],
-    keyInsight: "The KV-cache hit rate is the single most important metric for a production-stage AI agent. Every architectural decision — from prompt layout to tool management to timestamp placement — should be evaluated against its impact on cache efficiency. This is not a micro-optimization; it is a 10x cost difference.",
+    keyInsight: "The KV-cache hit rate is the single most important metric for a production-stage AI agent. Every architectural decision, from prompt layout to tool management to timestamp placement, should be evaluated against its impact on cache efficiency. This is not a micro-optimization; it is a 10x cost difference.",
     counterpoint: "Manus's approach works because they control the full stack. Teams using third-party APIs (OpenAI, Anthropic) have less control over caching behavior and may not be able to implement logit masking or append-only layouts as cleanly."
   },
   {
@@ -74,7 +74,7 @@ const caseStudies: CaseStudy[] = [
     source: "Cursor Context Discovery Principles, 2026",
     sourceUrl: "https://medium.com/@ai-labs/cursors-new-context-discovery-principles-can-transform-how-you-use-any-ai-coding-tool-d379191d4f25",
     icon: FileCode,
-    overview: "Cursor is an AI-powered IDE that has evolved from simple autocomplete to fully autonomous coding agents. Their core insight is counterintuitive: to get better results from models, provide LESS information in the context window. They implement 'dynamic context discovery' — information not needed right now should not be in the context window, but must be retrievable when needed.",
+    overview: "Cursor is an AI-powered IDE that has evolved from simple autocomplete to fully autonomous coding agents. Their core insight is counterintuitive: to get better results from models, provide LESS information in the context window. They implement 'dynamic context discovery': information not needed right now should not be in the context window, but must be retrievable when needed.",
     architecture: [
       "Codebase-level semantic indexing (custom embedding model)",
       ".cursorrules / AGENTS.md for progressive disclosure",
@@ -91,12 +91,12 @@ const caseStudies: CaseStudy[] = [
       { decision: "Agent Skills expose only name + description in static context", rationale: "Five configured skills consume only ~0.2% of total tokens. The full skill content is lazy-loaded via grep or semantic search only when the agent determines it's relevant." },
       { decision: "MCP tool descriptions stored as files, not in context", rationale: "Dynamic discovery of MCP tools reduced token usage by 46.9%. The agent looks up tool schemas from files only when it needs them." },
       { decision: "Long tool responses saved to .context/ folder", rationale: "Instead of truncating (losing data) or keeping in context (bloating), save to file. The agent can re-read the file multiple times without re-calling the tool." },
-      { decision: "Each new chat starts with fresh context", rationale: "Prevents 'memory overload' — accumulated context from previous tasks pollutes reasoning on the current task. Fresh context = focused agent." }
+      { decision: "Each new chat starts with fresh context", rationale: "Prevents 'memory overload': accumulated context from previous tasks pollutes reasoning on the current task. Fresh context = focused agent." }
     ],
     tenetsApplied: [
       { tenet: "Progressive Disclosure (#4)", how: "Skills are lazy-loaded. Only names visible in context. Full instructions fetched on demand via semantic search." },
       { tenet: "Tools Are Context Too (#11)", how: "Dynamic tool discovery reduced usage by 46.9%. Tool schemas stored as files, not loaded into every turn." },
-      { tenet: "File System as Memory (#9)", how: "Everything goes to .context/ folder — tool responses, chat history, terminal logs. Context window stays lean." },
+      { tenet: "File System as Memory (#9)", how: "Everything goes to .context/ folder: tool responses, chat history, terminal logs. Context window stays lean." },
       { tenet: "Deterministic Control (#6)", how: "Uses grep over files instead of asking the LLM to process raw logs. Pattern matching is deterministic and free." }
     ],
     keyInsight: "Less is more. The counterintuitive principle that providing FEWER tokens produces BETTER results is Cursor's core philosophy. Every piece of information has a cost: it consumes tokens, may confuse the model, and displaces potentially more relevant content. The question is not 'what CAN we include?' but 'what MUST we include?'",
@@ -112,25 +112,25 @@ const caseStudies: CaseStudy[] = [
     overview: "Devin is an autonomous software engineering agent built by Cognition. Their most provocative architectural stance: they explicitly reject multi-agent architectures for production systems. Their argument is that 'the decision-making ends up being too dispersed and context isn't able to be shared thoroughly enough between agents.' Instead, they invest heavily in a single-threaded agent with a fine-tuned compression model for context management.",
     architecture: [
       "Single-threaded linear agent (deliberately NOT multi-agent)",
-      "Full context sharing — every action sees all previous context",
+      "Full context sharing: every action sees all previous context",
       "Fine-tuned smaller model for history compression/condensation",
       "Sub-agents only for investigation (answering questions, never writing code)",
-      "Actions carry implicit decisions — no parallel conflicting decision-makers",
+      "Actions carry implicit decisions: no parallel conflicting decision-makers",
       "Compressed history preserves key details, events, and decisions"
     ],
     primaryApproach: "Cognitive Architecture / Memory Palace",
     secondaryApproaches: ["Rules Engineering (structured task breakdown)", "Explicitly REJECTS Multi-Agent Swarms"],
     keyDecisions: [
-      { decision: "Single-threaded by design — no parallel decision-makers", rationale: "Principle 2: 'Actions carry implicit decisions, and conflicting decisions carry bad results.' Two agents working in parallel will make conflicting assumptions that are expensive to reconcile." },
+      { decision: "Single-threaded by design: no parallel decision-makers", rationale: "Principle 2: 'Actions carry implicit decisions, and conflicting decisions carry bad results.' Two agents working in parallel will make conflicting assumptions that are expensive to reconcile." },
       { decision: "Share full agent traces, not just individual messages", rationale: "Principle 1: Context must include the full history of actions and their results. Sharing only a summary or a single message loses the implicit decisions embedded in the trace." },
-      { decision: "Fine-tuned a smaller model specifically for compression", rationale: "Generic summarization loses domain-specific details. A fine-tuned compressor knows what matters in a software engineering trace — architectural decisions, unresolved bugs, file paths." },
+      { decision: "Fine-tuned a smaller model specifically for compression", rationale: "Generic summarization loses domain-specific details. A fine-tuned compressor knows what matters in a software engineering trace: architectural decisions, unresolved bugs, file paths." },
       { decision: "Sub-agents only answer questions, never write code", rationale: "Following Claude Code's pattern: sub-agents lack the full context needed to make code-writing decisions. They can investigate (read-only) and return findings to the main agent." }
     ],
     tenetsApplied: [
       { tenet: "Context Is World (#1)", how: "Every action must see the full context of all previous actions. This is their non-negotiable architectural constraint." },
-      { tenet: "Compaction Is First-Class (#5)", how: "They invested in fine-tuning a dedicated compression model — treating compaction as a core ML problem, not an afterthought." },
+      { tenet: "Compaction Is First-Class (#5)", how: "They invested in fine-tuning a dedicated compression model, treating compaction as a core ML problem, not an afterthought." },
       { tenet: "Isolation (#12)", how: "Sub-agents get isolated context for investigation only. Results are condensed before returning to the main thread." },
-      { tenet: "Errors Are Evidence (#7)", how: "Implicit in 'share full traces' — the trace includes failures, which inform subsequent decisions." }
+      { tenet: "Errors Are Evidence (#7)", how: "Implicit in 'share full traces': the trace includes failures, which inform subsequent decisions." }
     ],
     keyInsight: "The multi-agent dream is premature. In 2025-2026, running multiple decision-making agents in collaboration produces fragile systems because context cannot be shared thoroughly enough between them. The resolution: invest in making your single-threaded agent better at compression, not in adding more agents. Parallelism will come 'for free' as single-agent communication improves.",
     counterpoint: "Anthropic's sub-agent pattern (used in Claude Code) works precisely because sub-agents are read-only investigators, not decision-makers. The tension between Devin and Anthropic resolves when you distinguish exploration (safe to parallelize) from decision-making (must be serial)."
@@ -138,7 +138,7 @@ const caseStudies: CaseStudy[] = [
 ];
 
 export default function CaseStudies() {
-  useTitle("Case Studies — Context Engineering");
+  useTitle("Case Studies | Context Engineering");
   return (
     <div className="min-h-screen">
       {/* Header */}
@@ -151,8 +151,7 @@ export default function CaseStudies() {
             Case Studies
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
-            How three production systems — each handling millions of requests — implement context engineering differently. 
-            These are not toy examples. Each represents a deliberate architectural bet, validated at scale, with real cost and reliability tradeoffs.
+            How three well-known products describe their own context engineering in public, each a deliberate architectural bet with its own costs and trade-offs.
           </p>
         </motion.div>
       </section>
@@ -179,7 +178,7 @@ export default function CaseStudies() {
               <tr className="bg-muted/10">
                 <td className="p-3 font-medium">Multi-Agent Stance</td>
                 <td className="p-3">Selective (research only)</td>
-                <td className="p-3">N/A (IDE, not agent)</td>
+                <td className="p-3">Background agents, each with a fresh context</td>
                 <td className="p-3">Against (single-thread)</td>
               </tr>
               <tr>
@@ -344,13 +343,13 @@ export default function CaseStudies() {
               <p>
                 Two of three systems (Manus, Devin) chose Cognitive Architecture as their primary approach. 
                 The third (Cursor) uses it as a secondary. This suggests that for long-running, multi-step tasks, 
-                tiered memory management is not optional — it is the minimum viable architecture. The file system 
+                tiered memory management is not optional: it is the minimum viable architecture. The file system 
                 as external memory is a universal pattern across all three.
               </p>
             </div>
 
             <div>
-              <h3 className="font-normal text-foreground mb-2">2. The Multi-Agent Debate Is Resolved</h3>
+              <h3 className="font-normal text-foreground mb-2">2. A way through the multi-agent debate</h3>
               <p>
                 The apparent tension between Anthropic (pro-sub-agents) and Devin (anti-multi-agent) resolves 
                 cleanly: <strong>parallelize exploration, serialize decision-making.</strong> Sub-agents are safe 
@@ -376,7 +375,7 @@ export default function CaseStudies() {
                 Devin fine-tuned a dedicated model for compression. Manus uses intelligent condensation at 
                 defined thresholds. Cursor saves to files and retrieves on demand. The common thread: 
                 naive truncation is never acceptable. Compaction requires understanding what information 
-                is high-signal and what is noise — and this judgment is itself a machine learning problem.
+                is high-signal and what is noise, and this judgment is itself a machine learning problem.
               </p>
             </div>
           </div>

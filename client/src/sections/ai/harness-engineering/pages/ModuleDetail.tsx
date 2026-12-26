@@ -28,7 +28,7 @@ import { Label } from "../../components/CourseKit";
 import { MapRail, ModuleGrid, PrevNext, SectionList } from "../../components/ModuleRail";
 
 export default function ModuleDetail() {
-  useTitle("Module Detail — Harness Engineering");
+  useTitle("Module Detail | Harness Engineering");
 
   const { slug } = useParams<{ slug: string }>();
   const moduleIndex = MODULES.findIndex((m) => m.slug === slug);
@@ -384,7 +384,7 @@ function SectionRenderer({ section }: { section: Section }) {
   }
   if (section.kind === "naive-vs-engineered") {
     return (
-      <section className="grid lg:grid-cols-2 gap-4">
+      <section className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-4">
         <div className=" border border-border bg-card border-destructive/30">
           <div className="px-4 py-3 border-b border-border bg-destructive/10">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-destructive">

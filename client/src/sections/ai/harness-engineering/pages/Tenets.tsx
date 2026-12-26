@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 
 export default function Tenets() {
-  useTitle("Tenets — Harness Engineering");
+  useTitle("Tenets | Harness Engineering");
   const [location] = useLocation();
 
   useEffect(() => {
@@ -169,7 +169,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
                 >
                   "{p.phrase}"
                 </div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mt-1">— {p.source}</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mt-1">: {p.source}</div>
               </li>
             ))}
           </ul>
@@ -177,7 +177,7 @@ function TenetSection({ tenet: t }: { tenet: Tenet }) {
       </div>
 
       {/* Naive vs Engineered */}
-      <div className="grid lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-5">
         <div className=" border border-destructive/30 bg-card">
           <div className="px-4 py-3 border-b border-border bg-destructive/10">
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1.5 text-destructive">

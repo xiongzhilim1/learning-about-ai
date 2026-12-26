@@ -1,10 +1,10 @@
 import type { AiPartId } from "@/atlas/volumes/ai/map";
 
-// Context Engineering Mastery (Vol. 2) — Rebuilt Data Model
+// Context Engineering (Vol. 2): rebuilt data model
 // Zero-based from first principles. Audited as super-learner + master teacher.
 
 // ============================================================
-// FOUNDATIONAL CONCEPTS — The "physics" of context engineering
+// FOUNDATIONAL CONCEPTS: The "physics" of context engineering
 // ============================================================
 
 export interface Concept {
@@ -21,7 +21,7 @@ export const foundationalConcepts: Concept[] = [
     id: "context-rot",
     title: "Context Rot",
     oneLiner: "Performance degrades as the context window fills.",
-    explanation: "As the number of tokens in the context window increases, the model's ability to accurately recall and reason over information decreases — even when the information is explicitly present. Chroma Research demonstrated that even one distractor document reduces accuracy versus baseline, and four distractors compound the damage significantly.",
+    explanation: "As the number of tokens in the context window increases, the model's ability to accurately recall and reason over information decreases, even when the information is explicitly present. Chroma Research demonstrated that even one distractor document reduces accuracy versus baseline, and four distractors compound the damage significantly.",
     implication: "You cannot treat the context window as a database. Every token added must earn its place. The advertised context length (1M, 200K) is a capacity ceiling, not a quality guarantee.",
     source: "Chroma Research (2025)"
   },
@@ -37,7 +37,7 @@ export const foundationalConcepts: Concept[] = [
     id: "agentic-loop",
     title: "The Agentic Loop (ReAct Paradigm)",
     oneLiner: "Agents operate in Reason → Act → Observe cycles, each cycle is a context engineering decision.",
-    explanation: "Modern AI agents follow the ReAct paradigm: they Reason about the current state, take an Action (tool call, search, code execution), then Observe the result. Each cycle adds to the context window. A typical Manus task averages ~50 tool calls, meaning the context window is being engineered 50 times per task — not once.",
+    explanation: "Modern AI agents follow the ReAct paradigm: they Reason about the current state, take an Action (tool call, search, code execution), then Observe the result. Each cycle adds to the context window. A typical Manus task averages ~50 tool calls, meaning the context window is being engineered 50 times per task, not once.",
     implication: "Context engineering is not a one-time setup. It is a continuous, per-turn discipline. Every observation that enters context is an editorial decision.",
     source: "Yao et al. (2022), Manus (2025)"
   },
@@ -45,14 +45,14 @@ export const foundationalConcepts: Concept[] = [
     id: "quadratic-scaling",
     title: "Quadratic Attention Scaling",
     oneLiner: "Self-attention cost grows as O(n²) with context length.",
-    explanation: "The transformer architecture computes attention between every pair of tokens, creating n² pairwise relationships. Doubling context length quadruples computational cost. This is why techniques like Ring Attention, GQA, and KV-cache compression exist — they make long context economically viable but don't eliminate the fundamental tension.",
+    explanation: "The transformer architecture computes attention between every pair of tokens, creating n² pairwise relationships. Doubling context length quadruples computational cost. This is why techniques like Ring Attention, GQA, and KV-cache compression exist: they make long context economically viable but don't eliminate the fundamental tension.",
     implication: "Longer context is always more expensive. The economic pressure to minimize context is permanent, regardless of how large windows become.",
     source: "Vaswani et al. (2017)"
   },
   {
     id: "hundred-to-one",
     title: "The 100:1 Input-Output Ratio",
-    oneLiner: "Context tokens dominate cost — output is a rounding error.",
+    oneLiner: "Context tokens dominate cost: output is a rounding error.",
     explanation: "Manus reports an average input-to-output token ratio of 100:1. This means for every token the model generates, it processes 100 tokens of context. The cost structure of AI systems is overwhelmingly determined by context management, not generation.",
     implication: "Optimizing context (caching, compression, retrieval precision) delivers 100x more cost impact than optimizing generation.",
     source: "Manus (2025)"
@@ -61,7 +61,7 @@ export const foundationalConcepts: Concept[] = [
     id: "smart-zone",
     title: "The Smart Zone",
     oneLiner: "Effective context is dramatically shorter than advertised context.",
-    explanation: "HumanLayer's research shows Claude's 'smart zone' is approximately 75K tokens — beyond this threshold, instruction-following and reasoning quality degrade noticeably. The phrase '200K context' on a model card is a capacity statement, not a quality statement. Optimal utilization is 40-60% of the available window.",
+    explanation: "HumanLayer's research shows Claude's 'smart zone' is approximately 75K tokens: beyond this threshold, instruction-following and reasoning quality degrade noticeably. The phrase '200K context' on a model card is a capacity statement, not a quality statement. Optimal utilization is 40-60% of the available window.",
     implication: "Design for 40-60% utilization. Leave headroom for reasoning. Never fill the window assuming the model will handle it.",
     source: "HumanLayer (2025)"
   },
@@ -69,14 +69,14 @@ export const foundationalConcepts: Concept[] = [
     id: "kv-cache-economics",
     title: "KV-Cache Economics",
     oneLiner: "Cache hits are 10x cheaper than cache misses.",
-    explanation: "When a prompt prefix matches a cached KV-cache, the model skips recomputation of those tokens. Anthropic charges 0.30 USD/MTok for cache hits vs 3.00 USD/MTok for cache misses — a 10x difference. Manus reports KV-cache hit rate as their single most important production metric.",
+    explanation: "When a prompt prefix matches a cached KV-cache, the model skips recomputation of those tokens. Anthropic charges 0.30 USD/MTok for cache hits vs 3.00 USD/MTok for cache misses: a 10x difference. Manus reports KV-cache hit rate as their single most important production metric.",
     implication: "Context must be designed as append-only with stable prefixes. Any change to early tokens invalidates the entire cache.",
     source: "Manus (2025), Anthropic"
   }
 ];
 
 // ============================================================
-// THE SIX APPROACHES — Architectural strategies
+// THE SIX APPROACHES: Architectural strategies
 // ============================================================
 
 export interface Approach {
@@ -134,7 +134,7 @@ export const approaches: Approach[] = [
     strengths: [
       "Version-controllable and distributable across teams via Git",
       "Provides deterministic control over AI behavior",
-      "Enables progressive disclosure — load instructions only when needed",
+      "Enables progressive disclosure: load instructions only when needed",
       "Supports lazy-loading of task-specific Skills",
       "Separates concerns: rules vs. tools vs. knowledge"
     ],
@@ -158,7 +158,7 @@ export const approaches: Approach[] = [
     title: "Knowledge Graphs / GraphRAG",
     subtitle: "Model relationships explicitly through graph structure",
     philosophy: "Leverage knowledge graphs to represent and connect information, capturing both data points and their relationships through entity extraction and network analysis.",
-    description: "GraphRAG leverages knowledge graphs to represent and connect information, capturing both data points and their relationships through entity extraction, Leiden community detection, and hierarchical map-reduce summarization. Unlike vector RAG which retrieves isolated chunks, GraphRAG enables global sensemaking — answering questions that require connecting disparate information across an entire corpus. RAPTOR extends this with recursive abstractive processing, building tree-structured summaries.",
+    description: "GraphRAG leverages knowledge graphs to represent and connect information, capturing both data points and their relationships through entity extraction, Leiden community detection, and hierarchical map-reduce summarization. Unlike vector RAG which retrieves isolated chunks, GraphRAG enables global sensemaking, answering questions that require connecting disparate information across an entire corpus. RAPTOR extends this with recursive abstractive processing, building tree-structured summaries.",
     strengths: [
       "Enables global sensemaking over entire datasets",
       "Excels at multi-hop reasoning by traversing relationships",
@@ -173,7 +173,7 @@ export const approaches: Approach[] = [
       "Overkill for simple factual lookups",
       "Graph quality degrades with poor extraction"
     ],
-    whenWorks: "Thematic, open-ended questions requiring connecting disparate information — 'What are the main themes?' questions that require global understanding. Multi-hop reasoning across entities.",
+    whenWorks: "Thematic, open-ended questions requiring connecting disparate information: 'What are the main themes?' questions that require global understanding. Multi-hop reasoning across entities.",
     whenFails: "Simple factual lookups (where classic RAG is faster and cheaper), rapidly changing data (expensive graph reconstruction), and when entity extraction quality is poor.",
     tokenEfficiency: "Medium-High",
     keyPapers: ["From Local to Global: GraphRAG (Edge et al., 2024)", "RAPTOR (Sarthi et al., 2024)", "Knowledge Graphs for RAG (Pan et al., 2024)"],
@@ -186,7 +186,7 @@ export const approaches: Approach[] = [
     title: "Modular RAG / Multi-Agent Swarms",
     subtitle: "Decompose, orchestrate, and isolate",
     philosophy: "Decompose traditional linear RAG pipelines into specialized, independent modules and autonomous agents that dynamically orchestrate retrieval strategies with isolated contexts.",
-    description: "Modular RAG decomposes traditional retrieve-then-generate pipelines into specialized, reconfigurable modules (like LEGO blocks). Multi-agent swarms extend this by embedding autonomous AI agents into the pipeline, each with their own isolated context window. The key insight from Anthropic: each sub-agent explores extensively within its own context but returns only condensed results to the parent — achieving both depth and efficiency. This is the architectural embodiment of context isolation.",
+    description: "Modular RAG decomposes traditional retrieve-then-generate pipelines into specialized, reconfigurable modules (like LEGO blocks). Multi-agent swarms extend this by embedding autonomous AI agents into the pipeline, each with their own isolated context window. The key insight from Anthropic: each sub-agent explores extensively within its own context but returns only condensed results to the parent, achieving both depth and efficiency. This is the architectural embodiment of context isolation.",
     strengths: [
       "High flexibility and reconfigurability for diverse tasks",
       "Context isolation prevents cross-contamination between sub-tasks",
@@ -214,7 +214,7 @@ export const approaches: Approach[] = [
     title: "Cognitive Architecture / Memory Palace",
     subtitle: "Tiered memory with active self-management",
     philosophy: "Treat LLMs as central processors within a broader system, using tiered memory systems inspired by operating systems and human cognition to manage context dynamically across sessions.",
-    description: "The Cognitive Architecture approach (MemGPT, CoALA) treats LLMs as CPUs managing hierarchical memory — main context as RAM, external storage as disk. The LLM uses function calls to actively manage its own state: search_memory(), archive_fact(), update_working_context(). This transforms context scaling from quadratic (attention over all tokens) to linear (only relevant tokens loaded). OpenHands demonstrated that intelligent condensation maintains performance while reducing cost by >50%.",
+    description: "The Cognitive Architecture approach (MemGPT, CoALA) treats LLMs as CPUs managing hierarchical memory: main context as RAM, external storage as disk. The LLM uses function calls to actively manage its own state: search_memory(), archive_fact(), update_working_context(). This transforms context scaling from quadratic (attention over all tokens) to linear (only relevant tokens loaded). OpenHands demonstrated that intelligent condensation maintains performance while reducing cost by >50%.",
     strengths: [
       "Overcomes fixed context window limitations entirely",
       "Enables true long-term memory across multiple sessions",
@@ -267,7 +267,7 @@ export const approaches: Approach[] = [
 ];
 
 // ============================================================
-// THE 12 CANONICAL TENETS — Operating principles across all approaches
+// THE 12 CANONICAL TENETS: Operating principles across all approaches
 // ============================================================
 
 export interface Tenet {
@@ -302,9 +302,9 @@ export const tenets: Tenet[] = [
       "Curates the minimal set of high-signal tokens for this specific turn",
       "Audits the full token payload before every inference call"
     ],
-    failureStory: "A customer support agent is given a 100K-token conversation history containing 47 previous tickets. The relevant billing information is buried at position 45,000 — deep in the 'lost in the middle' zone. The agent hallucinates a plausible but incorrect resolution because it cannot attend to the buried fact.",
+    failureStory: "A customer support agent is given a 100K-token conversation history containing 47 previous tickets. The relevant billing information is buried at position 45,000: deep in the 'lost in the middle' zone. The agent hallucinates a plausible but incorrect resolution because it cannot attend to the buried fact.",
     crossValidation: ["Anthropic", "Manus", "HumanLayer", "LangChain"],
-    appliesTo: "All approaches — this is the foundational axiom"
+    appliesTo: "All approaches: this is the foundational axiom"
   },
   {
     id: "token-economics",
@@ -325,7 +325,7 @@ export const tenets: Tenet[] = [
       "Monitors KV-cache hit rate as a production metric",
       "Treats prompt caching as a first-class architectural concern"
     ],
-    failureStory: "A production agent includes 'Current time: 2026-05-19T13:45:02Z' as the first line of its system prompt. Every inference call invalidates the entire KV-cache — paying 10x more per token (3.00 vs 0.30 USD/MTok) and experiencing 3x higher latency. Over 1M requests/day, this costs $80K/month in unnecessary compute.",
+    failureStory: "An illustrative example: a production agent includes 'Current time: 2026-05-19T13:45:02Z' as the first line of its system prompt. Every inference call invalidates the entire KV-cache, paying 10x more per token (3.00 vs 0.30 USD/MTok) and experiencing 3x higher latency. Over 1M requests/day, this costs $80K/month in unnecessary compute.",
     crossValidation: ["Manus", "Anthropic", "Google DeepMind"],
     appliesTo: "Most critical for: Brute-Force, Classic RAG, any high-volume production system"
   },
@@ -344,7 +344,7 @@ export const tenets: Tenet[] = [
     ],
     engineered: [
       "Retrieves broadly, then reranks by task relevance (not just similarity)",
-      "Treats retrieval as a curatorial decision — what earns its tokens?",
+      "Treats retrieval as a curatorial decision: what earns its tokens?",
       "Uses semantic chunking that respects document structure",
       "Applies recency weighting, authority scoring, and deduplication"
     ],
@@ -357,7 +357,7 @@ export const tenets: Tenet[] = [
     number: 4,
     title: "Progressive Disclosure Prevents Instruction Decay",
     keyQuestion: "Does the agent need to know this right now, or can it be loaded on demand?",
-    triggerPhrase: "As instruction count increases, instruction-following quality decreases uniformly — not just the newest instructions, ALL of them.",
+    triggerPhrase: "As instruction count increases, instruction-following quality decreases uniformly, not just the newest instructions, ALL of them.",
     triggerSource: "HumanLayer",
     naive: [
       "Stuffs 300+ lines of coding conventions into a single CLAUDE.md",
@@ -371,7 +371,7 @@ export const tenets: Tenet[] = [
       "Provides brief API summary with a tool to fetch specific endpoints on demand",
       "Budgets instructions: frontier models follow ~150-200 reliably"
     ],
-    failureStory: "A team creates a 400-line CLAUDE.md covering every coding convention. The agent begins ignoring ALL instructions uniformly — not just the newest ones. Testing reveals Claude Code's system prompt already consumes ~50 of the ~150 reliable instruction slots, leaving only ~100 for user conventions.",
+    failureStory: "A team creates a 400-line CLAUDE.md covering every coding convention. The agent begins ignoring ALL instructions uniformly, not just the newest ones. Testing reveals Claude Code's system prompt already consumes ~50 of the ~150 reliable instruction slots, leaving only ~100 for user conventions.",
     crossValidation: ["HumanLayer", "Martin Fowler/Böckeler", "Manus", "Anthropic"],
     appliesTo: "Most critical for: Rules Engineering, Cognitive Architecture, any system with complex instructions"
   },
@@ -417,14 +417,14 @@ export const tenets: Tenet[] = [
       "Runs linters/formatters via Hooks, only shows errors to the model",
       "Extracts relevant fields from API responses before injection"
     ],
-    failureStory: "A coding agent runs pytest on a 500-test suite. All pass, generating 200+ lines of 'PASS' output consuming 3% of context with zero informational value. The same signal could be conveyed in 5 tokens: '✓ 500/500 passed.' Meanwhile, the one failing test's stack trace — the only actionable information — gets lost in the noise.",
+    failureStory: "A coding agent runs pytest on a 500-test suite. All pass, generating 200+ lines of 'PASS' output consuming 3% of context with zero informational value. The same signal could be conveyed in 5 tokens: '✓ 500/500 passed.' Meanwhile, the one failing test's stack trace, the only actionable information, gets lost in the noise.",
     crossValidation: ["HumanLayer", "Manus", "Martin Fowler/Böckeler"],
     appliesTo: "Most critical for: All agentic approaches, especially Multi-Agent and Cognitive Architecture"
   },
   {
     id: "errors-are-evidence",
     number: 7,
-    title: "Errors Are Evidence — Keep Them In Context",
+    title: "Errors Are Evidence: Keep Them In Context",
     keyQuestion: "If this action failed, does the model have enough evidence to avoid repeating it?",
     triggerPhrase: "Erasing failure removes evidence. And without evidence, the model can't adapt. It will try the same thing again.",
     triggerSource: "Manus",
@@ -440,14 +440,14 @@ export const tenets: Tenet[] = [
       "Treats errors as the highest-signal tokens in context (never compact them)",
       "Structures error context: what was tried → what failed → why"
     ],
-    failureStory: "An agent tries 'pip install tensorflow' and gets a dependency conflict. A context management system removes the failed action to 'save tokens.' Next turn, the agent tries the exact same command — entering an infinite retry loop with no evidence the approach already failed. Three retries later, it hits the rate limit.",
+    failureStory: "An agent tries 'pip install tensorflow' and gets a dependency conflict. A context management system removes the failed action to 'save tokens.' Next turn, the agent tries the exact same command, entering an infinite retry loop with no evidence the approach already failed. Three retries later, it hits the rate limit.",
     crossValidation: ["Manus", "Anthropic", "HumanLayer"],
     appliesTo: "Most critical for: Multi-Agent, Cognitive Architecture, any agentic loop"
   },
   {
     id: "attention-geography",
     number: 8,
-    title: "Attention Has Geography — Position Matters",
+    title: "Attention Has Geography: Position Matters",
     keyQuestion: "Is the most important information positioned where the model attends most strongly?",
     triggerPhrase: "We affectionately refer to this manual process of optimizing context layout as 'Stochastic Graduate Descent.'",
     triggerSource: "Manus",
@@ -463,7 +463,7 @@ export const tenets: Tenet[] = [
       "Designs context layout around the U-shaped attention curve",
       "Keeps the current goal within 'line of sight' of the generation position"
     ],
-    failureStory: "A complex agent averaging 50 tool calls starts drifting from its objective around turn 30. The original task 'Migrate auth from JWT to OAuth2' has been pushed to position 15,000 — deep in the attention dead zone. The agent starts refactoring unrelated utility functions because that's what the recent context suggests.",
+    failureStory: "A complex agent averaging 50 tool calls starts drifting from its objective around turn 30. The original task 'Migrate auth from JWT to OAuth2' has been pushed to position 15,000: deep in the attention dead zone. The agent starts refactoring unrelated utility functions because that's what the recent context suggests.",
     crossValidation: ["Manus", "Liu et al.", "Anthropic", "HumanLayer"],
     appliesTo: "Most critical for: Brute-Force Long Context, any long-running agent"
   },
@@ -472,7 +472,7 @@ export const tenets: Tenet[] = [
     number: 9,
     title: "The File System Is Unlimited Context",
     keyQuestion: "Can this information live outside the context window and be retrieved on demand?",
-    triggerPhrase: "If model progress is the rising tide, we want Manus to be the boat — not the pillar stuck to the seabed.",
+    triggerPhrase: "If model progress is the rising tide, we want Manus to be the boat, not the pillar stuck to the seabed.",
     triggerSource: "Manus",
     naive: [
       "Keeps all retrieved documents in the context window simultaneously",
@@ -482,11 +482,11 @@ export const tenets: Tenet[] = [
     ],
     engineered: [
       "Saves documents to files, keeps only paths + summaries in context",
-      "Uses restorable compression — drops content but keeps URL/path for re-retrieval",
+      "Uses restorable compression: drops content but keeps URL/path for re-retrieval",
       "Treats the file system as unlimited, persistent, external memory",
       "Writes scratchpads, plans, and intermediate results to files"
     ],
-    failureStory: "An agent researching a topic retrieves 15 web pages (75,000 tokens total). The raw content fills the context window, leaving no room for reasoning. The agent cannot synthesize because it has no 'thinking space' left — all capacity is consumed by raw data that should have been saved to files.",
+    failureStory: "An agent researching a topic retrieves 15 web pages (75,000 tokens total). The raw content fills the context window, leaving no room for reasoning. The agent cannot synthesize because it has no 'thinking space' left: all capacity is consumed by raw data that should have been saved to files.",
     crossValidation: ["Manus", "Anthropic", "HumanLayer", "OpenHands"],
     appliesTo: "Most critical for: Cognitive Architecture, Multi-Agent, any research-heavy task"
   },
@@ -509,9 +509,9 @@ export const tenets: Tenet[] = [
       "Ephemeral layer: current message, fresh tool results (this turn only)",
       "Each layer has different caching, compaction, and lifecycle policies"
     ],
-    failureStory: "A team puts 'Current sprint goals: ...' in their system prompt, updating it daily. Every day, the entire KV-cache is invalidated for all users. Moving this to the dynamic layer (injected per-session) would preserve the cache while keeping the information fresh.",
+    failureStory: "A team puts 'Current sprint goals: [list]' in their system prompt, updating it daily. Every day, the entire KV-cache is invalidated for all users. Moving this to the dynamic layer (injected per-session) would preserve the cache while keeping the information fresh.",
     crossValidation: ["Anthropic", "Manus", "Martin Fowler/Böckeler"],
-    appliesTo: "All approaches — this is the structural organizing principle"
+    appliesTo: "All approaches: this is the structural organizing principle"
   },
   {
     id: "tools-are-context",
@@ -529,10 +529,10 @@ export const tenets: Tenet[] = [
     engineered: [
       "Audits tool definition token cost (often 500-2000 tokens per tool)",
       "Uses logit masking to hide tools without removing definitions (preserves cache)",
-      "Loads tool sets contextually — file tools only when doing file operations",
+      "Loads tool sets contextually: file tools only when doing file operations",
       "Distinguishes Skills (instructions loaded into context) from Sub-agents (separate LLM calls)"
     ],
-    failureStory: "An agent has 40 tool definitions consuming 25,000 tokens of context. On a simple text-editing task, it only needs 3 tools. The other 37 definitions waste 23,000 tokens AND confuse the model about which tool to select, causing tool selection errors 15% of the time.",
+    failureStory: "An illustrative example: an agent has 40 tool definitions consuming 25,000 tokens of context. On a simple text-editing task, it only needs 3 tools. The other 37 definitions waste 23,000 tokens AND confuse the model about which tool to select, causing tool selection errors 15% of the time.",
     crossValidation: ["Manus", "Martin Fowler/Böckeler", "Anthropic"],
     appliesTo: "Most critical for: Multi-Agent, Modular RAG, Rules Engineering"
   },
@@ -541,7 +541,7 @@ export const tenets: Tenet[] = [
     number: 12,
     title: "Isolate to Prevent Contamination",
     keyQuestion: "Should this sub-task get its own clean context, or share the parent's?",
-    triggerPhrase: "Each sub-agent explores extensively within its own context but returns only a condensed result to the parent — achieving both depth and efficiency.",
+    triggerPhrase: "Each sub-agent explores extensively within its own context but returns only a condensed result to the parent, achieving both depth and efficiency.",
     triggerSource: "Anthropic",
     naive: [
       "Runs all sub-tasks in the same context window",
@@ -562,7 +562,7 @@ export const tenets: Tenet[] = [
 ];
 
 // ============================================================
-// SKILLS vs SUB-AGENTS — A key distinction
+// SKILLS vs SUB-AGENTS: A key distinction
 // ============================================================
 
 export const skillsVsSubAgents = {
@@ -570,8 +570,8 @@ export const skillsVsSubAgents = {
   description: "One of the most important architectural decisions in context engineering is whether to load instructions into the current context (a Skill) or spawn a separate LLM call with its own context (a Sub-agent).",
   comparison: [
     { dimension: "Context", skill: "Shares parent's context window", subAgent: "Gets its own clean context window" },
-    { dimension: "Cost", skill: "Free (just tokens in existing call)", subAgent: "Full additional LLM inference call" },
-    { dimension: "Isolation", skill: "No isolation — can be contaminated", subAgent: "Full isolation — clean slate" },
+    { dimension: "Cost", skill: "No extra call, but its tokens use the same window and are billed like any other input", subAgent: "Full additional LLM inference call" },
+    { dimension: "Isolation", skill: "No isolation: can be contaminated", subAgent: "Full isolation: clean slate" },
     { dimension: "Depth", skill: "Limited by remaining context budget", subAgent: "Full context window available" },
     { dimension: "Latency", skill: "Zero additional latency", subAgent: "Additional round-trip latency" },
     { dimension: "Use When", skill: "Task is simple, context is clean, budget allows", subAgent: "Task is complex, needs deep exploration, or context is polluted" }
@@ -689,7 +689,7 @@ export const practitionerChecklist: ChecklistSection[] = [
       "Is context utilization monitored and maintained at 40-60%?",
       "Is compaction triggered proactively (at threshold), not reactively (at limit)?",
       "Are errors preserved as high-signal learning (never compacted)?",
-      "Is retrieval editorial? (reranked, filtered, curated — not just top-k similarity)",
+      "Is retrieval editorial? (reranked, filtered, curated, not just top-k similarity)",
       "Is the objective recited near the end of context (attention geography)?",
       "Are intermediate results saved to files, not held in context?"
     ]

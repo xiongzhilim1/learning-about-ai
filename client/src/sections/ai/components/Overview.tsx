@@ -90,11 +90,30 @@ export function SectionHead({ id, title, aside }: { id: string; title: string; a
 }
 
 /** Reserved for a short banner line on the prompt engineering overview. Its wording comes separately. */
-export function BannerSlot() {
+export function Banner({ line, why, sources }: { line: string; why: string[]; sources: { label: string; by: string; href: string }[] }) {
   return (
-    <div data-slot="banner" className="flex flex-wrap items-center gap-x-3 gap-y-1 border border-dashed border-input px-4 py-3">
-      <Label as="span" className="text-primary">Banner</Label>
-      <span className="text-muted-foreground">[banner line to come]</span>
-    </div>
+    <aside aria-label="How prompting is changing" className="flex flex-col gap-2 border-l-2 border-primary bg-card px-5 py-4">
+      <Label as="span" className="text-primary">2026</Label>
+      <p className="max-w-[62ch] font-atlas-serif text-lg leading-snug text-foreground md:text-xl">{line}</p>
+      <details className="group">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-atlas-mono text-[13px] uppercase tracking-[0.06em] text-primary hover:underline [&::-webkit-details-marker]:hidden">
+          Why <span aria-hidden="true" className="transition-transform group-open:rotate-90 motion-reduce:transition-none">&rarr;</span>
+        </summary>
+        <div className="flex max-w-[62ch] flex-col gap-3 pb-1 pt-1 text-secondary-foreground">
+          {why.map((p) => <p key={p}>{p}</p>)}
+          <ol className="flex flex-col gap-2">
+            {sources.map((s, i) => (
+              <li key={s.href} className="flex gap-3">
+                <span className="font-atlas-mono text-[13px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <a href={s.href} target="_blank" rel="noreferrer" className="text-foreground underline decoration-input underline-offset-4 hover:decoration-primary">{s.label}</a>
+                  <span className="text-muted-foreground"> · {s.by}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </details>
+    </aside>
   );
 }

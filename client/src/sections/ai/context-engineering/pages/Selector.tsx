@@ -23,7 +23,7 @@ const questions: Question[] = [
     question: "How large is your total knowledge corpus?",
     context: "The size of data the system must reason over determines whether brute-force approaches are viable.",
     options: [
-      { label: "Small (< 50K tokens — fits in one window)", value: "small", scores: { "brute-force": 3, "rules-engineering": 2, "classic-rag": 0, "knowledge-graphs": 0, "modular-rag": 0, "cognitive-architecture": 0 } },
+      { label: "Small (< 50K tokens: fits in one window)", value: "small", scores: { "brute-force": 3, "rules-engineering": 2, "classic-rag": 0, "knowledge-graphs": 0, "modular-rag": 0, "cognitive-architecture": 0 } },
       { label: "Medium (50K–500K tokens)", value: "medium", scores: { "brute-force": 1, "rules-engineering": 1, "classic-rag": 3, "knowledge-graphs": 2, "modular-rag": 1, "cognitive-architecture": 1 } },
       { label: "Large (500K–10M tokens)", value: "large", scores: { "brute-force": 0, "rules-engineering": 0, "classic-rag": 3, "knowledge-graphs": 3, "modular-rag": 2, "cognitive-architecture": 2 } },
       { label: "Massive (> 10M tokens or unbounded)", value: "massive", scores: { "brute-force": 0, "rules-engineering": 0, "classic-rag": 2, "knowledge-graphs": 3, "modular-rag": 3, "cognitive-architecture": 3 } }
@@ -92,7 +92,7 @@ const approachMeta: Record<string, { title: string; color: string; description: 
 };
 
 export default function Selector() {
-  useTitle("Approach Selector — Context Engineering");
+  useTitle("Approach Selector | Context Engineering");
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [scores, setScores] = useState<Record<string, number>>({

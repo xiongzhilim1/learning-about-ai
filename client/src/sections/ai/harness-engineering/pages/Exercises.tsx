@@ -18,7 +18,7 @@ const DIFFICULTY_STYLES: Record<string, string> = {
 };
 
 export default function Exercises() {
-  useTitle("Exercises — Harness Engineering");
+  useTitle("Exercises | Harness Engineering");
   const [openSlug, setOpenSlug] = useState<string | null>(EXERCISES[0]?.slug ?? null);
 
   return (
@@ -26,7 +26,7 @@ export default function Exercises() {
       <div className="container py-10">
         <PageHeader
           eyebrow="HANDS-ON · BUILD A HARNESS"
-          title="Interactive Exercises"
+          title="Exercises"
           description="Five scenario-based challenges in the build-a-harness format: observe a failure, apply the ratchet, verify the fix. Each exercise gives you a concrete five-step path from broken to engineered."
         />
 

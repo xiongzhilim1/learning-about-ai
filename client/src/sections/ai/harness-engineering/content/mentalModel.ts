@@ -23,7 +23,7 @@ export const HARNESS_COMPONENTS: HarnessComponent[] = [
     name: "Context",
     role: "Working Memory",
     description:
-      "The dynamic window of information visible to the LLM on each turn. The harness manages it as a budget — injecting AGENTS.md on boot, compacting old turns, offloading large outputs to disk.",
+      "The dynamic window of information visible to the LLM on each turn. The harness manages it as a budget: injecting AGENTS.md on boot, compacting old turns, offloading large outputs to disk.",
     example: "context.budget=100k; context.utilization=27%; offload(large_output, '/runs/42.log')",
     color: "var(--primary)",
   },
@@ -32,7 +32,7 @@ export const HARNESS_COMPONENTS: HarnessComponent[] = [
     name: "Tools",
     role: "The Hands",
     description:
-      "The capabilities the agent can invoke — bash, file_read, http_get, db_query, request_human_approval. The harness defines the registry, the schemas, and the allow-list.",
+      "The capabilities the agent can invoke: bash, file_read, http_get, db_query, request_human_approval. The harness defines the registry, the schemas, and the allow-list.",
     example: 'registry.allow(["read_file", "write_file", "bash_safe"])',
     color: "var(--primary)",
   },
@@ -50,7 +50,7 @@ export const HARNESS_COMPONENTS: HarnessComponent[] = [
     name: "State",
     role: "Long-Term Memory",
     description:
-      "Durable artifacts outside the context window. feature_list.json, git history, audit logs — the records that survive a context wipe and let a fresh agent resume work seamlessly.",
+      "Durable artifacts outside the context window. feature_list.json, git history, audit logs: the records that survive a context wipe and let a fresh agent resume work seamlessly.",
     example: 'state.write("feature_list.json", { features }); git.commit("feat: pagination")',
     color: "var(--primary)",
   },

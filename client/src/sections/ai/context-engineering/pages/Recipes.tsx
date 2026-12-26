@@ -23,7 +23,7 @@ interface Recipe {
 const recipes: Recipe[] = [
   {
     id: "kv-cache-layout",
-    tenet: "Tenet #2 — Token Economics",
+    tenet: "Tenet #2: Token Economics",
     title: "KV-Cache-Safe Prompt Layout",
     description: "Structure your prompt so the stable prefix is never invalidated by dynamic content.",
     language: "python",
@@ -56,9 +56,9 @@ messages = [
   },
   {
     id: "deterministic-swallow",
-    tenet: "Tenet #6 — Deterministic Control",
+    tenet: "Tenet #6: Deterministic Control",
     title: "Output Swallowing Pattern",
-    description: "Deterministically filter tool outputs before they enter context — don't waste tokens on noise.",
+    description: "Deterministically filter tool outputs before they enter context: don't waste tokens on noise.",
     language: "python",
     category: "tools",
     code: `import subprocess
@@ -71,7 +71,7 @@ def run_tests_filtered(test_path: str) -> str:
     )
     
     if result.returncode == 0:
-        # ✓ Swallow success — 5 tokens instead of 200 lines
+        # ✓ Swallow success: 5 tokens instead of 200 lines
         return "✓ All tests passed"
     
     # ✗ Only surface failures with context
@@ -100,13 +100,13 @@ def fetch_api_filtered(url: str, relevant_fields: list[str]) -> dict:
     import requests
     response = requests.get(url).json()
     
-    # Don't dump the entire 5KB response — extract what matters
+    # Don't dump the entire 5KB response: extract what matters
     return {k: response.get(k) for k in relevant_fields if k in response}`,
-    explanation: "Every token of tool output that enters context competes with instructions and reasoning space. Successful operations carry zero information — the model already expected success. Only failures and their details are actionable. This pattern can reduce context consumption by 60-80% in agentic loops."
+    explanation: "Every token of tool output that enters context competes with instructions and reasoning space. Successful operations carry zero information: the model already expected success. Only failures and their details are actionable. This pattern can reduce context consumption by 60-80% in agentic loops."
   },
   {
     id: "compaction-trigger",
-    tenet: "Tenet #5 — Compaction Is First-Class",
+    tenet: "Tenet #5: Compaction Is First-Class",
     title: "Proactive Context Compaction",
     description: "Compact at defined thresholds, not at the limit. Summarize, don't truncate.",
     language: "python",
@@ -155,11 +155,11 @@ async def compact_context(
     
     for msg in messages:
         if msg.get("role") == "system":
-            protected.append(msg)  # Static layer — never touch
+            protected.append(msg)  # Static layer: never touch
         elif msg.get("metadata", {}).get("has_error"):
-            protected.append(msg)  # Errors are evidence — keep them
+            protected.append(msg)  # Errors are evidence: keep them
         elif msg.get("metadata", {}).get("is_objective"):
-            protected.append(msg)  # Current goal — keep visible
+            protected.append(msg)  # Current goal: keep visible
         else:
             compactable.append(msg)
     
@@ -188,12 +188,12 @@ Format: bullet points, max 500 tokens."""
   },
   {
     id: "progressive-skills",
-    tenet: "Tenet #4 — Progressive Disclosure",
+    tenet: "Tenet #4: Progressive Disclosure",
     title: "Lazy-Loading Skills Pattern",
     description: "Load task-specific instructions on demand instead of stuffing everything into the system prompt.",
     language: "typescript",
     category: "layout",
-    code: `// skills/index.ts — Skill registry with lazy loading
+    code: `// skills/index.ts: Skill registry with lazy loading
 interface Skill {
   id: string;
   trigger: string[];  // Keywords that activate this skill
@@ -243,14 +243,14 @@ const skillRegistry: Skill[] = [
   }
 ];
 
-// Root instruction file (always in context — kept minimal)
+// Root instruction file (always in context: kept minimal)
 const ROOT_INSTRUCTIONS = \`
 You are a senior engineer. Follow project conventions.
 When working on specific areas, relevant conventions will be loaded automatically.
 Current active skills will appear below when triggered.
 \`;
 
-// Skill loader — called each turn based on user message
+// Skill loader: called each turn based on user message
 async function loadRelevantSkills(
   userMessage: string,
   currentBudget: number,
@@ -280,7 +280,7 @@ async function loadRelevantSkills(
   },
   {
     id: "error-preservation",
-    tenet: "Tenet #7 — Errors Are Evidence",
+    tenet: "Tenet #7: Errors Are Evidence",
     title: "Error-Preserving Context Management",
     description: "Structure errors as high-signal learning that survives compaction and prevents retry loops.",
     language: "python",
@@ -300,10 +300,10 @@ class ActionResult:
     def to_context_entry(self) -> str:
         """Convert to minimal context representation."""
         if self.success:
-            # Swallow success details — just confirm it worked
+            # Swallow success details, just confirm it worked
             return f"✓ {self.action}"
         else:
-            # Preserve FULL error context — this is high-signal
+            # Preserve FULL error context: this is high-signal
             return f"""✗ FAILED: {self.action}
 Error: {self.error}
 [This approach has been tried and failed. Do NOT retry without a different strategy.]"""
@@ -356,11 +356,11 @@ async def agent_step(context: list[dict], llm_client) -> ActionResult:
     result = await execute_action(context, llm_client)
     error_memory.record(result)
     return result`,
-    explanation: "Manus discovered that erasing failures removes evidence. Without evidence of what failed, the model will try the exact same approach again — creating infinite retry loops. Errors are the highest-signal tokens in context: they update the model's beliefs about what works. The pattern: swallow successes (low signal), preserve failures (high signal), and protect them from compaction."
+    explanation: "Manus discovered that erasing failures removes evidence. Without evidence of what failed, the model will try the exact same approach again, creating infinite retry loops. Errors are the highest-signal tokens in context: they update the model's beliefs about what works. The pattern: swallow successes (low signal), preserve failures (high signal), and protect them from compaction."
   },
   {
     id: "editorial-retrieval",
-    tenet: "Tenet #3 — Retrieval Is Editorial",
+    tenet: "Tenet #3: Retrieval Is Editorial",
     title: "Multi-Stage Editorial Retrieval",
     description: "Retrieve broadly, then curate ruthlessly. Similarity ≠ relevance.",
     language: "python",
@@ -441,16 +441,16 @@ def deduplicate(chunks: list[RetrievedChunk], threshold: float) -> list[Retrieve
         if not is_duplicate:
             unique.append(chunk)
     return unique`,
-    explanation: "Anthropic's key insight: retrieval is editorial, not lookup. Cosine similarity measures semantic closeness but NOT task relevance. A legal document's introduction mentions 'penalties' and 'filing' (high similarity) but contains no actual penalty amounts (low relevance). The three-stage pattern — broad retrieval → reranking → budget-fitting — ensures only the most task-relevant chunks earn their place in the context window."
+    explanation: "Anthropic's key insight: retrieval is editorial, not lookup. Cosine similarity measures semantic closeness but NOT task relevance. A legal document's introduction mentions 'penalties' and 'filing' (high similarity) but contains no actual penalty amounts (low relevance). The three-stage pattern, broad retrieval → reranking → budget-fitting, ensures only the most task-relevant chunks earn their place in the context window."
   },
   {
     id: "todo-recitation",
-    tenet: "Tenet #8 — Attention Geography",
+    tenet: "Tenet #8: Attention Geography",
     title: "Objective Recitation via Scratchpad",
     description: "Keep the current goal within 'line of sight' of the generation position using a todo.md pattern.",
     language: "typescript",
     category: "memory",
-    code: `// scratchpad.ts — Maintains a persistent scratchpad that recites the objective
+    code: `// scratchpad.ts: Maintains a persistent scratchpad that recites the objective
 // near the END of context (recency position = high attention)
 
 interface ScratchpadState {
@@ -497,23 +497,23 @@ function buildContextWithRecitation(
     { role: "system", content: systemPrompt },
     
     // Position 2-N (MIDDLE): History + retrieved context
-    // This is the "attention dead zone" — put bulk data here
+    // This is the "attention dead zone"put bulk data here
     ...conversationHistory,
     { role: "system", content: \`[Retrieved Context]\\n\${retrievedContext}\` },
     
     // Position N-1 (RECENCY): Scratchpad recitation
-    // High attention here — model "sees" this clearly
+    // High attention here: model "sees" this clearly
     { role: "system", content: buildScratchpadBlock(scratchpad) },
     
     // Position N (MOST RECENT): User's current message
     { role: "user", content: userMessage }
   ];
 }`,
-    explanation: "Manus calls this 'todo recitation' — after 30+ tool calls, the original objective has been pushed deep into the attention dead zone (middle positions). The model starts drifting. The fix: maintain a scratchpad that recites the current objective near the END of context every turn, leveraging recency bias. This is why Manus's agents maintain a todo.md that gets appended to context — it's an attention geography hack."
+    explanation: "Manus calls this 'todo recitation': after 30+ tool calls, the original objective has been pushed deep into the attention dead zone (middle positions). The model starts drifting. The fix: maintain a scratchpad that recites the current objective near the END of context every turn, leveraging recency bias. This is why Manus's agents maintain a todo.md that gets appended to context: it's an attention geography hack."
   },
   {
     id: "sub-agent-isolation",
-    tenet: "Tenet #12 — Isolation",
+    tenet: "Tenet #12: Isolation",
     title: "Sub-Agent Context Isolation",
     description: "Spawn sub-agents with clean, focused context. Return only condensed results to the parent.",
     language: "python",
@@ -524,7 +524,7 @@ from typing import Callable, Any
 @dataclass
 class SubAgentResult:
     """Condensed result returned to parent context."""
-    summary: str       # Max 500 tokens — the editorial output
+    summary: str       # Max 500 tokens, the editorial output
     confidence: float  # 0-1 confidence score
     sources: list[str] # References for verification
     raw_tokens_used: int  # How much the sub-agent explored
@@ -543,7 +543,7 @@ async def spawn_sub_agent(
     This achieves both depth AND efficiency.
     """
     
-    # Clean context — no parent history, no cross-contamination
+    # Clean context: no parent history, no cross-contamination
     sub_context = [
         {"role": "system", "content": f"""You are a focused research agent.
 Task: {task}
@@ -611,7 +611,7 @@ const categoryLabels: Record<string, { label: string; color: string }> = {
 };
 
 export default function Recipes() {
-  useTitle("Recipes — Context Engineering");
+  useTitle("Recipes | Context Engineering");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 

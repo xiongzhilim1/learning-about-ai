@@ -19,7 +19,7 @@ const categoryConfig = {
 type Category = "all" | "framework" | "research" | "technical";
 
 export default function Sources() {
-  useTitle("Source Catalog — Context Engineering");
+  useTitle("Source Catalog | Context Engineering");
   const [filter, setFilter] = useState<Category>("all");
 
   const filtered = filter === "all" ? sources : sources.filter(s => s.category === filter);
@@ -40,7 +40,7 @@ export default function Sources() {
             Source Catalog
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
-            28 canonical sources underpinning this course — framework articles, arXiv research papers, and technical references — fully categorized and annotated with their key contributions.
+            {sources.length} sources underpin this course: framework articles, research papers and technical references, each with a note on what it contributes.
           </p>
         </div>
 

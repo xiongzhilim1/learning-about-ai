@@ -13,7 +13,7 @@ const ICONS: Record<HarnessComponent["id"], React.ReactNode> = {
 };
 
 export default function MentalModel() {
-  useTitle("Mental Model — Harness Engineering");
+  useTitle("Mental Model | Harness Engineering");
   const [active, setActive] = useState<HarnessComponent["id"]>("loop");
   const activeComp = HARNESS_COMPONENTS.find((c) => c.id === active)!;
 
@@ -53,14 +53,14 @@ export default function MentalModel() {
               style={{ fontFamily: "inherit" }}
             >
               The Agent is the complete running system. The LLM is the probabilistic reasoning
-              engine — the CPU. The Harness is everything else: the loop that drives the cycle, the
+              engine: the CPU. The Harness is everything else: the loop that drives the cycle, the
               memory the model sees, the tools it can call, the policy hooks that constrain it, and
               the state that survives between runs. Most agent failures are harness failures.
             </p>
           </div>
         </div>
 
-        {/* Five components — interactive map */}
+        {/* Five components: interactive map */}
         <div className="grid lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5">
             <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-3">COMPONENTS · 5</div>

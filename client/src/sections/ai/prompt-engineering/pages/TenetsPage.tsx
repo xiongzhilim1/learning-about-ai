@@ -1,5 +1,5 @@
 /*
- * TenetsPage — Deep dive into the 5 Core Tenets
+ * TenetsPage: a deep dive into the five core techniques
  * Each tenet gets a full section with definition, examples, best practices
  */
 import { tenets } from "@/sections/ai/prompt-engineering/lib/courseData";
@@ -16,31 +16,30 @@ const tenetAccents = [
 ];
 
 export default function TenetsPage() {
-  useTitle("5 Core Tenets");
+  useTitle("The five core techniques");
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ minHeight: "320px" }}>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, var(--card) 0%, var(--card) 50%, var(--card) 100%)" }} />
-        <div className="container relative z-10 py-16 md:py-20">
+      <section>
+        <div className="container pb-8">
           <span className="text-xs font-semibold tracking-widest uppercase mb-3 block"
             style={{ color: "var(--primary)", fontFamily: "inherit" }}>
             The Foundation
           </span>
           <h1 className="text-3xl md:text-5xl mb-4"
             style={{ fontFamily: "inherit", color: "var(--foreground)" }}>
-            The 5 Core Tenets
+            The five core techniques
           </h1>
           <p className="text-base md:text-lg"
             style={{ color: "var(--secondary-foreground)", fontFamily: "inherit", maxWidth: "560px" }}>
             Drawn from "The Prompt Report" (Schulhoff et al., 2024), these five meta-categories
-            form the backbone of effective prompt engineering. Every technique maps to one or more of these tenets.
+            form the backbone of effective prompt engineering. Every technique maps to one or more of them. The Prompt Report calls the Chain-of-Thought family of techniques Thought Generation.
           </p>
         </div>
       </section>
 
       {/* Tenet Navigation */}
-      <section className="border-b sticky top-16 z-40" style={{ background: "color-mix(in oklab, var(--foreground) 95%, transparent)", backdropFilter: "blur(12px)", borderColor: "var(--border)" }}>
+      <section className="border-b sticky top-0 z-40" style={{ background: "color-mix(in oklab, var(--background) 92%, transparent)", backdropFilter: "blur(12px)", borderColor: "var(--border)" }}>
         <div className="container py-3 overflow-x-auto">
           <div className="flex gap-2 min-w-max">
             {tenets.map((t, i) => (
@@ -55,7 +54,7 @@ export default function TenetsPage() {
                   fontFamily: "inherit",
                 }}
               >
-                <span>{t.icon}</span> {t.shortName}
+                <span className="font-atlas-mono">{String(t.id).padStart(2, "0")}</span> {t.shortName}
               </a>
             ))}
           </div>
@@ -67,14 +66,14 @@ export default function TenetsPage() {
         {tenets.map((tenet, i) => (
           <section key={tenet.id} id={`tenet-${tenet.id}`} className="mb-16 last:mb-0 scroll-mt-36">
             <div className="flex items-start gap-4 mb-6">
-              <div className="w-14 h-14 flex items-center justify-center text-2xl shrink-0"
+              <div aria-hidden="true" className="w-14 h-14 flex items-center justify-center font-atlas-mono text-xl text-primary shrink-0"
                 style={{ background: tenetAccents[i].bg, border: `1px solid ${tenetAccents[i].border}` }}>
-                {tenet.icon}
+                {String(tenet.id).padStart(2, "0")}
               </div>
               <div>
                 <span className="text-xs font-bold tracking-wider uppercase px-2 py-0.5 "
                   style={{ background: tenetAccents[i].bg, color: tenetAccents[i].accent, fontFamily: "inherit" }}>
-                  Tenet {tenet.id}
+                  Technique {tenet.id}
                 </span>
                 <h2 className="text-2xl md:text-3xl mt-1" style={{ fontFamily: "inherit", color: "var(--foreground)" }}>
                   {tenet.name}

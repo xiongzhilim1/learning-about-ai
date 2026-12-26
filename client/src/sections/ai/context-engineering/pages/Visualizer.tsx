@@ -29,7 +29,7 @@ const modelPresets: Record<string, number> = {
 };
 
 export default function Visualizer() {
-  useTitle("Context Visualizer — Context Engineering");
+  useTitle("Context Visualizer | Context Engineering");
   const [model, setModel] = useState("claude-3.5-sonnet");
   const [totalWindow, setTotalWindow] = useState(200000);
   const [staticTokens, setStaticTokens] = useState(8000);
@@ -38,7 +38,7 @@ export default function Visualizer() {
 
   const presets: Record<string, { label: string; desc: string; static: number; dynamic: number; ephemeral: number; model: string }> = {
     optimal: { label: "Optimal (50% util)", desc: "Well-balanced allocation following the 40-60% utilization rule.", static: 8000, dynamic: 60000, ephemeral: 15000, model: "claude-3.5-sonnet" },
-    overstuffed: { label: "Anti-Pattern: Overstuffed", desc: "90% utilization — no reasoning headroom. Quality will degrade.", static: 25000, dynamic: 120000, ephemeral: 35000, model: "claude-3.5-sonnet" },
+    overstuffed: { label: "Anti-Pattern: Overstuffed", desc: "90% utilization: no reasoning headroom. Quality will degrade.", static: 25000, dynamic: 120000, ephemeral: 35000, model: "claude-3.5-sonnet" },
     cacheKiller: { label: "Anti-Pattern: Cache Killer", desc: "Dynamic content in static layer. KV-cache invalidated every turn.", static: 45000, dynamic: 80000, ephemeral: 20000, model: "claude-3.5-sonnet" },
     agentLoop: { label: "Agentic (50 tool calls)", desc: "Long-running agent with compaction. Heavy dynamic layer.", static: 6000, dynamic: 90000, ephemeral: 8000, model: "claude-3.5-sonnet" }
   };
@@ -104,7 +104,7 @@ export default function Visualizer() {
 
   // Utilization health
   const getHealthStatus = () => {
-    if (utilization <= 40) return { status: "Under-utilized", color: "text-secondary-foreground", icon: Info, message: "You have significant headroom. Consider adding more context for better grounding." };
+    if (utilization <= 40) return { status: "Under-utilized", color: "text-secondary-foreground", icon: Info, message: "You have plenty of headroom, so add more only if the model is missing something it needs for this turn." };
     if (utilization <= 60) return { status: "Optimal", color: "text-good", icon: CheckCircle2, message: "You're in the optimal 40-60% utilization range. Good balance of context and reasoning headroom." };
     if (utilization <= 80) return { status: "Caution", color: "text-primary", icon: AlertTriangle, message: "Approaching high utilization. Quality may degrade. Consider compaction." };
     return { status: "Danger", color: "text-bad", icon: AlertTriangle, message: "Context is over-filled. Expect instruction-following degradation and reasoning errors." };
@@ -223,9 +223,8 @@ export default function Visualizer() {
                   <p className="text-lg font-mono font-bold">{reasoningPercent.toFixed(1)}%</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Cost/Turn</p>
+                  <p className="text-xs text-muted-foreground">Cost per 1,000 turns</p>
                   <p className="text-lg font-mono font-bold">${(totalCostPerTurn * 1000).toFixed(3)}</p>
-                  <p className="text-[10px] text-muted-foreground">per 1K turns</p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Smart Zone</p>
@@ -343,7 +342,7 @@ export default function Visualizer() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                Place critical instructions at the <strong>start</strong> (system prompt) and <strong>end</strong> (current goal recitation). The middle is an attention dead zone — avoid placing important information there.
+                Place critical instructions at the <strong>start</strong> (system prompt) and <strong>end</strong> (current goal recitation). The middle is an attention dead zone: avoid placing important information there.
               </p>
             </div>
           </div>

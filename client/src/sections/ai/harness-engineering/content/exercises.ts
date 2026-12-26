@@ -102,7 +102,7 @@ export const EXERCISES: Exercise[] = [
       "Add a `phase_boundary()` function: requires clean git, green tests, and updates feature_list.json before allowing context reset.",
       "Implement `rehydrate()`: read `feature_list.json`, last 20 git log entries, and `AGENTS.md`; inject them into the empty context.",
       "Mid-task, kill the process. Start a fresh agent with `rehydrate()` as its first step.",
-      "Verify the new agent picks up exactly where the previous one stopped — no repeated work, no lost work.",
+      "Verify the new agent picks up exactly where the previous one stopped: no repeated work, no lost work.",
     ],
     expectedOutcome:
       "A killed-and-restarted agent reads feature_list.json, sees that feature `dashboard` is `in_progress` at subtask `pagination`, checks git for the most recent commit, and resumes the pagination subtask without duplicating any prior work.",
@@ -116,7 +116,7 @@ export const EXERCISES: Exercise[] = [
     difficulty: "Advanced",
     tenetIds: ["safe-autonomy"],
     scenario:
-      "Your agent has the authority to deploy to staging autonomously. It must NEVER deploy to production without an explicit human approval, but it should request that approval cleanly — not via chat.",
+      "Your agent has the authority to deploy to staging autonomously. It must NEVER deploy to production without an explicit human approval, but it should request that approval cleanly, not via chat.",
     observe:
       "Currently the agent reads the deploy tool's args and decides which environment to target. You've already had one near-miss where a typo could have shipped to prod.",
     applyRatchet:

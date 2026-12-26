@@ -5,16 +5,19 @@ import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Modules() {
-  useTitle("Modules — Harness Engineering");
+  useTitle("Modules | Harness Engineering");
 
   return (
     <>
       <div className="container py-10">
         <PageHeader
-          eyebrow={`${MODULES.length} MODULES · L0 → L5`}
+          eyebrow={`${MODULES.length} modules · harness levels L0 to L5`}
           title="The Module Progression"
           description="Each module builds on the previous, walking from awareness of the harness as a concept to designing production-ready systems with multi-agent topologies."
         />
+        <Link href="/levels" className="-mt-4 mb-6 inline-flex min-h-11 items-center font-atlas-mono text-[13px] uppercase tracking-[0.06em] text-primary hover:underline">
+          What the harness levels mean <span aria-hidden="true">&nbsp;&rarr;</span>
+        </Link>
 
         <div className="space-y-3">
           {MODULES.map((m) => {

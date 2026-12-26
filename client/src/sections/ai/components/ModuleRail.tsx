@@ -66,11 +66,12 @@ export function SectionList({ titles }: { titles: string[] }) {
 export function ModuleGrid({ rail, railExtra, children }: { rail: ReactNode; railExtra?: ReactNode; children: ReactNode }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
-      <div className="order-2 flex min-w-0 flex-col gap-12 lg:order-1">{children}</div>
-      <div className="order-1 flex flex-col gap-4 lg:order-2 lg:self-start">
+      {/* Rail first in the DOM so focus order matches the phone layout, where it sits on top. */}
+      <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:self-start">
         {rail}
         {railExtra && <div className="hidden flex-col gap-4 lg:flex">{railExtra}</div>}
       </div>
+      <div className="flex min-w-0 flex-col gap-12 lg:col-start-1 lg:row-start-1">{children}</div>
     </div>
   );
 }

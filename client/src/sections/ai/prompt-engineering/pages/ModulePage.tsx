@@ -75,7 +75,7 @@ export default function ModulePage() {
             <h2 id={`section-${i + 1}-h`} className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">{section.title}</h2>
             <div
               className={
-                "max-w-[66ch] whitespace-pre-line text-[17px] leading-[1.8] text-secondary-foreground" +
+                "max-w-[66ch] whitespace-pre-line [overflow-wrap:anywhere] text-[17px] leading-[1.8] text-secondary-foreground" +
                 (section.type === "tip" ? " border-l-2 border-primary bg-card px-5 py-4" : "")
               }
             >

@@ -1,5 +1,5 @@
 /*
- * ResourcesPage — Curated external resources, references, and further reading
+ * ResourcesPage: Curated external resources, references, and further reading
  */
 
 import { ExternalLink, BookOpen, FileText, GraduationCap, Newspaper, Video } from "lucide-react";
@@ -22,7 +22,7 @@ const resources: Resource[] = [
     tags: ["Academic", "Taxonomy", "Foundational"],
   },
   {
-    title: "Learn Prompting — Comprehensive Prompt Engineering Guide",
+    title: "Learn Prompting: Comprehensive Prompt Engineering Guide",
     description: "Open-source educational resource covering prompt engineering from basics to advanced techniques. Includes interactive examples and a structured curriculum.",
     url: "https://learnprompting.org/docs/introduction",
     type: "course",
@@ -37,7 +37,7 @@ const resources: Resource[] = [
   },
   {
     title: "LlamaIndex RAG Documentation",
-    description: "Technical documentation on Retrieval-Augmented Generation (RAG) — a key technique for grounding LLM outputs in external knowledge. Essential for advanced prompt engineering workflows.",
+    description: "Technical documentation on Retrieval-Augmented Generation (RAG): a key technique for grounding LLM outputs in external knowledge. Essential for advanced prompt engineering workflows.",
     url: "https://docs.llamaindex.ai/en/stable/understanding/rag/",
     type: "guide",
     tags: ["RAG", "Technical", "Advanced"],
@@ -78,7 +78,7 @@ const resources: Resource[] = [
     tags: ["Official", "Gemini", "Multimodal"],
   },
   {
-    title: "Prompt Engineering for Developers — DeepLearning.AI",
+    title: "Prompt Engineering for Developers: DeepLearning.AI",
     description: "Free course by Andrew Ng and Isa Fulford covering prompt engineering fundamentals for software developers. Includes hands-on Jupyter notebooks.",
     url: "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
     type: "course",
@@ -92,7 +92,7 @@ const resources: Resource[] = [
     tags: ["Official", "Azure", "Enterprise"],
   },
   {
-    title: "Prompting Guide — DAIR.AI",
+    title: "Prompting Guide: DAIR.AI",
     description: "Community-driven prompt engineering guide with extensive examples, research paper summaries, and technique comparisons across different models.",
     url: "https://www.promptingguide.ai/",
     type: "guide",
@@ -123,12 +123,8 @@ export default function ResourcesPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ minHeight: "280px" }}>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, var(--card) 0%, var(--card) 50%, var(--card) 100%)" }}>
-          <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 80% 30%, color-mix(in oklab, var(--primary) 15%, transparent) 0%, transparent 60%)" }} />
-          <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 20% 70%, color-mix(in oklab, var(--primary) 10%, transparent) 0%, transparent 50%)" }} />
-        </div>
-        <div className="container relative z-10 py-14 md:py-18">
+      <section>
+        <div className="container pb-8">
           <span
             className="text-xs font-semibold tracking-widest uppercase mb-3 block"
             style={{ color: "var(--foreground)", fontFamily: "inherit" }}
@@ -210,10 +206,10 @@ export default function ResourcesPage() {
             About This Course
           </h3>
           <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--foreground)", fontFamily: "inherit" }}>
-            The Prompting Mastery training program is built on the taxonomy established in
+            This course is built on the taxonomy established in
             "The Prompt Report: A Systematic Survey of Prompting Techniques" by Schulhoff et al. (2024).
-            The 5 Core Tenets — In-Context Learning, Thought Generation, Decomposition, Ensembling,
-            and Self-Criticism — represent the five meta-categories of text-based prompting techniques
+            The five core techniques (In-Context Learning, Chain-of-Thought, which the report calls Thought Generation,
+            Decomposition, Ensembling and Self-Criticism) represent the five meta-categories of text-based prompting techniques
             identified in this comprehensive survey of 58+ techniques.
           </p>
           <p className="text-sm leading-relaxed" style={{ color: "var(--foreground)", fontFamily: "inherit" }}>

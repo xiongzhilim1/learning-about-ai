@@ -1,5 +1,5 @@
 // =============================================================================
-// MODULES — Harness Engineering Mastery (Vol. 02)
+// MODULES: Harness Engineering Mastery (Vol. 02)
 //
 // Running case study: REFUNDCO
 //   A mid-sized payments company. The team is building an autonomous agent
@@ -88,7 +88,7 @@ export const MODULES: Module[] = [
     estimatedReadingMinutes: 14,
     mapParts: ["harness", "loop"],
     summary:
-      "Why a raw LLM is not an agent, and why the harness — not the model — is the surface where reliability is engineered. We'll meet RefundCo, our running case study, and watch a single agent loop play out turn by turn.",
+      "Why a raw LLM is not an agent, and why the harness, not the model, is the surface where reliability is engineered. We'll meet RefundCo, our running case study, and watch a single agent loop play out turn by turn.",
     caseStudyContext:
       "RefundCo's team has spent two weeks pasting refund tickets into Claude and copying the answers back into Stripe. They want to wire it up properly. They have a model. They do not yet have an agent.",
     learningOutcomes: [
@@ -108,7 +108,7 @@ export const MODULES: Module[] = [
         kind: "prose",
         heading: "The equation",
         body:
-          "Most failures attributed to AI agents are not failures of the model. They are failures of the system around the model. The model is a probabilistic reasoning engine — a CPU. The agent is the running system that uses that engine to achieve goals in the world. Between them sits the harness: the operating system, the peripherals, the sandbox, the memory manager. When you say 'the agent broke production,' what you almost certainly mean is 'the harness let the model break production.' Stop debugging the model. Start debugging the harness — it is the only surface where you have engineering leverage.",
+          "Most failures attributed to AI agents are not failures of the model. They are failures of the system around the model. The model is a probabilistic reasoning engine: a CPU. The agent is the running system that uses that engine to achieve goals in the world. Between them sits the harness: the operating system, the peripherals, the sandbox, the memory manager. When you say 'the agent broke production,' what you almost certainly mean is 'the harness let the model break production.' Stop debugging the model. Start debugging the harness: it is the only surface where you have engineering leverage.",
       },
       {
         kind: "prose",
@@ -128,7 +128,7 @@ export const MODULES: Module[] = [
         kind: "code",
         heading: "Anatomy of a minimal harness",
         lang: "python",
-        code: `# refund_agent/harness.py — RefundCo's first harness, in 30 lines
+        code: `# refund_agent/harness.py: RefundCo's first harness, in 30 lines
 class Harness:
     def __init__(self):
         self.context = Context(budget_tokens=100_000)
@@ -209,14 +209,14 @@ class Harness:
         tone: "insight",
         heading: "The reframe",
         body:
-          "Stop debugging the model. Start debugging the harness. The harness is the only surface where you have engineering leverage — you cannot retrain the model, but you can rewrite the loop. LangChain frames this as the **anatomy of an agent harness** (model + prompts + tools + middleware + orchestration + runtime); we will spend the rest of the course pulling each layer apart and engineering it deliberately.",
+          "Stop debugging the model. Start debugging the harness. The harness is the only surface where you have engineering leverage: you cannot retrain the model, but you can rewrite the loop. LangChain frames this as the **anatomy of an agent harness** (model + prompts + tools + middleware + orchestration + runtime); we will spend the rest of the course pulling each layer apart and engineering it deliberately.",
       },
       {
         kind: "objection",
         question:
-          "Why not just paste better instructions into the system prompt? Models are getting smarter — surely the harness will become unnecessary?",
+          "Why not just paste better instructions into the system prompt? Models are getting smarter: surely the harness will become unnecessary?",
         response:
-          "Smarter models make the harness more leveraged, not less. Every reliability dimension you care about — auditability, safety, durability across crashes, recoverability after a context wipe — lives outside the model. Telling a smarter model 'never push --force' is still pleading with the model. The harness turns instructions into structural constraints. Stronger models behave better inside that structure; they do not replace it.",
+          "Smarter models make the harness more leveraged, not less. Every reliability dimension you care about, auditability, safety, durability across crashes, recoverability after a context wipe, lives outside the model. Telling a smarter model 'never push --force' is still pleading with the model. The harness turns instructions into structural constraints. Stronger models behave better inside that structure; they do not replace it.",
       },
       {
         kind: "anatomy",
@@ -226,7 +226,7 @@ class Harness:
         trigger:
           "The agent ran the loop, called stripe_create_refund, the network blipped, the response was lost. The agent saw no result, retried, and Stripe issued a second refund.",
         detect:
-          "Look at the audit log: two stripe_create_refund calls for the same ticket inside 800ms. The model behaved identically on both turns — same context in, same call out.",
+          "Look at the audit log: two stripe_create_refund calls for the same ticket inside 800ms. The model behaved identically on both turns: same context in, same call out.",
         prevent:
           "The harness was missing an idempotency hook. A post-tool hook that recorded the idempotency_key and refused duplicate calls would have eaten the second attempt without the model ever knowing. This is a configuration problem with a model-shaped scapegoat.",
       },
@@ -236,7 +236,7 @@ class Harness:
           {
             signal: "You upgraded the model and reliability got worse.",
             cause:
-              "Your harness was overfit to the previous model's quirks. The harness — not the model — was doing the heavy lifting.",
+              "Your harness was overfit to the previous model's quirks. The harness, not the model, was doing the heavy lifting.",
           },
           {
             signal: "You keep adding warnings to the system prompt and nothing changes.",
@@ -270,7 +270,7 @@ class Harness:
     ],
     coachTips: [
       "If you find yourself writing 'CRITICAL' or 'NEVER' in all caps in a system prompt, stop. That instruction belongs in a hook.",
-      "Read your AGENTS.md as if you'd never seen it — every line should trace to a real failure mode.",
+      "Read your AGENTS.md as if you'd never seen it: every line should trace to a real failure mode.",
       "When onboarding a new model, run your full harness test suite before changing a single instruction.",
       "A common pattern: an engineer spends days A/B-testing prompts to fix a 'creativity bug', when the real fault is a tool that returns garbled text on some days, because the harness is invisible to them and the model is the only suspect they can see.",
       "When triaging an agent failure, name the five components out loud and ask which one let the failure happen. The answer is usually obvious within 30 seconds.",
@@ -283,7 +283,7 @@ class Harness:
       },
       {
         sourceId: "osmani-agent-harness",
-        section: "Section: 'A decent model with a great harness…'",
+        section: "Section: 'A decent model with a great harness'",
         note: "The operating maxim of the field. If you take one quote from this module, take this one.",
       },
       {
@@ -320,7 +320,7 @@ class Harness:
     estimatedReadingMinutes: 16,
     mapParts: ["memory", "skills"],
     summary:
-      "How to design AGENTS.md as a living, ratcheted instruction surface — and why the size of your context window depends on it. We'll watch RefundCo's AGENTS.md evolve through five real incidents.",
+      "How to design AGENTS.md as a living, ratcheted instruction surface, and why the size of your context window depends on it. We'll watch RefundCo's AGENTS.md evolve through five real incidents.",
     caseStudyContext:
       "RefundCo has the harness from Module 1 and one AGENTS.md file. It started at 80 tokens. Then incidents happened. The team's instinct is to make the file bigger. We're going to argue for the opposite discipline.",
     learningOutcomes: [
@@ -334,13 +334,13 @@ class Harness:
         kind: "prose",
         heading: "AGENTS.md as a ratchet log, not a manifesto",
         body:
-          "AGENTS.md (or CLAUDE.md, or whatever your harness reads on boot) is not a set of philosophical guidelines. It is a precise, traceable record of failure modes you have already eliminated. Every line should answer the question: what mistake would the agent make if this rule were not here? If you cannot answer, the rule does not belong in the file. This discipline is what makes the file prunable — and a prunable file is one that stays small enough to actually load.",
+          "AGENTS.md (or CLAUDE.md, or whatever your harness reads on boot) is not a set of philosophical guidelines. It is a precise, traceable record of failure modes you have already eliminated. Every line should answer the question: what mistake would the agent make if this rule were not here? If you cannot answer, the rule does not belong in the file. This discipline is what makes the file prunable, and a prunable file is one that stays small enough to actually load.",
       },
       {
         kind: "code",
         heading: "RefundCo's AGENTS.md, day one",
         lang: "markdown",
-        code: `# AGENTS.md — refund-agent
+        code: `# AGENTS.md: refund-agent
 
 ## Identity
 You are working in the refund-agent repo. You process customer
@@ -353,19 +353,19 @@ refund requests against Stripe. Real money is at stake.
 ## Tools available
 - stripe_lookup_charge, stripe_create_refund, read_ticket, post_slack`,
         caption:
-          "80 tokens. The minimum viable boot file. No rules yet — there have been no incidents to ratchet against.",
+          "80 tokens. The minimum viable boot file. No rules yet: there have been no incidents to ratchet against.",
       },
       {
         kind: "prose",
         heading: "Then five incidents happened",
         body:
-          "Over four weeks of running, the agent produced five distinct failures. Each one is a candidate for a new rule. The rule of thumb: if the failure was the model's fault and could repeat with a different ticket, it ratchets into AGENTS.md. If the failure was structural — the harness let it happen — it ratchets into a hook instead.",
+          "Over four weeks of running, the agent produced five distinct failures. Each one is a candidate for a new rule. The rule of thumb: if the failure was the model's fault and could repeat with a different ticket, it ratchets into AGENTS.md. If the failure was structural, the harness let it happen, it ratchets into a hook instead.",
       },
       {
         kind: "code",
         heading: "RefundCo's AGENTS.md, day 28 (after five incidents)",
         lang: "markdown",
-        code: `# AGENTS.md — refund-agent
+        code: `# AGENTS.md: refund-agent
 
 ## Identity
 You are working in the refund-agent repo. Real money is at stake.
@@ -398,7 +398,7 @@ You are working in the refund-agent repo. Real money is at stake.
         tone: "tip",
         heading: "Progressive disclosure",
         body:
-          "The AGENTS.md should fit in a few hundred tokens. Detailed conventions live in domain-specific files that the harness loads only when the agent touches that domain. Don't dump every rule into one file — your context will rot, and the rules at the bottom will be ignored.",
+          "The AGENTS.md should fit in a few hundred tokens. Detailed conventions live in domain-specific files that the harness loads only when the agent touches that domain. Don't dump every rule into one file: your context will rot, and the rules at the bottom will be ignored.",
       },
       {
         kind: "naive-vs-engineered",
@@ -411,7 +411,7 @@ You are working in the refund-agent repo. Real money is at stake.
             "Every agent session pays the full 10k-token tax even when working on something unrelated. Context rot starts before the first real instruction.",
         },
         engineered: {
-          code: `# AGENTS.md (280 tokens) — boot file
+          code: `# AGENTS.md (280 tokens): boot file
 # 5 hard rules, 2 high-level conventions,
 # pointers to domain docs
 
@@ -422,7 +422,7 @@ def on_context_inject(ticket):
     if ticket.charge.age_days > 30:
         context.inject(read("/docs/policies/refund-windows.md"))`,
           benefit:
-            "Boot context stays small. Domain rules load when (and only when) the ticket triggers them. The 10k-token doc still exists — it just doesn't get loaded into every session.",
+            "Boot context stays small. Domain rules load when (and only when) the ticket triggers them. The 10k-token doc still exists: it just doesn't get loaded into every session.",
         },
       },
       {
@@ -436,9 +436,9 @@ def on_context_inject(ticket):
         kind: "anatomy",
         heading: "Anatomy of a failure: the rule that aged out",
         failure:
-          "RefundCo's AGENTS.md had a rule from a 2025 model: 'NEVER use markdown bullet points in customer responses — you tend to nest them.' By 2026, no current model had this issue.",
+          "RefundCo's AGENTS.md had a rule from a 2025 model: 'NEVER use markdown bullet points in customer responses, you tend to nest them.' By 2026, no current model had this issue.",
         trigger:
-          "Six months passed. The model upgraded twice. The rule was now solving a problem nobody had. But it was still consuming tokens, and worse, signaling to the agent that bullet points are dangerous — which made it overly cautious in unrelated contexts.",
+          "Six months passed. The model upgraded twice. The rule was now solving a problem nobody had. But it was still consuming tokens, and worse, signaling to the agent that bullet points are dangerous, which made it overly cautious in unrelated contexts.",
         detect:
           "Quarterly AGENTS.md audit: which rules trigger zero corrections in the audit log? Those are candidates for removal.",
         prevent:
@@ -469,7 +469,7 @@ def on_context_inject(ticket):
         questions: [
           {
             q: "RefundCo's agent issued a refund in USD when the customer paid in EUR. Should this become an AGENTS.md rule, or a hook?",
-            a: "AGENTS.md. The model can read the customer profile and pick the right currency — it just forgot. A hook would have to inspect the call, look up the customer, and compare. The cheaper fix is the rule.",
+            a: "AGENTS.md. The model can read the customer profile and pick the right currency: it just forgot. A hook would have to inspect the call, look up the customer, and compare. The cheaper fix is the rule.",
           },
           {
             q: "RefundCo's agent issued a refund twice when the network flapped. Should this become an AGENTS.md rule, or a hook?",
@@ -484,7 +484,7 @@ def on_context_inject(ticket):
     ],
     coachTips: [
       "When you remove a rule, write a one-line note explaining what changed (model upgrade, framework change, etc.). Future-you will thank present-you.",
-      "Run a quarterly 'AGENTS.md audit' — prune any rule whose triggering incident is older than two model generations.",
+      "Run a quarterly 'AGENTS.md audit': prune any rule whose triggering incident is older than two model generations.",
       "A common pattern: a team treats AGENTS.md as append-only until most of its rules were written for a model they no longer use. Cutting it back to the rules that still earn their place hands thousands of tokens of reasoning room back to the model.",
       "When a teammate proposes a new rule, ask: 'what's the ticket number?' If they can't name one, the rule is speculation, not engineering.",
       "If a hook would catch the failure, prefer the hook. AGENTS.md is the place for things only the model can decide. Hooks are for things the model should never even attempt.",
@@ -534,7 +534,7 @@ def on_context_inject(ticket):
     estimatedReadingMinutes: 14,
     mapParts: ["skills", "prompts"],
     summary:
-      "The feedforward half of the cybernetic loop — how to shape agent behavior before it acts, using sprint contracts and on-demand skills. RefundCo writes its first sprint contract.",
+      "The feedforward half of the cybernetic loop: how to shape agent behavior before it acts, using sprint contracts and on-demand skills. RefundCo writes its first sprint contract.",
     caseStudyContext:
       "RefundCo's product manager files a vague ticket: 'make the refund agent handle subscription pauses.' The team has run this drill before with bad results. This time we'll write a sprint contract first.",
     learningOutcomes: [
@@ -548,13 +548,13 @@ def on_context_inject(ticket):
         kind: "prose",
         heading: "Two halves of the cybernetic loop",
         body:
-          "Martin Fowler frames the harness as a governor with two regulators: feedforward, which shapes behavior before action, and feedback, which corrects after action. This module is about feedforward. The next module is about feedback. You need both — neither is sufficient alone. Feedforward is cheaper (it runs once, before work starts). Feedback is more expensive (it runs every iteration). A good harness uses feedforward to prevent classes of failure that feedback would have to catch repeatedly.",
+          "Martin Fowler frames the harness as a governor with two regulators: feedforward, which shapes behavior before action, and feedback, which corrects after action. This module is about feedforward. The next module is about feedback. You need both: neither is sufficient alone. Feedforward is cheaper (it runs once, before work starts). Feedback is more expensive (it runs every iteration). A good harness uses feedforward to prevent classes of failure that feedback would have to catch repeatedly.",
       },
       {
         kind: "prose",
         heading: "Specs and sprint contracts",
         body:
-          "Before the Generator agent starts work, a Planner (agent or human) negotiates a sprint contract: a precise statement of what success looks like, with acceptance criteria the Evaluator can grade against. This single artifact eliminates whole classes of failure — drift, scope creep, vibes-based judgment. RefundCo's PM said 'handle subscription pauses.' The sprint contract turns that into something an agent can deliver and a human can sign off on.",
+          "Before the Generator agent starts work, a Planner (agent or human) negotiates a sprint contract: a precise statement of what success looks like, with acceptance criteria the Evaluator can grade against. This single artifact eliminates whole classes of failure: drift, scope creep, vibes-based judgment. RefundCo's PM said 'handle subscription pauses.' The sprint contract turns that into something an agent can deliver and a human can sign off on.",
       },
       {
         kind: "code",
@@ -570,7 +570,7 @@ acceptance_criteria:
   - "Existing refund flow is unchanged for non-pause tickets
      (regression test passes)."
   - "If the customer is on annual billing, agent escalates to a human
-     instead of pausing — annual pauses require finance approval."
+     instead of pausing: annual pauses require finance approval."
 
 non_goals:
   - "No new API integrations beyond Stripe."
@@ -638,7 +638,7 @@ artifact = generator.run(contract)
 # Step 4: Evaluator grades artifact against contract
 verdict = evaluator.grade(contract, artifact)`,
           benefit:
-            "10 minutes upfront prevents 4 hours of misaligned work. The contract is the long-term record of what 'done' meant — useful for audits, retros, and onboarding.",
+            "10 minutes upfront prevents 4 hours of misaligned work. The contract is the long-term record of what 'done' meant: useful for audits, retros, and onboarding.",
         },
       },
       {
@@ -646,7 +646,7 @@ verdict = evaluator.grade(contract, artifact)`,
         question:
           "This feels like a lot of process for a small change. Isn't this just bureaucracy?",
         response:
-          "For a 30-minute change, yes — overkill. Sprint contracts pay off when (a) the task is fuzzy, (b) the artifact is hard to revert, or (c) multiple stakeholders need to agree on 'done.' Heuristic: if you'd ask a human to write a one-pager before starting, the agent needs a contract. If you'd just say 'go fix it' to the human, the agent can probably skip it too.",
+          "For a 30-minute change, yes: overkill. Sprint contracts pay off when (a) the task is fuzzy, (b) the artifact is hard to revert, or (c) multiple stakeholders need to agree on 'done.' Heuristic: if you'd ask a human to write a one-pager before starting, the agent needs a contract. If you'd just say 'go fix it' to the human, the agent can probably skip it too.",
       },
       {
         kind: "anatomy",
@@ -654,11 +654,11 @@ verdict = evaluator.grade(contract, artifact)`,
         failure:
           "PM filed: 'make the dashboard faster.' Agent shipped a loading spinner. Tests passed. Reviewers reopened the ticket.",
         trigger:
-          "The agent had no measurable definition of 'faster.' It produced something visually plausible — a spinner makes pages feel faster — but the actual TTI was unchanged.",
+          "The agent had no measurable definition of 'faster.' It produced something visually plausible, a spinner makes pages feel faster, but the actual TTI was unchanged.",
         detect:
           "The Evaluator (or human) rejects on subjective grounds. The same task gets reopened. The agent's first attempt was 'reasonable' but unverifiable.",
         prevent:
-          "The sprint contract makes 'faster' measurable: 'TTI < 1.2s on the staging fixture, measured by Lighthouse.' Now the agent and the Evaluator can agree on whether the artifact meets the bar — without subjective vibes.",
+          "The sprint contract makes 'faster' measurable: 'TTI < 1.2s on the staging fixture, measured by Lighthouse.' Now the agent and the Evaluator can agree on whether the artifact meets the bar, without subjective vibes.",
       },
       {
         kind: "when-this-hurts",
@@ -683,7 +683,7 @@ verdict = evaluator.grade(contract, artifact)`,
         questions: [
           {
             q: "RefundCo's PM files: 'reduce refund processing time.' What's the first sentence of the sprint contract?",
-            a: "An acceptance criterion: 'p95 ticket-to-resolved time < N minutes, measured over Y consecutive tickets in staging.' Without that number, you don't have a contract — you have a vibe.",
+            a: "An acceptance criterion: 'p95 ticket-to-resolved time < N minutes, measured over Y consecutive tickets in staging.' Without that number, you don't have a contract: you have a vibe.",
           },
           {
             q: "Should the subscription-pause skill be loaded for every ticket, or only when triggers fire?",
@@ -699,9 +699,9 @@ verdict = evaluator.grade(contract, artifact)`,
     coachTips: [
       "If the sprint contract takes more than 10 minutes to write, the task is too big. Split it.",
       "Have the human approver sign the contract before the agent writes a single line of code. The cost of a contract revision is minutes; the cost of an artifact rewrite is hours.",
-      "Persist contracts as files in the repo. They become the long-term record of what 'done' meant — invaluable for audits and onboarding.",
+      "Persist contracts as files in the repo. They become the long-term record of what 'done' meant: invaluable for audits and onboarding.",
       "A common pattern: a Planner writes contracts so vague that the Generator finishes in seconds and the Evaluator passes the work just as fast, and nothing useful happens. The fix is to require every contract to include at least one numeric acceptance criterion or one runnable test name, because vibes are not contracts.",
-      "Skills should look like a senior engineer's onboarding doc for the domain — not a complete reference. If the skill is over 500 tokens, it's probably two skills.",
+      "Skills should look like a senior engineer's onboarding doc for the domain, not a complete reference. If the skill is over 500 tokens, it's probably two skills.",
     ],
     furtherReading: [
       {
@@ -748,9 +748,9 @@ verdict = evaluator.grade(contract, artifact)`,
     estimatedReadingMinutes: 17,
     mapParts: ["permissions", "tools", "tool-results"],
     summary:
-      "The feedback half of the cybernetic loop — how hooks and tests inject corrections back into the agent before failures propagate. RefundCo builds the hook chain that catches its three worst incidents structurally.",
+      "The feedback half of the cybernetic loop: how hooks and tests inject corrections back into the agent before failures propagate. RefundCo builds the hook chain that catches its three worst incidents structurally.",
     caseStudyContext:
-      "RefundCo has the harness, AGENTS.md, and sprint contracts. The agent is reliable on simple tickets but flaky on complex ones — typos slip through, refunds occasionally exceed limits, and CI catches things the agent should have caught itself. We need feedback.",
+      "RefundCo has the harness, AGENTS.md, and sprint contracts. The agent is reliable on simple tickets but flaky on complex ones: typos slip through, refunds occasionally exceed limits, and CI catches things the agent should have caught itself. We need feedback.",
     learningOutcomes: [
       "Distinguish between pre-tool hooks (policy) and post-tool hooks (validation).",
       "Use computational checks before falling back to LLM-judge inferential checks.",
@@ -762,7 +762,7 @@ verdict = evaluator.grade(contract, artifact)`,
         kind: "prose",
         heading: "Why hooks beat prompts",
         body:
-          "A hook is a piece of deterministic code that runs at a specific point in the loop — before a tool is invoked, after a file is written, on every git commit. Hooks are the policy enforcement layer of your harness. Unlike prompts, they cannot be ignored, talked around, or hallucinated past. If a hook says no, the answer is no. The model never even sees a successful execution; it sees the rejection and has to try again.",
+          "A hook is a piece of deterministic code that runs at a specific point in the loop: before a tool is invoked, after a file is written, on every git commit. Hooks are the policy enforcement layer of your harness. Unlike prompts, they cannot be ignored, talked around, or hallucinated past. If a hook says no, the answer is no. The model never even sees a successful execution; it sees the rejection and has to try again.",
       },
       {
         kind: "diagram",
@@ -827,7 +827,7 @@ export const hooks = {
             actor: "llm",
             label: "4. Reason (retry)",
             detail:
-              "Model reads the error, recalibrates: 'Right — this is over $500. Calling request_human_approval(amount=1200, ticket=4101, reason=annual plan refund).'",
+              "Model reads the error, recalibrates: 'Right, this is over $500. Calling request_human_approval(amount=1200, ticket=4101, reason=annual plan refund).'",
           },
           {
             actor: "tool",
@@ -843,7 +843,7 @@ export const hooks = {
           },
         ],
         takeaway:
-          "The model never executed the dangerous call. The hook turned a $1,200 incident into a 30-second Slack approval. The model didn't 'learn' anything — but the next time it tries, the hook will reject again. Structural enforcement is permanent; prompt-level pleading is not.",
+          "The model never executed the dangerous call. The hook turned a $1,200 incident into a 30-second Slack approval. The model didn't 'learn' anything, but the next time it tries, the hook will reject again. Structural enforcement is permanent; prompt-level pleading is not.",
       },
       {
         kind: "callout",
@@ -881,7 +881,7 @@ hooks.afterToolCall.run([
         question:
           "Can't I just put 'always run tests after editing' in AGENTS.md? That seems simpler than wiring up hooks.",
         response:
-          "You can, and the model will obey 70-90% of the time. The other 10-30% becomes incidents. A hook makes the rule structural — it cannot be skipped, even if the model has a good reason. The hook is also more economical: it runs without burning context tokens explaining when to run tests, when not to, what to do on failure, and so on. Move enforcement out of the prompt and into code wherever you can.",
+          "You can, and the model will usually obey, and the times it does not become incidents. A hook makes the rule structural: it cannot be skipped, even if the model has a good reason. The hook is also more economical: it runs without burning context tokens explaining when to run tests, when not to, what to do on failure, and so on. Move enforcement out of the prompt and into code wherever you can.",
       },
       {
         kind: "anatomy",
@@ -937,7 +937,7 @@ hooks.afterToolCall.run([
       "Make hook output verbose only on failure. On success, a single OK line is enough.",
       "A common pattern: a team chains a long run of post-tool hooks because each one is 'cheap', and the latency adds up until the agent loses its train of thought and quality drops. Merging related hooks into one 'lint and types' check usually brings it back.",
       "Order pre-tool hooks cheapest-first. A regex check before a network call before an LLM-judge. Bail at the first rejection.",
-      "When you write a new hook, also write the test that proves it would have caught last week's incident. If you can't write that test, you don't have a hook — you have a hope.",
+      "When you write a new hook, also write the test that proves it would have caught last week's incident. If you can't write that test, you don't have a hook: you have a hope.",
     ],
     furtherReading: [
       {
@@ -984,7 +984,7 @@ hooks.afterToolCall.run([
     estimatedReadingMinutes: 15,
     mapParts: ["context-window", "memory"],
     summary:
-      "Treating the context window as a working-memory budget — when to compact, when to offload, and when to wipe and rehydrate. RefundCo's agent starts choking on long Stripe webhook dumps. We fix it.",
+      "Treating the context window as a working-memory budget, when to compact, when to offload, and when to wipe and rehydrate. RefundCo's agent starts choking on long Stripe webhook dumps. We fix it.",
     caseStudyContext:
       "RefundCo's agent now handles complex tickets, but for tickets with chargeback history the Stripe webhook log is 12,000 lines. The agent reads the whole thing into context, drowns, and starts hallucinating refund reasons. Memory must be managed.",
     learningOutcomes: [
@@ -1048,14 +1048,14 @@ def maybe_compact():
         tone: "warn",
         heading: "Context anxiety",
         body:
-          "Anthropic documents a failure mode where models, sensing the window filling up, prematurely wrap up tasks with shallow summaries ('I'll wrap this up here…'). If your agent keeps quitting early, look at the context utilization at the moment of quit — context anxiety is the most common cause. The fix is not a bigger context window; it's earlier compaction or a phase-boundary reset.",
+          "Anthropic documents a failure mode where models, sensing the window filling up, prematurely wrap up tasks with shallow summaries ('I'll wrap this up here'). If your agent keeps quitting early, look at the context utilization at the moment of quit: context anxiety is the most common cause. The fix is not a bigger context window; it's earlier compaction or a phase-boundary reset.",
       },
       {
         kind: "objection",
         question:
           "Why not just use a 1M-token model and never worry about this? Memory management feels like a 2024 problem.",
         response:
-          "Three reasons. First: attention degrades with depth. A model with 1M tokens of context still attends best to the first ~50k and the last ~5k; everything in the middle gets fuzzy. Second: context anxiety scales with utilization, not absolute size — a model at 80% of 1M behaves like one at 80% of 200k. Third: cost. You pay for every loaded token on every turn. A 1M-token loop costs ~5x what a well-managed 200k loop costs. Memory discipline isn't a workaround; it's a quality lever.",
+          "Three reasons. First: attention degrades with depth. A model with 1M tokens of context still attends best to the first ~50k and the last ~5k; everything in the middle gets fuzzy. Second: context anxiety scales with utilization, not absolute size, a model at 80% of 1M behaves like one at 80% of 200k. Third: cost. You pay for every loaded token on every turn. A 1M-token loop costs ~5x what a well-managed 200k loop costs. Memory discipline isn't a workaround; it's a quality lever.",
       },
       {
         kind: "anatomy",
@@ -1063,7 +1063,7 @@ def maybe_compact():
         failure:
           "RefundCo's agent processed three tickets in a session. On the fourth, mid-ticket, it wrote: 'Looks like you've got several tickets queued. I'll wrap up by listing them, and you can run me again.' Then stopped.",
         trigger:
-          "Context was at 78% utilization. The model picked up the cue and self-truncated to be 'helpful.' The user's actual request — process the fourth ticket — was abandoned.",
+          "Context was at 78% utilization. The model picked up the cue and self-truncated to be 'helpful.' The user's actual request, process the fourth ticket, was abandoned.",
         detect:
           "Audit log shows the agent quitting before finishing its assigned work, with phrases like 'wrap up', 'for now', 'in summary'. Cross-reference with utilization. If utilization is high at quit-time, it's anxiety.",
         prevent:
@@ -1077,7 +1077,7 @@ def maybe_compact():
             cause: "Context rot. Compact or reset.",
           },
           {
-            signal: "The agent finishes a multi-step task with 'I'll wrap this up here…'",
+            signal: "The agent finishes a multi-step task with 'I'll wrap this up here'",
             cause: "Context anxiety. Reset and rehydrate from progress.json.",
           },
           {
@@ -1110,7 +1110,7 @@ def maybe_compact():
       "Practice resets in dev. If your agent can't survive a wipe, your state externalization is broken (Module 6 will fix that).",
       "A common pattern: an agent seems to get 'tired' across a long session, turning slower, vaguer and more hedging. The fix is a context reset, not a model swap, because the model is fine and the context is the bottleneck.",
       "When in doubt, prefer offloading over compaction. Offloaded content is recoverable; compacted content is not.",
-      "Set the compaction threshold at 60%, not 90%. By the time you're at 90%, the model has already started behaving worse — you've waited too long.",
+      "Set the compaction threshold at 60%, not 90%. By the time you're at 90%, the model has already started behaving worse: you've waited too long.",
     ],
     furtherReading: [
       {
@@ -1157,9 +1157,9 @@ def maybe_compact():
     estimatedReadingMinutes: 18,
     mapParts: ["memory", "loop"],
     summary:
-      "Designing agents that can run for hours or days — by externalizing state into JSON files and using git as durable memory. RefundCo's agent now needs to clear a 200-ticket backlog overnight without dropping anything.",
+      "Designing agents that can run for hours or days: by externalizing state into JSON files and using git as durable memory. RefundCo's agent now needs to clear a 200-ticket backlog overnight without dropping anything.",
     caseStudyContext:
-      "RefundCo wants the agent to clear an overnight backlog. That means surviving sandbox restarts, network blips, and at least one full context wipe at the halfway point. The agent must be able to pick up exactly where it left off — every time.",
+      "RefundCo wants the agent to clear an overnight backlog. That means surviving sandbox restarts, network blips, and at least one full context wipe at the halfway point. The agent must be able to pick up exactly where it left off: every time.",
     learningOutcomes: [
       "Maintain a feature_list.json (or refund_progress.json) that is the canonical record of progress.",
       "Enforce clean-state preconditions at every phase boundary.",
@@ -1171,7 +1171,7 @@ def maybe_compact():
         kind: "prose",
         heading: "Two-fold harness structure",
         body:
-          "Anthropic's recommendation for long-running tasks is a two-fold structure: a structured progress file (always JSON, never markdown — markdown gets accidentally rewritten by helpful agents), plus frequent git commits as the durable record of code changes. Together they form a recoverable state model: at any phase boundary, you can wipe the context entirely and rebuild it from these two artifacts. The progress file says what's been done; the git log says how.",
+          "Anthropic's recommendation for long-running tasks is a two-fold structure: a structured progress file (always JSON, never markdown, markdown gets accidentally rewritten by helpful agents), plus frequent git commits as the durable record of code changes. Together they form a recoverable state model: at any phase boundary, you can wipe the context entirely and rebuild it from these two artifacts. The progress file says what's been done; the git log says how.",
       },
       {
         kind: "diagram",
@@ -1210,7 +1210,7 @@ def maybe_compact():
   "audit_log_dir": "/runs/2026-05-12-overnight/"
 }`,
         caption:
-          "Treat this file as a database, not a document. Read-modify-write atomically. JSON, not markdown — markdown invites the agent to 'helpfully' restructure it.",
+          "Treat this file as a database, not a document. Read-modify-write atomically. JSON, not markdown: markdown invites the agent to 'helpfully' restructure it.",
       },
       {
         kind: "code",
@@ -1225,7 +1225,7 @@ def rehydrate(context):
     # 1. The boot rules
     context.inject(read("AGENTS.md"))
 
-    # 2. The progress file — the only source of truth on what's been done
+    # 2. The progress file: the only source of truth on what's been done
     progress = json.load(open(".agent/refund_progress.json"))
     context.inject({
         "role": "system",
@@ -1237,11 +1237,11 @@ def rehydrate(context):
         )
     })
 
-    # 3. The last 20 git commits — the history of how we got here
+    # 3. The last 20 git commits: the history of how we got here
     commits = git.log(n=20, format="%h %s")
     context.inject({"role": "system", "content": "Recent commits:\\n" + commits})
 
-    # 4. Any in-progress ticket — pick up exactly where the prior agent left off
+    # 4. Any in-progress ticket: pick up exactly where the prior agent left off
     in_progress = next((t for t in progress["tickets"] if t["status"] == "in_progress"), None)
     if in_progress:
         context.inject({
@@ -1251,7 +1251,7 @@ def rehydrate(context):
 
     log("rehydrated", tokens=context.utilization())`,
         caption:
-          "If you can't write rehydrate(), your state is not externalized — it's leaking into context. Test rehydrate by killing your agent mid-session and running rehydrate() in a fresh process.",
+          "If you can't write rehydrate(), your state is not externalized: it's leaking into context. Test rehydrate by killing your agent mid-session and running rehydrate() in a fresh process.",
       },
       {
         kind: "worked-trace",
@@ -1275,7 +1275,7 @@ def rehydrate(context):
             actor: "state",
             label: "Wipe",
             detail:
-              "context.wipe() — 71k tokens go to /dev/null. Nothing in working memory survives.",
+              "context.wipe(): 71k tokens go to /dev/null. Nothing in working memory survives.",
           },
           {
             actor: "state",
@@ -1305,7 +1305,7 @@ def rehydrate(context):
         question:
           "Can't I just use a database instead of a JSON file? This feels primitive.",
         response:
-          "You can, and at scale you should. The reason JSON-on-disk is the recommended starting point: it's inspectable (cat the file), versionable (commit it), portable (no infra dependency), and crash-safe (atomic rename). A database adds operational surface area for benefits you can defer. When the file gets unwieldy — multiple agents, sharded state, query needs — graduate to a database. Until then, the file is the right primitive.",
+          "You can, and at scale you should. The reason JSON-on-disk is the recommended starting point: it's inspectable (cat the file), versionable (commit it), portable (no infra dependency), and crash-safe (atomic rename). A database adds operational surface area for benefits you can defer. When the file gets unwieldy, multiple agents, sharded state, query needs, graduate to a database. Until then, the file is the right primitive.",
       },
       {
         kind: "anatomy",
@@ -1317,7 +1317,7 @@ def rehydrate(context):
         detect:
           "Cross-reference the progress file against the audit log. If you can't reconcile from durable artifacts, your state isn't really durable.",
         prevent:
-          "Atomic writes (write-temp-then-rename). Commit progress every N tickets, not at session end. Make the audit log the secondary source of truth — Stripe IDs are unique and reconcilable.",
+          "Atomic writes (write-temp-then-rename). Commit progress every N tickets, not at session end. Make the audit log the secondary source of truth: Stripe IDs are unique and reconcilable.",
       },
       {
         kind: "when-this-hurts",
@@ -1347,7 +1347,7 @@ def rehydrate(context):
           },
           {
             q: "Why does the harness require git status clean as a phase-boundary precondition?",
-            a: "Uncommitted changes are working memory that lives outside the progress file. They will not survive a context wipe and rehydrate. Either commit them or revert them — but don't carry them across a boundary.",
+            a: "Uncommitted changes are working memory that lives outside the progress file. They will not survive a context wipe and rehydrate. Either commit them or revert them, but don't carry them across a boundary.",
           },
           {
             q: "RefundCo's agent runs every night. The progress file grows 200 tickets/night. After a week it's 1.4MB. Is this a problem?",
@@ -1408,9 +1408,9 @@ def rehydrate(context):
     estimatedReadingMinutes: 19,
     mapParts: ["sub-agents", "evals"],
     summary:
-      "Anthropic's GAN-inspired architecture for complex tasks — separating planning, generation, and evaluation into distinct agents with distinct contexts. RefundCo splits its monolithic agent into three roles to break sycophantic self-grading.",
+      "Anthropic's GAN-inspired architecture for complex tasks, separating planning, generation, and evaluation into distinct agents with distinct contexts. RefundCo splits its monolithic agent into three roles to break sycophantic self-grading.",
     caseStudyContext:
-      "RefundCo's agent passes its own tests reliably. But humans keep finding bugs in code review — usually 'edge cases the agent didn't consider.' The agent grades itself charitably. We're going to give that grading job to a different agent.",
+      "RefundCo's agent passes its own tests reliably. But humans keep finding bugs in code review, usually 'edge cases the agent didn't consider.' The agent grades itself charitably. We're going to give that grading job to a different agent.",
     learningOutcomes: [
       "Architect a Planner → Generator → Evaluator pipeline.",
       "Use sprint contracts as the long-term record of what 'done' meant.",
@@ -1422,7 +1422,7 @@ def rehydrate(context):
         kind: "prose",
         heading: "Why one agent isn't enough",
         body:
-          "Single-agent loops fail predictably on complex work because the agent has no incentive to find its own mistakes. Sycophancy is structural — the same context that produced the work is grading it. Anthropic's answer is a GAN-style separation: a Planner negotiates the contract, a Generator does the work, and an Evaluator with a fresh context grades the output against the contract. The Evaluator has no investment in the artifact — it didn't build it, can't 'remember' the reasoning, and is prompted only with the contract and the result. This breaks the sycophancy loop.",
+          "Single-agent loops fail predictably on complex work because the agent has no incentive to find its own mistakes. Sycophancy is structural: the same context that produced the work is grading it. Anthropic's answer is a GAN-style separation: a Planner negotiates the contract, a Generator does the work, and an Evaluator with a fresh context grades the output against the contract. The Evaluator has no investment in the artifact: it didn't build it, can't 'remember' the reasoning, and is prompted only with the contract and the result. This breaks the sycophancy loop.",
       },
       {
         kind: "diagram",
@@ -1467,7 +1467,7 @@ class HarnessTopology:
 ## Identity
 You are the Evaluator. You did NOT write the artifact you are about to
 review. You have no investment in it passing. Your job is to grade it
-strictly against the sprint contract — nothing more, nothing less.
+strictly against the sprint contract: nothing more, nothing less.
 
 ## Your inputs
 - The sprint contract (YAML)
@@ -1526,7 +1526,7 @@ verdict  = evaluator.grade(contract, artifact)
         question:
           "Three agents instead of one means 3x the LLM calls. How is that worth it?",
         response:
-          "Two ways to look at the cost. (1) Wallet cost: yes, ~3x per task — but only on tasks complex enough to need a contract. Simple tasks still run on a single agent. (2) Total cost: a defect caught by the Evaluator costs one extra LLM call. A defect caught in code review costs ~30 minutes of human attention. A defect that ships costs whatever the incident costs. The ratio is wildly in favor of the three-agent topology for any task above 'trivial.'",
+          "Two ways to look at the cost. (1) Wallet cost: yes, ~3x per task, but only on tasks complex enough to need a contract. Simple tasks still run on a single agent. (2) Total cost: a defect caught by the Evaluator costs one extra LLM call. A defect caught in code review costs ~30 minutes of human attention. A defect that ships costs whatever the incident costs. The ratio is wildly in favor of the three-agent topology for any task above 'trivial.'",
       },
       {
         kind: "anatomy",
@@ -1536,7 +1536,7 @@ verdict  = evaluator.grade(contract, artifact)
         trigger:
           "The prompt invited empathy and partial credit. The Evaluator behaved like a friendly code reviewer, not a strict grader.",
         detect:
-          "Track Evaluator approval rate. If it approaches 100%, the Evaluator isn't doing its job. RefundCo's calibrated Evaluator runs at ~70% approval — a healthy rejection rate.",
+          "Track Evaluator approval rate. If it approaches 100%, the Evaluator isn't doing its job. RefundCo's calibrated Evaluator runs at ~70% approval: a healthy rejection rate.",
         prevent:
           "Prompt the Evaluator as a strict grader, not a reviewer. Give it the contract and forbid speculation. Reward rejections in the past-rejections section. Re-read evaluator.md every quarter and check that it still feels uncomfortable to read.",
       },
@@ -1567,7 +1567,7 @@ verdict  = evaluator.grade(contract, artifact)
           },
           {
             q: "When is single-agent looping still the right choice?",
-            a: "When the task is simple enough that a sprint contract would be overkill — small bug fixes, refactors with deterministic acceptance, mechanical migrations. The three-agent topology is for fuzzy, high-stakes, or hard-to-revert work.",
+            a: "When the task is simple enough that a sprint contract would be overkill: small bug fixes, refactors with deterministic acceptance, mechanical migrations. The three-agent topology is for fuzzy, high-stakes, or hard-to-revert work.",
           },
           {
             q: "After three rejections, the Generator still can't satisfy the Evaluator. What does the harness do?",
@@ -1580,7 +1580,7 @@ verdict  = evaluator.grade(contract, artifact)
       "Persist sprint contracts as files. They become the long-term record of what 'done' meant.",
       "Cap retries. If the Generator can't satisfy the Evaluator after 3 attempts, escalate to a human.",
       "A common pattern: a team runs the Evaluator with the same model and prompt as the Generator, and it approves almost everything. Giving it a strict prompt and its own process makes the approval rate fall and the quality rise, because the Evaluator was always the lever and it had been pulling on a stuffed one.",
-      "When the Evaluator rejects, log the reason verbatim into the Generator context — don't summarize. The Generator needs to see the specific words.",
+      "When the Evaluator rejects, log the reason verbatim into the Generator context: don't summarize. The Generator needs to see the specific words.",
       "Run the Evaluator with a smaller (cheaper) model than the Generator if you can. Grading is often easier than producing, and the Evaluator's freshness matters more than its raw capability.",
     ],
     furtherReading: [
@@ -1628,7 +1628,7 @@ verdict  = evaluator.grade(contract, artifact)
     estimatedReadingMinutes: 20,
     mapParts: ["permissions", "runtime"],
     summary:
-      "Shipping autonomous agents that act on real systems — with structural safety, human-in-the-loop escalation, and the observability you'd expect from any production service. RefundCo's agent goes live, with kill switches.",
+      "Shipping autonomous agents that act on real systems, with structural safety, human-in-the-loop escalation, and the observability you'd expect from any production service. RefundCo's agent goes live, with kill switches.",
     caseStudyContext:
       "RefundCo's harness is engineered. The agent is correct on tickets, recovers from crashes, and breaks sycophancy with multi-agent grading. Now: real money, real customers, real auditors. Production is the final test.",
     learningOutcomes: [
@@ -1642,7 +1642,7 @@ verdict  = evaluator.grade(contract, artifact)
         kind: "prose",
         heading: "Reduce friction without losing control",
         body:
-          "Productive long-running agents require fewer human approvals. But every removed approval must be replaced by structural enforcement — otherwise removing approvals just means removing safety. The harness becomes the policy boundary: sandboxes contain blast radius, allow-lists constrain tools, hooks escalate sensitive actions, and audit logs make every privileged action reviewable after the fact. The goal is autonomy with consent — the agent runs unattended within explicit, inspectable boundaries.",
+          "Productive long-running agents require fewer human approvals. But every removed approval must be replaced by structural enforcement: otherwise removing approvals just means removing safety. The harness becomes the policy boundary: sandboxes contain blast radius, allow-lists constrain tools, hooks escalate sensitive actions, and audit logs make every privileged action reviewable after the fact. The goal is autonomy with consent: the agent runs unattended within explicit, inspectable boundaries.",
       },
       {
         kind: "code",
@@ -1694,7 +1694,7 @@ export async function request_human_approval(args: {
   return { paused: true, approval_token: token };
 }`,
         caption:
-          "Approvals are tool calls, not blocking modal dialogs. The agent halts cleanly and the state file records the pause. Resume happens via webhook — the next agent run sees the verdict in context.",
+          "Approvals are tool calls, not blocking modal dialogs. The agent halts cleanly and the state file records the pause. Resume happens via webhook: the next agent run sees the verdict in context.",
       },
       {
         kind: "callout",
@@ -1775,7 +1775,7 @@ export async function request_human_approval(args: {
           },
           {
             q: "Production agent looks fine but you can't reproduce a customer-reported refund. What's the diagnostic?",
-            a: "Audit log + state file are the two-source reconciliation. Audit log says 'agent did X, Y, Z'. State file says 'progress was at A, then B'. Stripe's records say 'these refunds happened.' Three sources of truth — if any disagree, you have a bug in the harness, not the model.",
+            a: "Audit log + state file are the two-source reconciliation. Audit log says 'agent did X, Y, Z'. State file says 'progress was at A, then B'. Stripe's records say 'these refunds happened.' Three sources of truth, if any disagree, you have a bug in the harness, not the model.",
           },
           {
             q: "How do you stop the agent in under 60 seconds?",
@@ -1841,9 +1841,9 @@ export async function request_human_approval(args: {
     estimatedReadingMinutes: 22,
     mapParts: ["evals", "task-evals", "model-benchmarks"],
     summary:
-      "You can’t engineer what you can’t measure. This module covers eval design for stateful agents, the OpenTelemetry GenAI semantic conventions, the benchmark landscape (SWE-bench, GAIA, Terminal-Bench, τ-Bench, OSWorld, WebArena), and a full walk-through of Ralph — twelve lines of bash that demonstrate every tenet at once. RefundCo learns to grade itself.",
+      "You can’t engineer what you can’t measure. This module covers eval design for stateful agents, the OpenTelemetry GenAI semantic conventions, the benchmark landscape (SWE-bench, GAIA, Terminal-Bench, τ-Bench, OSWorld, WebArena), and a full walk-through of Ralph: twelve lines of bash that demonstrate every tenet at once. RefundCo learns to grade itself.",
     caseStudyContext:
-      "RefundCo’s agent is in production. Every approval boundary, sandbox, hook, and state file from Module 8 is in place. But the team is now arguing about whether the latest prompt change made things ‘better.’ They have intuitions, anecdotes, and a Slack channel full of incidents — but no numbers. This module gives them numbers.",
+      "RefundCo’s agent is in production. Every approval boundary, sandbox, hook, and state file from Module 8 is in place. But the team is now arguing about whether the latest prompt change made things ‘better.’ They have intuitions, anecdotes, and a Slack channel full of incidents, but no numbers. This module gives them numbers.",
     learningOutcomes: [
       "Choose the right eval shape for your agent (single-step, full-run, or multi-turn) and avoid measuring the wrong thing.",
       "Apply the no-skill baseline to stop fooling yourself with apparent gains.",
@@ -1856,7 +1856,7 @@ export async function request_human_approval(args: {
         kind: "prose",
         heading: "The Argument You Cannot Win Without Numbers",
         body:
-          "RefundCo’s post-mortem channel is full of incidents and full of fixes. But every Friday someone asks the question: are we getting better? The senior engineer feels they are. The product manager isn’t sure. The CFO wants to know if the agent costs more than it saves. None of these people can win their argument, because the team has no measurement surface. They have logs, but logs are not evals. They have anecdotes, but anecdotes are not signal.\n\nThis is the moment harness engineering becomes empirical. Up to here we have been building structure: AGENTS.md, hooks, state files, evaluator agents, sandboxes. Structure earns its keep when you can demonstrate that it moves a number you care about. The most important field-level data point in this discipline is from Anthropic and from LangChain: harness changes alone, with the same model, can move benchmark scores by amounts larger than the gap between leaderboard models. If that’s true — and it is — then your harness is the thing that’s competing, not your model. You owe it the same instrumentation discipline you would give any production service.",
+          "RefundCo’s post-mortem channel is full of incidents and full of fixes. But every Friday someone asks the question: are we getting better? The senior engineer feels they are. The product manager isn’t sure. The CFO wants to know if the agent costs more than it saves. None of these people can win their argument, because the team has no measurement surface. They have logs, but logs are not evals. They have anecdotes, but anecdotes are not signal.\n\nThis is the moment harness engineering becomes empirical. Up to here we have been building structure: AGENTS.md, hooks, state files, evaluator agents, sandboxes. Structure earns its keep when you can demonstrate that it moves a number you care about. The most important field-level data point in this discipline is from Anthropic and from LangChain: harness changes alone, with the same model, can move benchmark scores by amounts larger than the gap between leaderboard models. If that’s true, and it is, then your harness is the thing that’s competing, not your model. You owe it the same instrumentation discipline you would give any production service.",
       },
       {
         kind: "callout",
@@ -1869,7 +1869,7 @@ export async function request_human_approval(args: {
         kind: "prose",
         heading: "Three Eval Shapes You’ll Actually Use",
         body:
-          "Most of the eval literature collapses three very different things into the word 'eval.' For agents the distinction matters more than for raw models, because agents have trajectories, not just outputs.\n\n**Single-step evals** measure one decision in isolation: 'given this state and this user input, did the agent pick the right tool?' These are cheap, fast, and great for catching regressions in tool-selection or hook-rejection logic. They are also blind to long-horizon failure: an agent that aces every single step can still fail catastrophically over twelve steps.\n\n**Full-run evals** measure end-to-end task success: 'given this ticket, did the system produce a refund that matches the contract?' These are expensive but truthful. RefundCo’s nightly run replays last week’s top fifty tickets and grades whether the agent’s actions matched the human’s ground truth.\n\n**Multi-turn evals** — sometimes called trajectory evals — measure behavior over many turns of an interactive session: did the agent ask the right clarifying questions, recover gracefully from a bad tool result, and refuse to escalate without authorization? τ-Bench is the canonical example: it simulates a customer talking to your agent, with a domain policy you must follow.\n\nA mature harness uses all three. The fast ones gate every PR. The expensive ones run nightly. The multi-turn ones run weekly against the policies that actually matter.",
+          "Most of the eval literature collapses three very different things into the word 'eval.' For agents the distinction matters more than for raw models, because agents have trajectories, not just outputs.\n\n**Single-step evals** measure one decision in isolation: 'given this state and this user input, did the agent pick the right tool?' These are cheap, fast, and great for catching regressions in tool-selection or hook-rejection logic. They are also blind to long-horizon failure: an agent that aces every single step can still fail catastrophically over twelve steps.\n\n**Full-run evals** measure end-to-end task success: 'given this ticket, did the system produce a refund that matches the contract?' These are expensive but truthful. RefundCo’s nightly run replays last week’s top fifty tickets and grades whether the agent’s actions matched the human’s ground truth.\n\n**Multi-turn evals**, sometimes called trajectory evals, measure behavior over many turns of an interactive session: did the agent ask the right clarifying questions, recover gracefully from a bad tool result, and refuse to escalate without authorization? τ-Bench is the canonical example: it simulates a customer talking to your agent, with a domain policy you must follow.\n\nA mature harness uses all three. The fast ones gate every PR. The expensive ones run nightly. The multi-turn ones run weekly against the policies that actually matter.",
       },
       {
         kind: "naive-vs-engineered",
@@ -1885,14 +1885,14 @@ export async function request_human_approval(args: {
           code:
             "# Eval suite (instrumented)\n- Single-step: 200 frozen (state, input) → expected_tool pairs.\n  Runs on every PR. <90s. Fails the build on regression.\n- Full-run: 50 anonymized real tickets with known ground truth.\n  Runs nightly. Compares pass-rate, cost, latency, hook-rejection rate.\n- Multi-turn: 20 τ-Bench-shaped scripted users with policy.\n  Runs weekly. Grades policy violations and recovery.\n- No-skill baseline: random tool / random arg agent runs the same suites.\n  If we’re not strictly above no-skill, the suite is broken.",
           benefit:
-            "Three signal frequencies (PR / nightly / weekly) match three failure modes (regression / quality / policy). The no-skill baseline catches 'evals that look hard but aren’t.' Cost and latency are first-class — not afterthoughts.",
+            "Three signal frequencies (PR / nightly / weekly) match three failure modes (regression / quality / policy). The no-skill baseline catches 'evals that look hard but aren’t.' Cost and latency are first-class, not afterthoughts.",
         },
       },
       {
         kind: "prose",
         heading: "The No-Skill Baseline (the trick that stops you fooling yourself)",
         body:
-          "Borrowed from forecasting and reinforcement learning: before you celebrate that your agent passes 70% of an eval, run a 'no-skill' baseline that picks tools or arguments at random within the same schema. If your agent is at 70% and the no-skill baseline is at 65%, your eval is mostly testing whether your tools have sensible defaults, not whether your agent reasons. RefundCo discovered this the hard way: their first eval suite had a 75% pass rate that turned out to be 71% achievable by always picking 'refund_full'. They redesigned the suite to require non-trivial reasoning to pass, and pass rates dropped — truthfully — to 48%. That was the real number to optimize against.",
+          "Borrowed from forecasting and reinforcement learning: before you celebrate that your agent passes 70% of an eval, run a 'no-skill' baseline that picks tools or arguments at random within the same schema. If your agent is at 70% and the no-skill baseline is at 65%, your eval is mostly testing whether your tools have sensible defaults, not whether your agent reasons. RefundCo discovered this the hard way: their first eval suite had a 75% pass rate that turned out to be 71% achievable by always picking 'refund_full'. They redesigned the suite to require non-trivial reasoning to pass, and pass rates dropped, truthfully, to 48%. That was the real number to optimize against.",
       },
       {
         kind: "callout",
@@ -1919,14 +1919,14 @@ export async function request_human_approval(args: {
         kind: "prose",
         heading: "The Benchmark Landscape, Without the Hype",
         body:
-          "You don’t need to run every benchmark. You need to pick the one whose shape matches your problem. SWE-bench Verified is the standard for coding agents — closed-loop, real GitHub issues, deterministic test verifiers. GAIA is the standard for general AI assistants — messy, multi-step, requires real tool use. Terminal-Bench is for shell-native agents and pairs with the Harbor harness for running it; if your agent’s primary surface is `bash`, this is your benchmark. τ-Bench (Sierra) emulates a customer talking to your agent under a domain policy — the right benchmark when your agent talks to humans rather than to code. OSWorld measures real computer-use across Ubuntu / Windows / macOS, where state-of-the-art is still well below human — a useful reminder that desktop-use harnesses have enormous headroom. WebArena is the reproducible, self-hostable web-agent benchmark; HAL (Princeton’s Holistic Agent Leaderboard) is the right reference if you care about reliability and cost, not just success rate.\n\nFor RefundCo, the relevant benchmark is τ-Bench. Their agent talks to humans under a refund policy — SWE-bench is irrelevant. Choosing the right benchmark is itself a harness-engineering decision; the wrong benchmark optimizes you toward the wrong harness.",
+          "You don’t need to run every benchmark. You need to pick the one whose shape matches your problem. SWE-bench Verified is the standard for coding agents: closed-loop, real GitHub issues, deterministic test verifiers. GAIA is the standard for general AI assistants: messy, multi-step, requires real tool use. Terminal-Bench is for shell-native agents and pairs with the Harbor harness for running it; if your agent’s primary surface is `bash`, this is your benchmark. τ-Bench (Sierra) emulates a customer talking to your agent under a domain policy: the right benchmark when your agent talks to humans rather than to code. OSWorld measures real computer-use across Ubuntu / Windows / macOS, where state-of-the-art is still well below human: a useful reminder that desktop-use harnesses have enormous headroom. WebArena is the reproducible, self-hostable web-agent benchmark; HAL (Princeton’s Holistic Agent Leaderboard) is the right reference if you care about reliability and cost, not just success rate.\n\nFor RefundCo, the relevant benchmark is τ-Bench. Their agent talks to humans under a refund policy: SWE-bench is irrelevant. Choosing the right benchmark is itself a harness-engineering decision; the wrong benchmark optimizes you toward the wrong harness.",
       },
       {
         kind: "callout",
         tone: "tip",
         heading: "Pick one benchmark, fully",
         body:
-          "It is better to run one benchmark properly — with a no-skill baseline, harness ablations, and tracked cost — than to run five benchmarks superficially. The signal you want is: 'when I disable hooks, my score drops X. When I shrink AGENTS.md, my score drops Y. When I switch models, my score moves Z.' That table is the harness engineer’s most valuable artifact.",
+          "It is better to run one benchmark properly, with a no-skill baseline, harness ablations, and tracked cost, than to run five benchmarks superficially. The signal you want is: 'when I disable hooks, my score drops X. When I shrink AGENTS.md, my score drops Y. When I switch models, my score moves Z.' That table is the harness engineer’s most valuable artifact.",
       },
       {
         kind: "worked-trace",
@@ -1942,7 +1942,7 @@ export async function request_human_approval(args: {
           { actor: "state", label: "Ratchet step 4", detail: "Add an OTel attribute `refundco.duplicate_refund_check: 'pass' | 'fail' | 'n/a'` so the next time the verifier fires, it shows up as a labeled span and a dashboard tile. Future incidents are caught in observability before customers notice." },
         ],
         takeaway:
-          "The incident has now changed five things: a hook, a unit-shaped eval, a full-run eval, an OTel attribute, and a dashboard tile. None of these can be undone by a prompt edit. The mistake has been converted into permanent structural knowledge — the ratchet, applied to measurement.",
+          "The incident has now changed five things: a hook, a unit-shaped eval, a full-run eval, an OTel attribute, and a dashboard tile. None of these can be undone by a prompt edit. The mistake has been converted into permanent structural knowledge: the ratchet, applied to measurement.",
       },
       {
         kind: "prose",
@@ -1956,7 +1956,7 @@ export async function request_human_approval(args: {
         lang: "bash",
         code:
           "# The harness is this file plus PROMPT.md plus whatever\n# directories you grant access to. That's it.\nset -e\n\nwhile true; do\n  # 1. Externalize the iteration to a single artifact.\n  echo \"--- Iteration $(date -u +%FT%TZ) ---\" >> session.log\n\n  # 2. The prompt IS the state. The filesystem IS the memory.\n  cat PROMPT.md | claude-code --cwd ./workspace 2>>session.log\n\n  # 3. The ratchet is whatever the agent (or you) appended.\n  #    Tomorrow's PROMPT.md is the version-controlled memory.\n  git -C workspace add -A && git -C workspace commit -m 'iter' || true\n\n  # 4. Pause: a context boundary, a backpressure point, an observation.\n  sleep 5\ndone",
-        caption: "Read this once and the rest of the discipline stops feeling abstract. There are no abstractions — just files, a loop, and a sleep.",
+        caption: "Read this once and the rest of the discipline stops feeling abstract. There are no abstractions, just files, a loop, and a sleep.",
       },
       {
         kind: "when-this-hurts",
@@ -1972,7 +1972,7 @@ export async function request_human_approval(args: {
         kind: "objection",
         question: "Our agent’s problem is unique. Why benchmark against SWE-bench / GAIA / τ-Bench?",
         response:
-          "You’re partly right — your production eval is the one that matters most. But public benchmarks anchor harness work in shared reality. Without them you’re proving improvements in a sealed room: every claim is unfalsifiable to anyone outside your team. With them, you can show that the harness ablations you care about (hooks on/off, AGENTS.md size, evaluator agent on/off) move scores in a way other practitioners can reproduce. Pick the public benchmark whose shape best resembles your problem and use it as a calibration channel, not as your primary KPI.",
+          "You’re partly right: your production eval is the one that matters most. But public benchmarks anchor harness work in shared reality. Without them you’re proving improvements in a sealed room: every claim is unfalsifiable to anyone outside your team. With them, you can show that the harness ablations you care about (hooks on/off, AGENTS.md size, evaluator agent on/off) move scores in a way other practitioners can reproduce. Pick the public benchmark whose shape best resembles your problem and use it as a calibration channel, not as your primary KPI.",
       },
       {
         kind: "anatomy",
@@ -1991,18 +1991,18 @@ export async function request_human_approval(args: {
         questions: [
           { q: "Your agent passes 80% of a single-step eval. Should you ship it?", a: "Not without two more numbers: the no-skill baseline pass-rate (could the suite be solvable by always picking the same default?) and a full-run pass-rate on real tickets (does single-step success transfer to end-to-end success?). 80% with no baseline is a vibe, not a number." },
           { q: "You switch from Anthropic to a different model and full-run pass-rate drops 6 points. What is the most likely cause?", a: "A harness regression in disguise. Your prompts, hooks, and tool descriptions were tuned for the old model’s behavior. Re-run with model-agnostic prompts before declaring the new model 'worse'. This is exactly the dynamic Anthropic’s 'infrastructure noise' paper measures." },
-          { q: "Why is OTel’s `gen_ai` namespace worth adopting before you have a problem to solve?", a: "Because an observability migration on bespoke metrics is a rewrite. OTel makes vendor switching a configuration change and standardizes the language you use to describe agent behavior across teams. Adopt it on day 1 — the cost is hours; the cost of not adopting it is months." },
+          { q: "Why is OTel’s `gen_ai` namespace worth adopting before you have a problem to solve?", a: "Because an observability migration on bespoke metrics is a rewrite. OTel makes vendor switching a configuration change and standardizes the language you use to describe agent behavior across teams. Adopt it on day 1: the cost is hours; the cost of not adopting it is months." },
         ],
       },
       {
         kind: "prose",
         heading: "Closing the Course",
         body:
-          "You started this course with the question: why is my agent unreliable, and what do I do about it? You leave it with a different question: what would it take to make this measurable? That re-framing is the work. The seven tenets are how you ratchet quality in. Modules 2 through 8 are how you build the structure around the loop. This module is how you prove, on Friday, that the structure is doing what you claimed on Monday. Every other discipline that has matured — software engineering, site reliability, security — went through the same arc: vibes, then patterns, then numbers. Harness engineering is on the same arc. You’ve just walked it.",
+          "You started this course with the question: why is my agent unreliable, and what do I do about it? You leave it with a different question: what would it take to make this measurable? That re-framing is the work. The seven tenets are how you ratchet quality in. Modules 2 through 8 are how you build the structure around the loop. This module is how you prove, on Friday, that the structure is doing what you claimed on Monday. Every other discipline that has matured, software engineering, site reliability, security, went through the same arc: vibes, then patterns, then numbers. Harness engineering is on the same arc. You’ve just walked it.",
       },
     ],
     coachTips: [
-      "Single-step evals on every PR. Full-run evals nightly. Multi-turn evals weekly. Don’t mix the cadences — they’re measuring different things.",
+      "Single-step evals on every PR. Full-run evals nightly. Multi-turn evals weekly. Don’t mix the cadences: they’re measuring different things.",
       "Always run a no-skill baseline next to your real agent. The day you can’t beat it, the suite is broken.",
       "A common pattern: a team celebrates a pass-rate gain after a prompt rewrite, and only later finds that one eval case had quietly fallen back to a safe default, which hid a regression. A no-skill baseline would have caught it on the first day.",
       "Cost and latency are eval dimensions, not afterthoughts. A 'better' agent that costs 3x and runs 2x slower is not better in production.",

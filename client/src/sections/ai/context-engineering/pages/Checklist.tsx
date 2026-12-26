@@ -11,7 +11,7 @@ const fadeIn = {
 };
 
 export default function Checklist() {
-  useTitle("Checklist — Context Engineering");
+  useTitle("Checklist | Context Engineering");
   const [checked, setChecked] = useState<Set<string>>(new Set());
 
   const toggleItem = (key: string) => {
@@ -36,7 +36,7 @@ export default function Checklist() {
         {/* Header */}
         <div className="max-w-4xl mb-12">
           <p className="text-sm font-sans font-medium tracking-widest uppercase text-primary mb-4">
-            Pre-Flight Check
+            Before you launch
           </p>
           <h1 className="text-3xl md:text-5xl mb-6" style={{ fontFamily: "inherit" }}>
             Practitioner's Checklist
@@ -137,7 +137,7 @@ export default function Checklist() {
               <strong>During development:</strong> Use the Architecture Selection section first to validate your approach choice. Then use the layer-specific sections as you build each component.
             </p>
             <p>
-              <strong>During incidents:</strong> When an agent misbehaves, use this checklist as a diagnostic tool. Most failures trace back to a violated tenet — the checklist helps you identify which one.
+              <strong>During incidents:</strong> When an agent misbehaves, use this checklist as a diagnostic tool. Most failures trace back to a violated tenet: the checklist helps you identify which one.
             </p>
             <p>
               <strong>For team alignment:</strong> Print this checklist and use it in design reviews. It provides a shared vocabulary for discussing context engineering decisions.

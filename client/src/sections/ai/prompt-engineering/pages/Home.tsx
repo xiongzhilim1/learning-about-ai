@@ -1,10 +1,10 @@
 import { Link } from "wouter";
-import { exercises, modules, tenets } from "@/sections/ai/prompt-engineering/lib/courseData";
+import { courseBanner, exercises, modules, tenets } from "@/sections/ai/prompt-engineering/lib/courseData";
 import { useTitle } from "@/lib/useTitle";
 import { union } from "../../courseMap";
 import { getSection } from "@/lib/siteConfig";
 import { Label, Placeholder } from "../../components/CourseKit";
-import { BannerSlot, Button, NumberedRows, OverviewHero, SectionHead } from "../../components/Overview";
+import { Banner, Button, NumberedRows, OverviewHero, SectionHead } from "../../components/Overview";
 
 export default function Home() {
   useTitle("Prompt Engineering");
@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <OverviewHero
-        before={<BannerSlot />}
+        before={<Banner {...courseBanner} />}
         n={1}
         title={getSection("ai", "prompt-engineering")!.label}
         heading="Write prompts that work, using five core techniques."

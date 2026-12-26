@@ -12,7 +12,7 @@ const fadeIn = {
 };
 
 export default function MentalModel() {
-  useTitle("Mental Model — Context Engineering");
+  useTitle("Mental Model | Context Engineering");
   return (
     <div className="container py-16 md:py-24">
       <motion.div {...fadeIn} className="max-w-4xl">
@@ -59,14 +59,14 @@ export default function MentalModel() {
               "Context engineering is building dynamic systems to provide the right information and tools in the right format such that the LLM can plausibly accomplish the task."
             </p>
             <cite className="block mt-2 text-sm font-sans text-muted-foreground not-italic">
-              — Harrison Chase, LangChain (2025)
+Harrison Chase, LangChain (2025)
             </cite>
           </blockquote>
           <p className="text-foreground/90 leading-relaxed mb-4">
-            The term "context" refers to the complete set of tokens included when sampling from a large language model. The engineering problem is optimizing the utility of those tokens against the inherent constraints of LLMs in order to consistently achieve a desired outcome. Unlike the discrete task of writing a prompt, context engineering is iterative — the curation happens each time we decide what to pass to the model.
+            The term "context" refers to the complete set of tokens included when sampling from a large language model. The engineering problem is optimizing the utility of those tokens against the inherent constraints of LLMs in order to consistently achieve a desired outcome. Unlike the discrete task of writing a prompt, context engineering is iterative: the curation happens each time we decide what to pass to the model.
           </p>
           <p className="text-foreground/90 leading-relaxed">
-            Modern agents operate in agentic loops (Reason → Act → Observe), averaging ~50 tool calls per task. Each cycle is a context engineering decision. The context window is not set once — it is re-engineered on every single turn.
+            Modern agents operate in agentic loops (Reason → Act → Observe), averaging ~50 tool calls per task. Each cycle is a context engineering decision. The context window is not set once: it is re-engineered on every single turn.
           </p>
         </section>
 
@@ -81,7 +81,7 @@ export default function MentalModel() {
           <div className="space-y-4">
             <div className="p-6 border-l-4 border-border bg-card rounded-r-lg">
               <h3 className="font-normal text-lg mb-2 text-foreground" style={{ fontFamily: "inherit" }}>
-                Static Layer — Always Present, Cached
+                Static Layer: Always Present, Cached
               </h3>
               <p className="text-sm text-foreground leading-relaxed mb-2">
                 System prompt, persona, rules (CLAUDE.md), tool definitions, and identity. This layer is stable across turns and benefits from KV-cache (10x cheaper when cached). Changes here invalidate the entire cache.
@@ -92,18 +92,18 @@ export default function MentalModel() {
             </div>
             <div className="p-6 border-l-4 border-primary/40 bg-primary/10 rounded-r-lg">
               <h3 className="font-normal text-lg mb-2 text-foreground" style={{ fontFamily: "inherit" }}>
-                Dynamic Layer — Changes Per Turn, Managed
+                Dynamic Layer: Changes Per Turn, Managed
               </h3>
               <p className="text-sm text-foreground leading-relaxed mb-2">
                 Retrieved context (RAG results), compacted conversation history, working memory (scratchpad, todo), and current task state. This layer requires active management: compaction, eviction, and editorial selection.
               </p>
               <p className="text-xs font-mono text-primary">
-                Lifecycle: Turn-level · Cache: Partial (append-only helps) · Budget: 40-60% of window
+                Lifecycle: per session, managed every turn · Cache: Partial (append-only helps) · Budget: 40-60% of window
               </p>
             </div>
             <div className="p-6 border-l-4 border-good/40 bg-good/10 rounded-r-lg">
               <h3 className="font-normal text-lg mb-2 text-foreground" style={{ fontFamily: "inherit" }}>
-                Ephemeral Layer — This Turn Only, Disposable
+                Ephemeral Layer: This Turn Only, Disposable
               </h3>
               <p className="text-sm text-foreground leading-relaxed mb-2">
                 The user's current message, fresh tool results (just returned), and observations from the environment. This layer is processed once and then either promoted to the dynamic layer (if valuable) or discarded.
@@ -121,7 +121,7 @@ export default function MentalModel() {
             The Physics of Context
           </h2>
           <p className="text-muted-foreground mb-8">
-            Seven foundational phenomena that make context engineering necessary. These are the "gravity" of the discipline — ignore them and your system will fail.
+            Seven foundational phenomena that make context engineering necessary. These are the "gravity" of the discipline: ignore them and your system will fail.
           </p>
           <div className="space-y-4">
             {foundationalConcepts.map((concept) => (
@@ -158,19 +158,19 @@ export default function MentalModel() {
             <div className="p-5 border border-border/60 bg-card">
               <h4 className="font-normal text-primary mb-2" style={{ fontFamily: "inherit" }}>Approaches = Architecture</h4>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                The six approaches are <strong>architectural choices</strong> — they determine HOW you retrieve, structure, and deliver information to the model. You choose an approach (or combine several) based on your data characteristics, latency requirements, and cost constraints.
+                The six approaches are <strong>architectural choices</strong>: they determine HOW you retrieve, structure, and deliver information to the model. You choose an approach (or combine several) based on your data characteristics, latency requirements, and cost constraints.
               </p>
             </div>
             <div className="p-5 border border-border/60 bg-card">
               <h4 className="font-normal text-primary mb-2" style={{ fontFamily: "inherit" }}>Tenets = Operating Principles</h4>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                The twelve tenets are <strong>operating principles</strong> that apply ACROSS approaches. They guide HOW you implement whichever approach you choose. Every approach benefits from attention geography, token economics, and compaction — but each approach has 2-3 tenets that are especially critical.
+                The twelve tenets are <strong>operating principles</strong> that apply ACROSS approaches. They guide HOW you implement whichever approach you choose. Every approach benefits from attention geography, token economics, and compaction, but each approach has 2-3 tenets that are especially critical.
               </p>
             </div>
           </div>
           <div className="p-5 bg-card border border-border/50 ">
             <p className="text-sm text-foreground/80 leading-relaxed">
-              <strong>Analogy:</strong> Approaches are like choosing between a car, train, or airplane (architectural decision). Tenets are like the rules of physics that apply to ALL vehicles — gravity, friction, aerodynamics. You can't ignore the tenets regardless of which approach you choose. But a car cares more about friction (retrieval quality) while an airplane cares more about fuel efficiency (token economics).
+              <strong>Analogy:</strong> Think of the approaches as choosing a car, a train or a plane, and the tenets as the physics all three must obey: every vehicle has to deal with friction and fuel, but a car worries most about the road surface (retrieval quality) while a plane worries most about fuel (token cost).
             </p>
           </div>
         </section>
@@ -214,7 +214,7 @@ export default function MentalModel() {
             {[
               { vol: "Course 1", title: "Prompt Engineering", desc: "How to talk to the model in one message. The unit of work is a single prompt. Mental model: output = f(prompt). Identity: Communicator.", active: false },
               { vol: "Course 2", title: "Context Engineering", desc: "How to assemble, order, and budget everything the model sees on a single turn. The unit of work is one complete context window. Mental model: output = f(context_window). Identity: Information Architect.", active: true },
-              { vol: "Course 3", title: "Harness Engineering", desc: "How to run the model as a system over time — managing loops, branches, error recovery, and state across many turns. Mental model: agent = LLM + harness. Identity: Systems Engineer.", active: false }
+              { vol: "Course 3", title: "Harness Engineering", desc: "How to run the model as a system over time, managing loops, branches, error recovery, and state across many turns. Mental model: agent = LLM + harness. Identity: Systems Engineer.", active: false }
             ].map((vol) => (
               <div key={vol.vol} className={`p-6 border ${vol.active ? "border-primary/40 bg-primary/5 shadow-sm" : "border-border/50 bg-card"}`}>
                 <div className="flex items-start gap-4">

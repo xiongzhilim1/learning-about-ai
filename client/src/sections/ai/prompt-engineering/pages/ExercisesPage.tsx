@@ -1,5 +1,5 @@
 /*
- * ExercisesPage — Browse and explore all exercises
+ * ExercisesPage: Browse and explore all exercises
  * Filterable by tenet and difficulty, with expandable exercise cards
  */
 import { useState } from "react";
@@ -38,9 +38,8 @@ export default function ExercisesPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ minHeight: "280px" }}>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, var(--card) 0%, var(--card) 50%, var(--card) 100%)" }} />
-        <div className="container relative z-10 py-14 md:py-18">
+      <section>
+        <div className="container pb-8">
           <span
             className="text-xs font-semibold tracking-widest uppercase mb-3 block"
             style={{ color: "var(--secondary-foreground)", fontFamily: "inherit" }}
@@ -95,7 +94,7 @@ export default function ExercisesPage() {
                       border: filterTenet === t.id ? `1px solid color-mix(in oklab, ${tenetColors[t.id].text} 20%, transparent)` : "1px solid transparent",
                     }}
                   >
-                    {t.icon} {t.shortName}
+                    {t.shortName}
                   </button>
                 ))}
               </div>
@@ -176,7 +175,7 @@ export default function ExercisesPage() {
                             color: tenetColors[tenet.id].text,
                             fontFamily: "inherit",
                           }}>
-                          {tenet.icon} {tenet.name}
+                          {tenet.name}
                         </span>
                       )}
                     </div>

@@ -15,16 +15,16 @@ const LEVEL_COLORS: Record<string, string> = {
 };
 
 export default function Proficiency() {
-  useTitle("Proficiency — Harness Engineering");
+  useTitle("Harness levels | Harness Engineering");
   const [myLevel, setMyLevel] = useState<string>("L0");
 
   return (
     <>
       <div className="container py-10">
         <PageHeader
-          eyebrow="THE L0 — L5 FRAMEWORK"
-          title="Proficiency Self-Assessment"
-          description="Six observable bands of harness engineering competency. Each level defines what a practitioner does — not what they know. Find your current band, then read the next one as a roadmap."
+          eyebrow="L0 TO L5"
+          title="Harness levels"
+          description="Six observable bands of harness engineering competency. Each level defines what a practitioner does, not what they know. Find your current band, then read the next one as a roadmap."
         />
 
         <div className="space-y-4">
@@ -45,7 +45,7 @@ export default function Proficiency() {
               <div className="font-medium mb-1" style={{ fontFamily: "inherit" }}>How to use this framework</div>
               <p className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "inherit" }}>
                 Self-assessment is most useful as a self-check, not a credential. Read your
-                current band carefully — every observable indicator should be true of your
+                current band carefully: every observable indicator should be true of your
                 day-to-day practice. Then read the next band as a list of behaviors to adopt next.
                 Move up only when the new behaviors are habitual, not aspirational.
               </p>

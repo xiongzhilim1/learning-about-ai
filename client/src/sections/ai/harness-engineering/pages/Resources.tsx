@@ -47,7 +47,7 @@ const CLUSTER_ICON: Record<SourceCluster, React.ReactNode> = {
 type FilterMode = "all" | "primary";
 
 export default function Resources() {
-  useTitle("Resources — Harness Engineering");
+  useTitle("Resources | Harness Engineering");
   const [mode, setMode] = useState<FilterMode>("all");
 
   const clusters = useMemo(() => {
@@ -71,7 +71,7 @@ export default function Resources() {
         <PageHeader
           eyebrow="FIELD MAP"
           title="Resources"
-          description="The harness-engineering literature, organized as a field map across seven clusters. Every cluster opens with our editorial framing; every entry carries a one-line annotation and our note on why it matters. Curated against walkinglabs/awesome-harness-engineering."
+          description="The harness-engineering literature, organized as a field map across eight clusters. Every cluster opens with our editorial framing; every entry carries a one-line annotation and our note on why it matters. Curated against walkinglabs/awesome-harness-engineering."
         />
 
         {/* Map legend / filter */}
@@ -86,7 +86,7 @@ export default function Resources() {
                 className="text-xs text-muted-foreground mt-1"
                 style={{ fontFamily: "inherit" }}
               >
-                {totalPrimary} marked <span className="text-primary">primary</span> — the
+                {totalPrimary} marked <span className="text-primary">primary</span>: the
                 must-read core if you only have a weekend.
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function Resources() {
                   </p>
                 </div>
               </div>
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-4">
                 {filtered.map((s) => (
                   <ResourceCard key={s.id} source={s} />
                 ))}
@@ -198,12 +198,12 @@ export default function Resources() {
               walkinglabs/awesome-harness-engineering
             </a>
             . Where a source coined a phrase or framing, attribution is preserved verbatim
-            throughout this course — "the ratchet" (Addy Osmani), "context anxiety"
+            throughout this course"the ratchet" (Addy Osmani), "context anxiety"
             (Anthropic), "12 Factor Agents" (HumanLayer), the Planner / Generator /
             Evaluator pattern (Anthropic), the cybernetic feedforward / feedback framing
             (Martin Fowler / Birgitta Böckeler at Thoughtworks), and the operating maxim
             "a decent model with a great harness beats a great model with a bad harness"
-            (Addy Osmani). Read the originals — most are short.
+            (Addy Osmani). Read the originals: most are short.
           </p>
         </div>
       </div>

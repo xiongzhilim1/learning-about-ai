@@ -20,7 +20,7 @@ const efficiencyColor: Record<string, string> = {
 };
 
 export default function Approaches() {
-  useTitle("The Six Approaches — Context Engineering");
+  useTitle("The Six Approaches | Context Engineering");
   const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
@@ -35,7 +35,7 @@ export default function Approaches() {
             The Six Approaches
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
-            Six distinct architectural strategies for feeding the context window. Each answers: <em>"How do you structure the system that assembles what the model sees?"</em> They are not mutually exclusive — production systems often combine two or three.
+            Six distinct architectural strategies for feeding the context window. Each answers: <em>"How do you structure the system that assembles what the model sees?"</em> They are not mutually exclusive: production systems often combine two or three.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function Approaches() {
               <tbody>
                 {[
                   { name: "Brute-Force Long Context", eff: "Low", latency: "High", complexity: "Low", corpus: "< 200K", best: "One-off deep analysis" },
-                  { name: "Rules / Markdown FS", eff: "Medium-High", latency: "Low", complexity: "Low", corpus: "< 50K", best: "Agent behavior control" },
+                  { name: "Rules / Markdown FS", eff: "Medium", latency: "Low", complexity: "Low", corpus: "< 50K", best: "Agent behavior control" },
                   { name: "Classic RAG", eff: "High", latency: "Low", complexity: "Medium", corpus: "Unlimited", best: "Factual QA at scale" },
                   { name: "Knowledge Graphs", eff: "High", latency: "Medium", complexity: "High", corpus: "> 1M", best: "Global sensemaking" },
                   { name: "Modular RAG / Swarms", eff: "High", latency: "High", complexity: "Very High", corpus: "Unlimited", best: "Complex multi-step tasks" },
@@ -191,7 +191,7 @@ export default function Approaches() {
                           {linkedTenets.map((tenet) => (
                             <Link key={tenet.id} href="/tenets">
                               <span className="text-xs font-sans px-3 py-1.5 bg-primary/5 border border-primary/20 text-primary hover:bg-primary/10 transition-colors cursor-pointer">
-                                #{tenet.number} {tenet.title.length > 40 ? tenet.title.substring(0, 40) + "..." : tenet.title}
+                                #{tenet.number} {tenet.title}
                               </span>
                             </Link>
                           ))}
@@ -221,10 +221,10 @@ export default function Approaches() {
             How Approaches Relate to Tenets
           </h3>
           <p className="text-sm text-foreground/80 leading-relaxed mb-4">
-            <strong>Approaches</strong> answer <em>"What architecture do I choose?"</em> — they are the structural decision about how your system feeds the context window.
+            <strong>Approaches</strong> answer <em>"What architecture do I choose?"</em>: they are the structural decision about how your system feeds the context window.
           </p>
           <p className="text-sm text-foreground/80 leading-relaxed mb-4">
-            <strong>Tenets</strong> answer <em>"How do I operate well regardless of architecture?"</em> — they are universal operating principles that apply across all approaches.
+            <strong>Tenets</strong> answer <em>"How do I operate well regardless of architecture?"</em>: they are universal operating principles that apply across all approaches.
           </p>
           <p className="text-sm text-foreground/80 leading-relaxed">
             Every tenet applies to every approach, but with different emphasis. A brute-force system must worry most about attention geography; a multi-agent system must worry most about isolation. The tenet linkages above indicate where each principle is most critical.

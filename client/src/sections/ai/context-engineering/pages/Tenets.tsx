@@ -11,7 +11,7 @@ const fadeIn = {
 };
 
 export default function Tenets() {
-  useTitle("Canonical Tenets — Context Engineering");
+  useTitle("Canonical Tenets | Context Engineering");
   const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
@@ -26,7 +26,7 @@ export default function Tenets() {
             The 12 Canonical Tenets
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl mb-4">
-            Universal operating principles that apply across all six approaches. Each tenet survived three tests: the "So What?" test (is it actionable?), the "Monday Morning" test (can I use it today?), and the "Universal" test (does it apply to all architectures?).
+            Universal operating principles that apply across all six approaches. Each tenet survived three tests: the "So What?" test (is it actionable?), the "Universal" test (does it apply to all architectures?), and the "Cross-Validation" test (do at least two independent sources confirm it?).
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
             Each tenet includes: the key question to ask yourself, the canonical trigger phrase from the source literature, a naive-vs-engineered comparison, and a concrete failure story demonstrating the cost of ignoring it.
@@ -88,7 +88,7 @@ export default function Tenets() {
                           <p className="text-sm italic text-foreground/80 leading-relaxed">
                             "{tenet.triggerPhrase}"
                           </p>
-                          <p className="text-xs text-muted-foreground mt-1">— {tenet.triggerSource}</p>
+                          <p className="text-xs text-muted-foreground mt-1">: {tenet.triggerSource}</p>
                         </div>
                       </div>
 
@@ -192,7 +192,7 @@ export default function Tenets() {
             Why 12 Tenets?
           </h3>
           <p className="text-sm text-foreground/80 leading-relaxed mb-4">
-            These 12 tenets emerged from zero-base analysis of 7 canonical framework articles and 20+ research papers. Each survived three tests:
+            These twelve tenets came from a review of eight framework articles and more than twenty research papers. Each survived three tests:
           </p>
           <ul className="space-y-2 text-sm text-foreground/80">
             <li className="flex items-start gap-2">

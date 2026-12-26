@@ -1,5 +1,5 @@
 /*
- * ModulesListPage — Overview of all 8 modules as cards
+ * ModulesListPage: Overview of all 8 modules as cards
  * Provides a visual map of the entire learning journey
  */
 
@@ -18,9 +18,8 @@ export default function ModulesListPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ minHeight: "280px" }}>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, var(--card) 0%, var(--card) 50%, var(--card) 100%)" }} />
-        <div className="container relative z-10 py-14 md:py-18">
+      <section>
+        <div className="container pb-8">
           <span
             className="text-xs font-semibold tracking-widest uppercase mb-3 block"
             style={{ color: "var(--primary)", fontFamily: "inherit" }}
@@ -38,7 +37,7 @@ export default function ModulesListPage() {
             style={{ color: "var(--secondary-foreground)", fontFamily: "inherit", maxWidth: "520px" }}
           >
             A structured learning path from AI fundamentals to advanced prompt engineering.
-            Each module builds on the previous, progressively introducing the 5 Core Tenets.
+            Each module builds on the previous, progressively introducing the five core techniques.
           </p>
         </div>
       </section>

@@ -101,7 +101,7 @@ export const PROFICIENCY_LEVELS: ProficiencyLevel[] = [
     ],
     tenetMastery: [
       { tenetId: "safe-autonomy", behavior: "Bounds blast radius structurally, not by prompt." },
-      { tenetId: "the-ratchet", behavior: "Ratchets in both directions — adds and removes rules with intent." },
+      { tenetId: "the-ratchet", behavior: "Ratchets in both directions: adds and removes rules with intent." },
       { tenetId: "harness-is-artifact", behavior: "Treats the harness as a versioned, observable production service." },
     ],
   },

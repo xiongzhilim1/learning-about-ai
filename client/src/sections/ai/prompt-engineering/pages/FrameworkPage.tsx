@@ -1,5 +1,5 @@
 /*
- * FrameworkPage — Proficiency Framework (L0-L5)
+ * FrameworkPage: the prompting levels, L0 to L5
  * Visual progression from AI Unaware to AI Native
  */
 
@@ -18,25 +18,24 @@ const levelGradients = [
 ];
 
 export default function FrameworkPage() {
-  useTitle("Proficiency Framework");
+  useTitle("Prompting levels");
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ minHeight: "280px" }}>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, var(--card) 0%, var(--card) 50%, var(--card) 100%)" }} />
-        <div className="container relative z-10 py-14 md:py-18">
+      <section>
+        <div className="container pb-8">
           <span className="text-xs font-semibold tracking-widest uppercase mb-3 block"
             style={{ color: "var(--primary)", fontFamily: "inherit" }}>
             Measure Your Growth
           </span>
           <h1 className="text-3xl md:text-5xl mb-4"
             style={{ fontFamily: "inherit", color: "var(--foreground)" }}>
-            Proficiency Framework
+            Prompting levels
           </h1>
           <p className="text-base md:text-lg"
             style={{ color: "var(--secondary-foreground)", fontFamily: "inherit", maxWidth: "520px" }}>
-            Six levels from AI Unaware (L0) to AI Native (L5). Each level builds on the previous,
-            adding new tenet mastery and capabilities.
+            Six levels from AI Unaware (L0) to AI Native (L5), each building on the one before. These are
+            prompting levels; the harness course has its own ladder, so an L3 here is not an L3 there.
           </p>
         </div>
       </section>
@@ -64,12 +63,12 @@ export default function FrameworkPage() {
                 background: `linear-gradient(135deg, ${levelGradients[i].from}, ${levelGradients[i].to})`,
               }}>
                 <div className="w-14 h-14 flex items-center justify-center shrink-0"
-                  style={{ background: "color-mix(in oklab, var(--foreground) 50%, transparent)", border: `2px solid ${levelGradients[i].accent}` }}>
+                  style={{ background: "var(--background)", border: `2px solid ${levelGradients[i].accent}` }}>
                   <span className="text-xl font-bold" style={{ fontFamily: "inherit", color: levelGradients[i].accent }}>L{level.level}</span>
                 </div>
                 <div>
                   <h2 className="text-xl" style={{ fontFamily: "inherit", color: "var(--foreground)" }}>{level.title}</h2>
-                  <p className="text-xs font-medium" style={{ color: levelGradients[i].accent }}>Tenet Mastery: {level.tenetMastery}</p>
+                  <p className="text-xs font-medium" style={{ color: levelGradients[i].accent }}>Techniques: {level.tenetMastery}</p>
                 </div>
               </div>
               <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-6" style={{ background: "transparent" }}>

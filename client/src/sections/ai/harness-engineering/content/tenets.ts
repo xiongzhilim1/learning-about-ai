@@ -20,13 +20,13 @@ export const TENETS: Tenet[] = [
     id: "harness-is-artifact",
     number: 1,
     title: "The Harness is the Artifact",
-    subtitle: "Not the model — the system around it.",
+    subtitle: "Not the model: the system around it.",
     accentColor: "var(--primary)",
     accentClass: "tenet-1",
     shortDefinition:
       "The model is a commodity input. The harness is where your engineering value lives.",
     longDefinition:
-      "A raw LLM is not an agent — it is a reasoning engine. The harness is the operating system that surrounds the model: the loop, the tools, the context, the hooks, and the state. When agents misbehave, the instinct to blame the model is almost always wrong. A decent model with a great harness reliably outperforms a great model with a bad harness, because the harness is what turns probabilistic output into deterministic behavior.",
+      "A raw LLM is not an agent: it is a reasoning engine. The harness is the operating system that surrounds the model: the loop, the tools, the context, the hooks, and the state. When agents misbehave, the instinct to blame the model is almost always wrong. A decent model with a great harness reliably outperforms a great model with a bad harness, because the harness is what turns probabilistic output into deterministic behavior.",
     keyQuestion: "Are you blaming the model for a configuration problem?",
     triggerPhrases: [
       { phrase: "A decent model with a great harness beats a great model with a bad harness.", source: "Addy Osmani" },
@@ -35,7 +35,7 @@ export const TENETS: Tenet[] = [
       { phrase: "The harness is your engineering surface.", source: "WalkingLabs" },
     ],
     bestPractices: [
-      "Treat the harness — not the prompt — as your primary engineering deliverable.",
+      "Treat the harness, not the prompt, as your primary engineering deliverable.",
       "Don't wait for the next model version to fix systemic problems.",
       "Recognize when frontier-model behaviors degrade in your harness because they were trained on a different one.",
       "Make harness configuration version-controlled, reviewable, and testable like any other production code.",
@@ -67,7 +67,7 @@ if grep -qE 'componentWillMount|componentWillReceiveProps' "$FILE"; then
   exit 1
 fi`,
       benefit:
-        "The hook intercepts every edit and feeds the linter error back into the loop. The agent self-corrects within seconds. The rule is structural — it works for any model, any session, forever.",
+        "The hook intercepts every edit and feeds the linter error back into the loop. The agent self-corrects within seconds. The rule is structural: it works for any model, any session, forever.",
     },
     sources: ["Addy Osmani", "HumanLayer", "Anthropic"],
   },
@@ -81,7 +81,7 @@ fi`,
     shortDefinition:
       "A reliable agent is regulated by guides that steer it before action and sensors that correct it after.",
     longDefinition:
-      "Martin Fowler frames the harness as a cybernetic governor. Two control mechanisms operate in tension: feedforward controls (specs, AGENTS.md, coding conventions, progressive disclosure) shape behavior before the agent acts, while feedback controls (linters, type checkers, tests, screenshots, end-to-end runs) observe what actually happened and inject corrections back into the loop. Effective harnesses use both — and they keep verification loops fast, deterministic, and verbose only on failure. As Anthropic puts it: success is silent, failures are loud.",
+      "Martin Fowler frames the harness as a cybernetic governor. Two control mechanisms operate in tension: feedforward controls (specs, AGENTS.md, coding conventions, progressive disclosure) shape behavior before the agent acts, while feedback controls (linters, type checkers, tests, screenshots, end-to-end runs) observe what actually happened and inject corrections back into the loop. Effective harnesses use both, and they keep verification loops fast, deterministic, and verbose only on failure. As Anthropic puts it: success is silent, failures are loud.",
     keyQuestion: "How does the agent know what to do, and how does it know if it succeeded?",
     triggerPhrases: [
       { phrase: "Success is silent, failures are verbose.", source: "Anthropic" },
@@ -90,10 +90,10 @@ fi`,
       { phrase: "End-to-end testing capability is non-negotiable.", source: "Anthropic" },
     ],
     bestPractices: [
-      "Combine feedforward (rules, specs) with feedback (linters, tests) — neither is sufficient alone.",
+      "Combine feedforward (rules, specs) with feedback (linters, tests): neither is sufficient alone.",
       "Prefer deterministic, computational checks over LLM-judge inferential checks where possible.",
       "Keep tool-result outputs short on success and detailed only on failure.",
-      "Make the quality loop run in seconds, not minutes — speed determines whether agents self-correct.",
+      "Make the quality loop run in seconds, not minutes: speed determines whether agents self-correct.",
     ],
     naive: {
       title: "Naive Harness",
@@ -136,13 +136,13 @@ echo "OK: migration + rollback verified"`,
     shortDefinition:
       "The context window is the agent's working memory. Filling it with irrelevant content causes context rot and degraded reasoning.",
     longDefinition:
-      "Every token in the context competes for the model's limited attention. Bloated tool outputs, dead conversation turns, and over-eager tool catalogs all silently degrade reasoning long before the window technically fills up. Anthropic also documents 'context anxiety' — models that prematurely wrap up work when they sense the limit approaching. The harness must own the context window: compact old turns, offload large outputs to the filesystem, progressively disclose tools and skills, and reset the context entirely on long-running tasks.",
+      "Every token in the context competes for the model's limited attention. Bloated tool outputs, dead conversation turns, and over-eager tool catalogs all silently degrade reasoning long before the window technically fills up. Anthropic also documents 'context anxiety': models that prematurely wrap up work when they sense the limit approaching. The harness must own the context window: compact old turns, offload large outputs to the filesystem, progressively disclose tools and skills, and reset the context entirely on long-running tasks.",
     keyQuestion: "Is the agent drowning in irrelevant information?",
     triggerPhrases: [
       { phrase: "Own your context window.", source: "HumanLayer (Factor 3)" },
       { phrase: "Compact long sessions before they rot.", source: "Anthropic" },
       { phrase: "Progressive disclosure beats one fat system prompt.", source: "Anthropic" },
-      { phrase: "Watch for context anxiety — premature wrap-ups.", source: "Anthropic" },
+      { phrase: "Watch for context anxiety: premature wrap-ups.", source: "Anthropic" },
     ],
     bestPractices: [
       "Offload large tool outputs (logs, files, search results) to disk; inject only references.",
@@ -187,12 +187,12 @@ context.append({
     shortDefinition:
       "Long-running tasks will outlive any context window. The agent must externalize its state into durable, structured artifacts.",
     longDefinition:
-      "If the agent's context were wiped right now, could a fresh agent pick up exactly where it left off? If the answer is no, the harness has a state-externalization gap. Anthropic recommends a two-fold structure: a structured progress file (JSON, never markdown — markdown gets accidentally rewritten) plus frequent git commits as the durable record of work. HumanLayer's Factor 5 calls this 'unify execution state.' The harness must enforce externalization before each phase boundary, not after a failure.",
+      "If the agent's context were wiped right now, could a fresh agent pick up exactly where it left off? If the answer is no, the harness has a state-externalization gap. Anthropic recommends a two-fold structure: a structured progress file (JSON rather than markdown, because models tend to rewrite markdown freely) plus frequent git commits as the durable record of work. HumanLayer's Factor 5 calls this 'unify execution state.' The harness must enforce externalization before each phase boundary, not after a failure.",
     keyQuestion:
       "If the agent's context was wiped right now, could a new agent pick up exactly where it left off?",
     triggerPhrases: [
       { phrase: "Unify execution state.", source: "HumanLayer (Factor 5)" },
-      { phrase: "Use JSON for feature lists — models overwrite markdown.", source: "Anthropic" },
+      { phrase: "Use JSON for feature lists: models overwrite markdown.", source: "Anthropic" },
       { phrase: "Git commits are the agent's durable memory.", source: "Anthropic" },
       { phrase: "A clean state must precede the next feature.", source: "Anthropic" },
     ],
@@ -214,7 +214,7 @@ agent.run(\"Build 10-feature app: auth, dashboard, ...\")
     },
     engineered: {
       title: "Engineered Harness",
-      code: `// feature_list.json — durable state
+      code: `// feature_list.json: durable state
 {
   "features": [
     { "id": "auth", "status": "done", "commit": "a3f9c1" },
@@ -246,20 +246,20 @@ on_phase_boundary:
     shortDefinition:
       "Every agent mistake is a permanent signal. The harness tightens with each failure so that specific failure becomes structurally impossible.",
     longDefinition:
-      "The ratchet is the discipline that turns one-off errors into systemic guarantees. When the agent makes a mistake, you do not scold it in chat — you change the harness. You add a hook, a regex filter, a forbidden-tool list, or a new rule in AGENTS.md, and you tie that rule to the specific incident that produced it. Over time the harness becomes a precise, traceable record of every failure mode you have eliminated. Crucially, the ratchet works in both directions: when models become capable enough to no longer need a constraint, you remove it.",
+      "The ratchet is the discipline that turns one-off errors into systemic guarantees. When the agent makes a mistake, you do not scold it in chat: you change the harness. You add a hook, a regex filter, a forbidden-tool list, or a new rule in AGENTS.md, and you tie that rule to the specific incident that produced it. Over time the harness becomes a precise, traceable record of every failure mode you have eliminated. Crucially, the ratchet works in both directions: when models become capable enough to no longer need a constraint, you remove it.",
     keyQuestion:
       "Have you engineered the system so the agent never makes this specific mistake again?",
     triggerPhrases: [
       { phrase: "The ratchet: every mistake becomes a rule.", source: "Addy Osmani" },
       { phrase: "Trace every rule to a specific incident.", source: "Mitchell Hashimoto" },
-      { phrase: "Constraints are rented, not owned — remove them when no longer needed.", source: "WalkingLabs" },
+      { phrase: "Constraints are rented, not owned: remove them when no longer needed.", source: "WalkingLabs" },
       { phrase: "Don't add a rule for a hypothetical failure.", source: "Addy Osmani" },
     ],
     bestPractices: [
       "Only add constraints in response to actual observed failures.",
       "Annotate every rule in AGENTS.md with the date and incident that produced it.",
       "Periodically prune rules that newer models no longer need.",
-      "Make rule additions a small, lightweight commit — the ratchet should turn often.",
+      "Make rule additions a small, lightweight commit: the ratchet should turn often.",
     ],
     naive: {
       title: "Naive Harness",
@@ -271,7 +271,7 @@ on_phase_boundary:
 # Next session:
 # Agent ran: git push --force ...`,
       problem:
-        "Telling the agent in chat is not a fix — chat instructions vanish at the next session. The mistake is repeatable indefinitely.",
+        "Telling the agent in chat is not a fix: chat instructions vanish at the next session. The mistake is repeatable indefinitely.",
     },
     engineered: {
       title: "Engineered Harness",
@@ -279,7 +279,7 @@ on_phase_boundary:
 FORBIDDEN_PATTERNS = [
   (r'--force\\b', 'Force operations are blocked by policy'),
   (r'rm\\s+-rf\\s+/', 'Destructive root removal blocked'),
-  (r'git push.*--force', 'Force push disabled — see incident #2026-04-12'),
+  (r'git push.*--force', 'Force push disabled: see incident #2026-04-12'),
 ]
 
 def execute(cmd):
@@ -302,7 +302,7 @@ def execute(cmd):
     shortDefinition:
       "LLMs are sycophantic graders of their own work. Complex tasks require separating the agent that does the work from the agent that judges it.",
     longDefinition:
-      "Anthropic documents this with a GAN-inspired architecture: a Planner that writes a contract, a Generator that produces work, and an independent Evaluator with strict criteria that approves or rejects the output. This avoids the dominant failure mode of single-agent loops — the agent declares victory on broken work because it has no incentive to find its own mistakes. The 'sprint contract' negotiated up front is a critical artifact: it gives the Evaluator concrete grading criteria so judgment is calibrated, not vibes-based.",
+      "Anthropic documents this with a GAN-inspired architecture: a Planner that writes a contract, a Generator that produces work, and an independent Evaluator with strict criteria that approves or rejects the output. This avoids the dominant failure mode of single-agent loops: the agent declares victory on broken work because it has no incentive to find its own mistakes. The 'sprint contract' negotiated up front is a critical artifact: it gives the Evaluator concrete grading criteria so judgment is calibrated, not vibes-based.",
     keyQuestion: "Is the agent marking its own homework?",
     triggerPhrases: [
       { phrase: "Generators are sycophants. Evaluators are skeptics.", source: "Anthropic" },
@@ -350,7 +350,7 @@ while not approved:
   else:
     generator.context.append(verdict.reasons)`,
       benefit:
-        "The Evaluator has a fresh context and concrete criteria — it has no investment in declaring success. Quality is enforced before the human ever sees the work.",
+        "The Evaluator has a fresh context and concrete criteria: it has no investment in declaring success. Quality is enforced before the human ever sees the work.",
     },
     sources: ["Anthropic"],
   },
@@ -364,10 +364,10 @@ while not approved:
     shortDefinition:
       "To let agents run unattended without losing control, the harness must enforce strict, inspectable boundaries.",
     longDefinition:
-      "Reducing approval friction is what makes long-running agents productive — but every removed approval must be replaced by structural enforcement. The harness uses sandboxed execution, allow-listed tool surfaces, hooks that escalate sensitive actions to humans (HumanLayer's Factor 7), and tight blast-radius limits. The principle is: if the worst-case action would be catastrophic, it must be impossible without explicit human consent. Hooks become the policy enforcement layer — they make safety a property of the system, not the prompt.",
+      "Reducing approval friction is what makes long-running agents productive, but every removed approval must be replaced by structural enforcement. The harness uses sandboxed execution, allow-listed tool surfaces, hooks that escalate sensitive actions to humans (HumanLayer's Factor 7), and tight blast-radius limits. The principle is: if the worst-case action would be catastrophic, it must be impossible without explicit human consent. Hooks become the policy enforcement layer: they make safety a property of the system, not the prompt.",
     keyQuestion: "What structurally prevents the agent from executing a destructive command?",
     triggerPhrases: [
-      { phrase: "Contact humans with tool calls — not chat.", source: "HumanLayer (Factor 7)" },
+      { phrase: "Contact humans with tool calls, not chat.", source: "HumanLayer (Factor 7)" },
       { phrase: "Hooks are the policy enforcement layer.", source: "WalkingLabs" },
       { phrase: "Sandboxes contain blast radius.", source: "Anthropic" },
       { phrase: "Allow-list tools, never blocklist.", source: "WalkingLabs" },
@@ -376,13 +376,13 @@ while not approved:
       "Run agent code in isolated sandboxes (containers, microVMs, tmp dirs).",
       "Use allow-lists for tools and shell commands; default deny everything else.",
       "Escalate sensitive actions (refunds, deletes, prod deploys) via a request_human_approval tool.",
-      "Make every privileged action auditable — log inputs, outputs, and the human approver.",
+      "Make every privileged action auditable: log inputs, outputs, and the human approver.",
     ],
     naive: {
       title: "Naive Harness",
       code: `# Refund agent
 tools = [issue_refund]
-system_prompt = "Only refund up to $50."
+system_prompt = "Only refund up to $500."
 agent.run(ticket)
 # Agent hallucinates context
 # Issues a $500 refund to wrong customer`,
@@ -393,7 +393,7 @@ agent.run(ticket)
       title: "Engineered Harness",
       code: `# Refund tool with structural limits
 def issue_refund(amount, customer_id):
-    if amount > 50:
+    if amount > 500:
         token = create_approval_request(
           action="refund",
           amount=amount,
@@ -405,7 +405,7 @@ def issue_refund(amount, customer_id):
 
 # Loop suspends until approval webhook fires`,
       benefit:
-        "The harness pauses the agent loop and routes to a human via Slack for any refund over $50. The blast radius is bounded by code, not by hope.",
+        "The harness pauses the agent loop and routes to a human via Slack for any refund over $500. The blast radius is bounded by code, not by hope.",
     },
     sources: ["HumanLayer", "WalkingLabs", "Anthropic"],
   },
