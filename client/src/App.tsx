@@ -33,7 +33,14 @@ function App() {
                 <AtlasRoutes />
               </Suspense>
             </Route>
-            {/* The courses front door wears the Atlas header and footer. */}
+            {/* The courses front door and About wear the Atlas header and footer. */}
+            <Route path="/about">
+              <AtlasShell>
+                <Suspense fallback={null}>
+                  <AboutMe />
+                </Suspense>
+              </AtlasShell>
+            </Route>
             <Route path="/ai">
               <AtlasShell>
                 <Suspense fallback={null}>
@@ -45,7 +52,6 @@ function App() {
               <SiteShell>
                 <Suspense fallback={null}>
                 <Switch>
-                  <Route path="/about" component={AboutMe} />
                   <Route path="/digital-brain" component={DigitalBrain} />
                   <Route path="/design" component={DesignGuide} />
                   <Route path="/ai/*?" component={AiRoutes} />
