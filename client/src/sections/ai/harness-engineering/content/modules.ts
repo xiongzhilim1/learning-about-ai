@@ -1,5 +1,5 @@
 // =============================================================================
-// MODULES: Harness Engineering Mastery (Vol. 02)
+// MODULES: Harness Engineering (Vol. 02)
 //
 // Running case study: REFUNDCO
 //   A mid-sized payments company. The team is building an autonomous agent
@@ -1856,7 +1856,7 @@ export async function request_human_approval(args: {
         kind: "prose",
         heading: "The Argument You Cannot Win Without Numbers",
         body:
-          "RefundCo’s post-mortem channel is full of incidents and full of fixes. But every Friday someone asks the question: are we getting better? The senior engineer feels they are. The product manager isn’t sure. The CFO wants to know if the agent costs more than it saves. None of these people can win their argument, because the team has no measurement surface. They have logs, but logs are not evals. They have anecdotes, but anecdotes are not signal.\n\nThis is the moment harness engineering becomes empirical. Up to here we have been building structure: AGENTS.md, hooks, state files, evaluator agents, sandboxes. Structure earns its keep when you can demonstrate that it moves a number you care about. The most important field-level data point in this discipline is from Anthropic and from LangChain: harness changes alone, with the same model, can move benchmark scores by amounts larger than the gap between leaderboard models. If that’s true, and it is, then your harness is the thing that’s competing, not your model. You owe it the same instrumentation discipline you would give any production service.",
+          "RefundCo’s post-mortem channel is full of incidents and full of fixes. But every Friday someone asks the question: are we getting better? The senior engineer feels they are. The product manager isn’t sure. The CFO wants to know if the agent costs more than it saves. None of these people can win their argument, because the team has no measurement surface. They have logs, but logs are not evals. They have anecdotes, but anecdotes are not signal.\n\nThis is the moment harness engineering becomes empirical. Up to here we have been building structure: AGENTS.md, hooks, state files, evaluator agents, sandboxes. Structure earns its keep when you can demonstrate that it moves a number you care about. The most important field-level data point in this discipline is from Anthropic and from LangChain: harness changes alone, with the same model, can move benchmark scores by amounts larger than the gap between leaderboard models. The evidence for this (the two sources at the end of this module) is strong enough that your harness, not your model, is the thing that is really competing. You owe it the same instrumentation discipline you would give any production service.",
       },
       {
         kind: "callout",

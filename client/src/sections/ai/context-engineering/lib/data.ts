@@ -748,7 +748,7 @@ export interface CoursePage {
 export const coursePages: CoursePage[] = [
   { slug: "mental-model", title: "The Mental Model", note: "What context engineering is, the three layers of a context window, and the seven forces that constrain it.", mapParts: ["context-window", "inference"] },
   { slug: "approaches", title: "The Six Approaches", note: "Six ways to build the system that assembles what the model sees, and when each one works.", mapParts: ["context-window", "retrieval", "memory", "skills", "sub-agents"] },
-  { slug: "tenets", title: "The Twelve Tenets", note: "Working principles that hold across all six approaches, each shown naive beside engineered.", mapParts: ["context-window", "inference", "retrieval", "skills", "memory", "tool-results", "tools", "sub-agents"] },
+  { slug: "tenets", title: "The Twelve Tenets", note: "Twelve working principles, each backed by at least two independent sources and each shown as a naive version beside an engineered one.", mapParts: ["context-window", "inference", "retrieval", "skills", "memory", "tool-results", "tools", "sub-agents"] },
   { slug: "selector", title: "Approach Selector", note: "Six questions about your constraints, and the approach that fits them.", mapParts: [] },
   { slug: "visualizer", title: "Context Window Visualizer", note: "Plan a token budget across the three layers and see its cost and headroom.", mapParts: ["context-window", "inference"] },
   { slug: "recipes", title: "Recipes", note: "Code patterns for each tenet, with why each one works.", mapParts: [] },
