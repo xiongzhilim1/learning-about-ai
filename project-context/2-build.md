@@ -195,7 +195,7 @@ Fixes for D-1 to D-7 in `3-qa.md`, checked on the preview build (port 4188) and 
 
 ## Courses redesign (2026-12-26)
 
-Status of this section: pending. Built from `5-courses-review.md` and `6-courses-design.md` (both approved 2026-12-26), in the approved order 1, 5, 4, then 2 and 3. Branch `claude/project-thread-c5d0es`, not pushed. Commits: `75756df` (front door), `97c064d` (About), `2dfd9df` (no dead ends), `da0ab05` and `a587acd` (one layout, module pages, copy).
+Status of this section: pending. Built from `5-courses-review.md` and `6-courses-design.md` (both approved 2026-12-26), in the approved order 1, 5, 4, then 2 and 3. Branch `claude/project-thread-c5d0es`, not pushed. Commits: `75756df` (front door), `97c064d` (About), `2dfd9df` (no dead ends), `da0ab05`, `a587acd` and `6263a34` (one layout, module pages, copy).
 
 ### Design choices
 

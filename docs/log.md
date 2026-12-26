@@ -222,6 +222,6 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 
 ### 2026-12-26: Courses and About in the Atlas look
 
-- Built the approved courses design in order: `/ai` front door (`75756df`), About with words unchanged (`97c064d`), no dead ends with six redrawn figures and Simulator removed (`2dfd9df`), one course layout and module pages with their map place (`da0ab05`, `a587acd`).
+- Built the approved courses design in order: `/ai` front door (`75756df`), About with words unchanged (`97c064d`), no dead ends with six redrawn figures and Simulator removed (`2dfd9df`), one course layout and module pages with their map place (`da0ab05`, `a587acd`, `6263a34`).
 - Shared names (Techniques, Prompting levels, Harness levels), the review's clear-cut copy fixes, em dashes and ellipses removed from course text, and the approved 2026 banner with its sources.
 - Checked all 43 course routes plus About in Chrome at 1280 and 390. Not pushed. Placeholders and gaps in `project-context/2-build.md`.
