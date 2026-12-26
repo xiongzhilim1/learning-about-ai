@@ -13,11 +13,12 @@ export function Placeholder({ children }: { children: ReactNode }) {
   return <span className="border-b border-dotted border-muted-foreground text-muted-foreground">[{children}]</span>;
 }
 
-/** "Facts last checked [date to confirm]". The owner fills the date. */
-export function CheckedLine({ what = "Facts", note, className }: { what?: string; note?: string; className?: string }) {
+/** "Facts last checked <date>". Hidden until the owner supplies a date (2026-12-26). */
+export function CheckedLine({ what = "Facts", date, note, className }: { what?: string; date?: string; note?: string; className?: string }) {
+  if (!date) return null;
   return (
     <p className={cn("font-atlas-mono text-xs tracking-[0.04em] text-muted-foreground", className)}>
-      {what} last checked <Placeholder>date to confirm</Placeholder>
+      {what} last checked {date}
       {note && <> · {note}</>}
     </p>
   );

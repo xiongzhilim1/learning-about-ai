@@ -3,7 +3,7 @@ import { courseBanner, exercises, modules, tenets } from "@/sections/ai/prompt-e
 import { useTitle } from "@/lib/useTitle";
 import { union } from "../../courseMap";
 import { getSection } from "@/lib/siteConfig";
-import { Label, Placeholder } from "../../components/CourseKit";
+import { Label } from "../../components/CourseKit";
 import { Banner, Button, NumberedRows, OverviewHero, SectionHead } from "../../components/Overview";
 
 export default function Home() {
@@ -60,11 +60,7 @@ export default function Home() {
             sub: m.subtitle,
             href: `/modules/${m.id}`,
             parts: m.mapParts,
-            meta: (
-              <>
-                {m.targetLevel.replace("→", "to")} · <Placeholder>time to confirm</Placeholder>
-              </>
-            ),
+            meta: m.targetLevel.replace("→", "to"),
           }))}
         />
       </section>

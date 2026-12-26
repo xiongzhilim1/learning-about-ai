@@ -4,7 +4,7 @@
 import { useParams, Link } from "wouter";
 import { modules, tenets } from "@/sections/ai/prompt-engineering/lib/courseData";
 import { useTitle } from "@/lib/useTitle";
-import { CheckedLine, Label, Placeholder } from "../../components/CourseKit";
+import { CheckedLine, Label } from "../../components/CourseKit";
 import { MapRail, ModuleGrid, PrevNext, SectionList } from "../../components/ModuleRail";
 
 const sectionLabel: Record<string, string> = { text: "Lesson", example: "Example", tip: "Tip", "exercise-preview": "Exercise preview" };
@@ -36,8 +36,6 @@ export default function ModulePage() {
           <span>Module {mod.id} of {modules.length}</span>
           <span aria-hidden="true">·</span>
           <Link href="/levels" className="underline underline-offset-4 hover:text-foreground">Prompting level {mod.targetLevel.replace("→", "to")}</Link>
-          <span aria-hidden="true">·</span>
-          <span className="normal-case tracking-normal"><Placeholder>time to confirm</Placeholder></span>
         </p>
         <h1 className="text-[clamp(2.25rem,5vw,4rem)] leading-[1.05]">{mod.title}</h1>
         <p className="font-atlas-serif text-2xl italic text-secondary-foreground">{mod.subtitle}</p>

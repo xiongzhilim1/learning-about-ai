@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { useTitle } from "@/lib/useTitle";
-import { CheckedLine, Crumbs, Label, PartChips, Placeholder, abs } from "./components/CourseKit";
+import { CheckedLine, Crumbs, Label, PartChips, abs } from "./components/CourseKit";
 import { mapParts, mapPath, mapZones } from "./courseMap";
 import { courses } from "./courses";
 
@@ -37,7 +37,6 @@ export default function AiLanding() {
                   {c.counts.map((t) => (
                     <Label as="span" key={t}>{t}</Label>
                   ))}
-                  <Label as="span"><Placeholder>who it is for: owner to confirm</Placeholder></Label>
                 </p>
                 <CheckedLine />
                 <div className="pt-2">
