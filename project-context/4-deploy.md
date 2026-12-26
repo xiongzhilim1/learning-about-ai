@@ -90,3 +90,12 @@ The owner said yes to going live ("we can push it?", 2026-12-24, after seeing th
 Checked on the live site at 1280x900 and 390x844: `/`, `/atlas/ai`, `/atlas/ai/plates/memory-sleep`, `/ai/prompt-engineering` and `/about` all return 200, show their headings, have no console errors and no sideways scroll. Screenshots in `.verify/evidence/live/`.
 
 Rollback: `vercel rollback dpl_9hadhQriAVy6MXNRDmmqnuCFUTEU` (the June 2026 build), or Instant Rollback in the dashboard.
+
+## Courses release (2026-12-26)
+
+- Approved by the owner on 2026-12-26 ("ok go ahead"), after courses QA PASS+NOTES and the copy fixes in 226ad78.
+- `main` fast-forwarded to 226ad78 and pushed. Deployed with `vercel deploy --prod` from a clean `git archive main` export.
+- Live: dpl_54ZE7zdGXqpbyy4xHxrAYj9gU2d7, aliased to xiongzhilim.vercel.app.
+- A first deploy (dpl_7RcCHNQE1nujbKE9uRBns3Rsfix6) shipped the old content because the local `main` branch had not moved; only `origin/main` had. Lesson: update local `main` (or archive `origin/main`) before exporting.
+- Checked live at 1280x900 and 390x844: /, /atlas/ai, /ai, the three course overviews and PE module 4 load with 0 console errors and no sideways scroll; the banner shows; no placeholders; no About links; /about lands on /.
+- Rollback: `vercel rollback dpl_3oqqmhrB6v3H8Xmdr4pzDc7KxZ7R` (the 2026-12-25 Atlas release).
