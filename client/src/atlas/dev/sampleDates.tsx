@@ -18,10 +18,11 @@ const joined: Record<string, S> = {
   data: "s3", "pre-training": "s3", "post-training": "s3", permissions: "s3", "tool-results": "s3", evals: "s3",
   retrieval: "s4", "model-benchmarks": "s4", "task-evals": "s4",
   skills: "s3", "sub-agents": "s3", runtime: "s3",
+  choreography: "s4", heuristics: "s4", world: "s4", human: "s4",
 };
 const latest = (...ids: string[]) => ids.map((id) => joined[id]).sort().at(-1)!;
 // The real dates, squeezed onto the four sample dates, so a part with several versions keeps them in turn.
-const remap: Record<string, S> = { may: "s1", jun: "s2", jul: "s3", sep: "s3", nov: "s4" };
+const remap: Record<string, S> = { may: "s1", jun: "s2", jul: "s3", sep: "s3", nov: "s4", dec: "s4" };
 
 const parts: Part<string, S>[] = [
   ...ai.parts.flatMap((p): Part<string, S>[] => {
@@ -75,6 +76,7 @@ const sample: Volume = {
   path: "/atlas/sample-dates",
   notice: "Sample dates. Test data for checking the slider, not a real history.",
   snapshots, parts, links, plates, projects, practices,
+  verdicts: ai.verdicts.map((v) => ({ ...v, since: "s4" })),
 };
 
 export default function SampleDates() {

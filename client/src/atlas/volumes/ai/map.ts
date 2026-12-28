@@ -1,4 +1,4 @@
-import type { Part, PartLink, Zone } from "../../types";
+import type { Part, PartLink, Verdict, Zone } from "../../types";
 
 // Dates from the owner's notes: when a note was written or a course shipped, which may be after the idea was learned.
 export const snapshots = [
@@ -7,6 +7,8 @@ export const snapshots = [
   { id: "jul", date: "2026-07-16", title: "The agent stack, layer by layer" },
   { id: "sep", date: "2026-09-13", title: "Evals: rank, don't score" },
   { id: "nov", date: "2026-11-14", title: "The checker is not the builder" },
+  // The Bitter Lesson is Sutton's (2019). The 10x test, the enabling and compensating split and the shallow and deep RSI labels are the owner's.
+  { id: "dec", date: "2026-12-27", title: "The Bitter Lesson: build what lasts" },
 ] as const;
 export type AiSnapshotId = (typeof snapshots)[number]["id"];
 
@@ -14,6 +16,7 @@ export const zones: readonly Zone[] = [
   { id: "build", name: "Build time", note: "how a model is made" },
   { id: "run", name: "Run time", note: "how a model is used" },
   { id: "evals", name: "Evals", note: "how you know it works" },
+  { id: "outside", name: "Outside the model", note: "who it works for, and where it acts" },
 ];
 
 // `parent` and `order` say what belongs where. Nothing here is a position.
@@ -98,6 +101,42 @@ const records = [
     zone: "run",
     order: 2,
     since: "may",
+    until: "dec",
+  },
+  {
+    id: "harness",
+    name: "The harness",
+    what: "Everything wrapped around the model that turns it into an agent. Half of it lasts and half of it fades. Ask of each layer: if tomorrow's model is 10x smarter and 10x cheaper, does this gain value, or get in the way?",
+    considerations: [
+      "The same model behaves very differently in different harnesses",
+      "Most product value is built here",
+      "Put effort into tools, data and evals, not rigid steps",
+    ],
+    groups: [
+      {
+        label: "Enabling · what intelligence cannot supply",
+        tone: "lasts",
+        items: [
+          { name: "Perception", note: "context window, retrieval indexing, memory" },
+          { name: "Actuation", note: "tools, runtime" },
+          { name: "Feedback", note: "evals, verifiers, tool results" },
+          { name: "Authority", note: "permissions and audit" },
+        ],
+      },
+      {
+        label: "Compensating · doing cognition for the model",
+        tone: "fades",
+        items: [
+          { name: "Choreographed flows", note: "rigid DAGs, brittle routing trees" },
+          { name: "Hard-coded rules", note: "giant rule lists, hand-tuned weights" },
+          { name: "Workarounds", note: "over-engineered chunking" },
+        ],
+      },
+    ],
+    aside: "Inner loop, shallow RSI: the agent rewrites its own prompts, skills and memory, and its weights stay frozen. Outer loop, deep RSI: verified traces go back into post-training. The split, the 10x test and the two RSI labels are my own framing, after Sutton's Bitter Lesson (2019).",
+    zone: "run",
+    order: 2,
+    since: "dec",
   },
   {
     id: "loop",
@@ -196,6 +235,22 @@ const records = [
     parent: "context-window",
     order: 3,
     since: "may",
+    until: "dec",
+  },
+  {
+    id: "retrieval",
+    name: "Retrieval",
+    note: "chunking and indexing",
+    what: "Fetching relevant documents at the moment they are needed and placing them in context. Indexing makes pieces findable, and it lasts as models improve. Chunking tricks that work around weak reasoning or a small window fade.",
+    considerations: [
+      "Chunk size trades precision against context",
+      "Indexing choice: keywords, embeddings, or both",
+      "Citations build trust",
+    ],
+    zone: "run",
+    parent: "context-window",
+    order: 3,
+    since: "dec",
   },
   {
     id: "tool-results",
@@ -263,6 +318,21 @@ const records = [
     zone: "evals",
     order: 2,
     since: "nov",
+    until: "dec",
+  },
+  {
+    id: "evals",
+    name: "Evals",
+    note: "across every part",
+    what: "Only a verdict from an agent that did not write the work counts. Verifiers, tests and outcome checks are the feedback that tells the system whether an action worked, and they decide which changes to its skills it keeps.",
+    considerations: [
+      "Measure the task you care about, not a proxy",
+      "Run them on every change",
+      "The inner loop is only as good as its evals",
+    ],
+    zone: "evals",
+    order: 2,
+    since: "dec",
   },
   {
     id: "task-evals",
@@ -307,6 +377,62 @@ const records = [
     order: 3,
     since: "jul",
   },
+  {
+    id: "choreography",
+    name: "Choreographed flows",
+    note: "rigid DAGs, brittle routing trees",
+    what: "Fixed step-by-step flows and agent handoffs wired by hand. They prop up weak reasoning, and they get in the way once the model can plan for itself.",
+    considerations: [
+      "Ask what breaks when the model gets better",
+      "Keep fixed steps only for audit or safety, like a pilot's checklist",
+    ],
+    zone: "run",
+    parent: "harness",
+    order: 8,
+    since: "dec",
+  },
+  {
+    id: "heuristics",
+    name: "Hard-coded rules",
+    note: "giant rule lists, hand-tuned weights",
+    what: "Giant rule lists, hand-tuned scoring weights and micro-managed prompts. They do the thinking for the model, so they lose value as the model improves.",
+    considerations: ["Each rule is a guess about what the model cannot do", "Retire them when a better model arrives"],
+    zone: "run",
+    parent: "harness",
+    order: 9,
+    since: "dec",
+  },
+  {
+    id: "world",
+    name: "The real world",
+    note: "acts, answers back",
+    what: "Where the agent's actions land and where the feedback comes from: code that runs or fails, a customer who replies, a market that moves. How fast and how clearly it answers sets how much the human has to carry.",
+    considerations: ["Virtual, physical, and other people", "The slower the loop, the more the human carries"],
+    groups: [
+      {
+        label: "How fast the world answers",
+        tone: "outside",
+        items: [
+          { name: "Fast and verifiable", note: "Code, maths. A thin scaffold, run against ground truth." },
+          { name: "High stakes but testable", note: "Production, comms. Explore in a sandbox, with strong checks at the edge." },
+          { name: "Fuzzy and delayed", note: "Strategy, new markets. Breadth and stress tests, and human judgement closes the loop." },
+        ],
+      },
+    ],
+    zone: "outside",
+    order: 1,
+    since: "dec",
+  },
+  {
+    id: "human",
+    name: "The human",
+    note: "commands, judges",
+    what: "The person the agent works for. They give it commands, watch what it does, and judge whether what happened in the world was any good. Taste and judgement that leave no trace stay with them.",
+    considerations: ["Psychology, taste, under the table knowledge", "What leaves a trace can be learned, the rest stays here"],
+    zone: "outside",
+    order: 2,
+    since: "dec",
+  },
 ] as const satisfies readonly Part<string, AiSnapshotId>[];
 
 // Derived, so a parent, link or plate that names a missing part fails the build.
@@ -325,4 +451,18 @@ export const links: readonly PartLink<AiPartId, AiSnapshotId>[] = [
   { from: "tools", to: "runtime", kind: "exchanges", since: "jul" },
   { from: "model-benchmarks", to: "model", kind: "spans", since: "jun" },
   { from: "task-evals", to: "harness", kind: "spans", since: "jun" },
+  { from: "harness", to: "world", kind: "exchanges", label: "acts · feedback", since: "dec" },
+  { from: "human", to: "harness", kind: "exchanges", label: "commands · observes", since: "dec" },
+  { from: "human", to: "world", kind: "spans", label: "judges", since: "dec" },
+  { from: "evals", to: "skills", kind: "feeds", label: "inner loop · shallow RSI", since: "dec" },
+  { from: "task-evals", to: "post-training", kind: "feeds", label: "outer loop · deep RSI", since: "dec" },
+];
+
+// The 10x test, the owner's framing: if tomorrow's model is 10x smarter and 10x cheaper, does this part gain value or get in the way?
+// Parts left out can go either way. Parts outside the model are drawn blue without a verdict.
+export const verdicts: readonly Verdict<AiPartId, AiSnapshotId>[] = [
+  ...(["context-window", "memory", "tool-results", "tools", "runtime", "permissions", "evals", "task-evals"] as const).map((id) => ({ id, tone: "lasts" as const, since: "dec" as const })),
+  { id: "retrieval", tone: "both", split: ["indexing", "chunking"], since: "dec" },
+  { id: "choreography", tone: "fades", since: "dec" },
+  { id: "heuristics", tone: "fades", since: "dec" },
 ];

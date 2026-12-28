@@ -60,6 +60,9 @@
   --destructive: #E5826B;
   --good: #8FC79A;
   --bad: #E5826B;
+  /* The 10x test lens: yellow (primary) lasts, coral fades, blue sits outside the model. */
+  --fades: var(--bad);
+  --outside: #8DB3E2;
 }
 
 @theme inline {
@@ -68,6 +71,8 @@
   --font-atlas-serif: 'Fraunces', serif;
   --color-good: var(--good);
   --color-bad: var(--bad);
+  --color-fades: var(--fades);
+  --color-outside: var(--outside);
 }
 
 /* The page behind the Atlas is dark too, including overscroll and scrollbars. */

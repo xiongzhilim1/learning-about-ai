@@ -8,7 +8,7 @@ export type Dated<S extends string = string> = { since: S; until?: S };
 // No date or title means "the current map, history still to come".
 export type Snapshot<S extends string = string> = { id: S; date?: string; title?: string };
 
-export type ZoneId = "build" | "run" | "evals";
+export type ZoneId = "build" | "run" | "evals" | "outside";
 export type Zone = { id: ZoneId; name: string; note: string };
 
 // "ai/context-window": a plate can point into any volume.
@@ -23,6 +23,20 @@ export type Part<Id extends string = string, S extends string = string> = Dated<
   zone: ZoneId;
   parent?: Id;
   order: number;
+  /** Extra lists for the part panel, such as the two halves of the harness. */
+  groups?: readonly PartGroup[];
+  /** One closing line under the groups. */
+  aside?: string;
+};
+export type PartGroup = { label: string; tone?: Tone; items: readonly { name: string; note: string }[] };
+
+/** The 10x test: does a part gain value as models improve, lose it, or sit outside the model. */
+export type Tone = "lasts" | "fades" | "both" | "outside";
+export type Verdict<Id extends string = string, S extends string = string> = Dated<S> & {
+  id: Id;
+  tone: Exclude<Tone, "outside">;
+  /** For a part that splits, the half that lasts and the half that fades. */
+  split?: readonly [string, string];
 };
 
 export type LinkKind = "feeds" | "exchanges" | "spans";
@@ -30,6 +44,8 @@ export type PartLink<Id extends string = string, S extends string = string> = Da
   from: Id;
   to: Id;
   kind: LinkKind;
+  /** A word or two drawn beside the line, such as "inner loop". */
+  label?: string;
 };
 
 type PlateBase<S extends string> = Dated<S> & {
@@ -76,4 +92,6 @@ export type Volume = {
   plates: readonly Plate[];
   projects: readonly Entry[];
   practices: readonly Entry[];
+  /** The 10x test lens, dated like everything else. */
+  verdicts: readonly Verdict[];
 };

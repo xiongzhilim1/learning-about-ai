@@ -16,6 +16,7 @@ export function viewAt(volume: Volume, t: number) {
     plates: at(volume.plates),
     projects: at(volume.projects),
     practices: at(volume.practices),
+    tenx: at(volume.verdicts),
   };
 }
 export type View = ReturnType<typeof viewAt>;

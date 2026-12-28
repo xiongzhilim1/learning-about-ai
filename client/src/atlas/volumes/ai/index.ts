@@ -1,5 +1,5 @@
 import type { Volume } from "../../types";
-import { links, parts, snapshots, zones } from "./map";
+import { links, parts, snapshots, verdicts, zones } from "./map";
 import { plates } from "./plates";
 
 export const ai: Volume = {
@@ -17,4 +17,5 @@ export const ai: Volume = {
   // Both wait for real entries. Empty lists stay hidden on the page.
   projects: [],
   practices: [],
+  verdicts,
 };
