@@ -99,3 +99,11 @@ Rollback: `vercel rollback dpl_9hadhQriAVy6MXNRDmmqnuCFUTEU` (the June 2026 buil
 - A first deploy (dpl_7RcCHNQE1nujbKE9uRBns3Rsfix6) shipped the old content because the local `main` branch had not moved; only `origin/main` had. Lesson: update local `main` (or archive `origin/main`) before exporting.
 - Checked live at 1280x900 and 390x844: /, /atlas/ai, /ai, the three course overviews and PE module 4 load with 0 console errors and no sideways scroll; the banner shows; no placeholders; no About links; /about lands on /.
 - Rollback: `vercel rollback dpl_3oqqmhrB6v3H8Xmdr4pzDc7KxZ7R` (the 2026-12-25 Atlas release).
+
+## Bitter Lesson layer release (2026-12-28)
+
+- Approved by the owner on 2026-12-28 ("ok go", to QA and release if it passes). QA PASS+NOTES at a313880, five Low drawing defects left for the next pass.
+- `main` fast-forwarded to 60ebce3 (local main moved too) and deployed with `vercel deploy --prod` from `git archive main`.
+- Live: dpl_F22LvuDpVnbxBnJDyEJP76c13o1r on xiongzhilim.vercel.app.
+- Checked live at 1280x900 and 390x844: /, /atlas/ai at Dec and Nov, the players view, plate IX (/atlas/ai/plates/absorb-trace), plate memory-sleep and a course page, 0 console errors, no sideways scroll.
+- Rollback: `vercel rollback dpl_54ZE7zdGXqpbyy4xHxrAYj9gU2d7` (the 2026-12-26 courses release).

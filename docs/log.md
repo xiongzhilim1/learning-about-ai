@@ -235,3 +235,7 @@ Courses and About redesign built, About hidden, placeholders hidden, QA PASS+NOT
 - Built the owner-approved design round: a Dec 2026 snapshot with an Outside the model band (The real world, The human), Choreographed flows and Hard-coded rules as parts, the harness, retrieval and evals reworded, five labelled links including the two RSI loops, and a 10x test lens. Links between zones two apart no longer stack up the left margin.
 - Added the hand-drawn players view as a third view, fixed at Dec 2026, and plate IX, AI can absorb what leaves a trace ≈ A web of investors, with a new shape close to VIII.
 - Checked in Chrome at 1280 and 390, every snapshot, 0 console errors. Sheets in `.verify/evidence/bitter-lesson-build/`. Commits `9e86b3a` to `750f19e`, not pushed, not deployed. `2-build.md` section pending.
+
+## 2026-12-28: Bitter Lesson layer release
+
+Dec 2026 snapshot, 10x lens, Outside the model band, players view and plate IX built, QA PASS+NOTES, released (dpl_F22LvuDpVnbxBnJDyEJP76c13o1r). Rollback: dpl_54ZE7zdGXqpbyy4xHxrAYj9gU2d7. Next pass: QA D1 to D5 (line crowding, tiny phone plate labels, players labels).
