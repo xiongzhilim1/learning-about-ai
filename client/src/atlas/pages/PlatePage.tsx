@@ -5,7 +5,7 @@ import MiniMachine from "../components/MiniMachine";
 import Notice from "../components/Notice";
 import ShapeGlyph from "../components/ShapeGlyph";
 import { dateLabel, partName, viewAt } from "../history";
-import { shapes } from "../shapes";
+import { near, shapes } from "../shapes";
 import type { DrawnPlate, Volume } from "../types";
 import { useMapUrl } from "../useMapUrl";
 import { volumes } from "../volumes";
@@ -38,6 +38,13 @@ export default function PlatePage({ volume, id }: { volume: Volume; id: string }
     v.view.plates
       .filter(isDrawn)
       .filter((p) => plate.shape && p.shape === plate.shape && p.id !== plate.id)
+      .map((p) => ({ plate: p, href: v.plateHref(p.id) })),
+  );
+  const close = near.flatMap(([a, b]) => (plate.shape === a ? [b] : plate.shape === b ? [a] : []));
+  const nearShape = library.flatMap((v) =>
+    v.view.plates
+      .filter(isDrawn)
+      .filter((p) => p.shape && close.includes(p.shape))
       .map((p) => ({ plate: p, href: v.plateHref(p.id) })),
   );
   const parts = plate.parts.map((ref) => {
@@ -107,6 +114,12 @@ export default function PlatePage({ volume, id }: { volume: Volume; id: string }
               {sameShape.map(({ plate: p, href }) => (
                 <Link key={href} href={href} className={link}>
                   <span>{p.numeral} · {p.title} <span className="text-primary">≈ {p.twin}</span></span>
+                </Link>
+              ))}
+              {nearShape.length > 0 && <Label as="h3">Close to</Label>}
+              {nearShape.map(({ plate: p, href }) => (
+                <Link key={href} href={href} className={link}>
+                  <span>{p.numeral} · {p.title} <span className="text-primary">≈ {p.twin}</span> <span className="text-muted-foreground">· {shapes[p.shape!]}</span></span>
                 </Link>
               ))}
             </section>

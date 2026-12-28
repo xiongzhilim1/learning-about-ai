@@ -72,6 +72,23 @@ const glyphs: Record<ShapeId, ReactNode> = {
       <path className="stroke-primary" strokeDasharray="3 4" d="M78 48H164" />
     </>
   ),
+  // Marks on the left reach the record on the right. The open mark leaves no trace, so nothing reaches it.
+  trace: (
+    <>
+      <g className="fill-foreground">
+        <circle cx="16" cy="30" r="5" />
+        <circle cx="38" cy="38" r="5" />
+        <circle cx="58" cy="50" r="5" />
+      </g>
+      <circle className="stroke-foreground" cx="80" cy="66" r="5" strokeDasharray="2 3" />
+      <g className="stroke-foreground">
+        <path d="M168 20h64v56h-64z" />
+        <path d="M178 34H222M178 46H222M178 58H206" />
+      </g>
+      <circle className="stroke-foreground" cx="222" cy="66" r="5" strokeDasharray="2 3" />
+      <path className="stroke-primary" strokeDasharray="3 4" d="M63 50H168M43 38H168" />
+    </>
+  ),
 };
 
 export default function ShapeGlyph({ shape }: { shape: ShapeId }) {

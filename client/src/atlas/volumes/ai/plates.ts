@@ -4,6 +4,7 @@ import type { AiSnapshotId } from "./map";
 // Grounded in the owner's notes (2026-12-20 proposals, approved 2026-12-23).
 // Provenance, kept here rather than on the page: the pairing is in the notes for II, V, VI;
 // the ideas are in the notes and the pairing is Claude's for I, III, IV, VII, VIII.
+// IX (2026-12-28): the pairing and the free-rider line are the owner's, from the Bitter Lesson notes; row wording is Claude's.
 // Row wording is Claude's in every plate. Ideas marked "draft" below have nothing behind them in the notes.
 export const plates: readonly Plate<AiSnapshotId>[] = [
   {
@@ -173,6 +174,27 @@ export const plates: readonly Plate<AiSnapshotId>[] = [
     parts: ["ai/model-benchmarks"],
     shape: "measure-not-thing",
     since: "sep",
+  },
+  {
+    id: "absorb-trace",
+    status: "drawn",
+    numeral: "IX",
+    fields: "AI · ORGANISATIONS",
+    title: "AI can absorb what leaves a trace",
+    twin: "A web of investors",
+    teaser: "On paper, many backers look like a safety net. The paper does not say who will act.",
+    caption: "Taste and judgement can be absorbed when they show up in what people say and do. A cap table is that kind of record: it shows who invested, not who will act.",
+    leftLabel: "WHAT AI LEARNS FROM",
+    rightLabel: "THE CAP TABLE",
+    rows: [
+      { key: "a", a: "What people write and say", aNote: "Docs, code, chats, reviews", b: "Who invested", bNote: "Names and amounts, on paper" },
+      { key: "b", a: "Taste that shows in choices", aNote: "Absorbed from what people do", b: "A web of backers", bNote: "Looks strong, like a safety net" },
+      { key: "c", a: "What leaves no trace", aNote: "Not absorbed, it stays with people", b: "What the paper doesn't show", bNote: "Who will act when trouble comes" },
+    ],
+    lesson: "The paper shows the web, not who will act. If it's everyone's problem, it's no one's problem: that is the free-rider problem, and it is well known. The human part is noticing you are in one.",
+    parts: ["ai/human", "ai/data", "ai/post-training"],
+    shape: "trace",
+    since: "dec",
   },
 
   // Suggested twins, not drawn yet. The first four come from the notes.
