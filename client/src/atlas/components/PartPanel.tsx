@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { dateLabel, linkGlyph, linkId, partName, platesFor, viewAt, type View } from "../history";
 import type { Volume } from "../types";
 import Label from "./Label";
+import { tones } from "./Machine";
 
 type Props = {
   volume: Volume;
@@ -78,7 +79,7 @@ export default function PartPanel({ volume, t, view, id, plateHref, onSelect, on
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4">
-          <Label className="text-primary">{volume.zones.find((z) => z.id === part.zone)!.name}</Label>
+          <Label className={part.zone === "outside" ? "text-outside" : "text-primary"}>{volume.zones.find((z) => z.id === part.zone)!.name}</Label>
           <button type="button" onClick={onClose} className="-my-2 min-h-11 px-2 font-atlas-mono text-xs uppercase tracking-[0.08em] text-muted-foreground hover:text-foreground">
             Close
           </button>
@@ -96,6 +97,20 @@ export default function PartPanel({ volume, t, view, id, plateHref, onSelect, on
           </p>
         )}
       </div>
+
+      {part.groups?.map((g) => (
+        <div key={g.label} className={cn("flex flex-col gap-2 border-l pl-3", g.tone ? tones[g.tone].border : "border-border")}>
+          <Label as="h3" className={g.tone && tones[g.tone].text}>{g.label}</Label>
+          <ul className="flex flex-col gap-1.5 text-[15px] text-secondary-foreground">
+            {g.items.map((i) => (
+              <li key={i.name}>
+                <span className="text-foreground">{i.name}:</span> {i.note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {part.aside && <p className="text-[15px] text-secondary-foreground">{part.aside}</p>}
 
       <div className="flex flex-col gap-2">
         <Label as="h3">Considerations</Label>
@@ -134,6 +149,7 @@ export default function PartPanel({ volume, t, view, id, plateHref, onSelect, on
                 <li key={linkId(l)}>
                   <button type="button" onClick={() => onSelect(other)} className="min-h-11 text-left text-[15px] text-secondary-foreground hover:text-primary">
                     {partName(volume, view, l.from)} <span className="font-atlas-mono text-primary">{linkGlyph[l.kind]}</span> {partName(volume, view, l.to)}
+                    {l.label && <span className="font-atlas-mono text-xs text-muted-foreground"> · {l.label}</span>}
                   </button>
                 </li>
               );

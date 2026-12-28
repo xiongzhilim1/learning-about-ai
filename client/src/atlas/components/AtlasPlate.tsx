@@ -4,7 +4,7 @@ import { layoutPlate, type Band, type Figure } from "../plateLayout";
 import type { Part, PartLink, Volume } from "../types";
 import type { Lens } from "../useMapUrl";
 import Label from "./Label";
-import { tally } from "./Machine";
+import { tally, tones, Verdict } from "./Machine";
 import Strata from "./Strata";
 
 type Props = {
@@ -22,30 +22,58 @@ const captions: Record<Lens, string> = {
   plates: "Yellow figures carry a drawn plate, and the key names each twin.",
   projects: "Yellow figures are used by at least one project.",
   practices: "Yellow figures appear in at least one use of AI in the software life cycle.",
+  tenx: "Yellow gains value as models improve, coral loses it, blue sits outside the model. Unmarked parts can go either way. The 10x test is my own framing, after Sutton's Bitter Lesson (2019).",
 };
 
-/** One link on the plate. Rules depend only on where the two figures sit. */
-function route(a: Figure, b: Figure, bandA: number, bandB: number, bands: Band[], shift: number): string {
+type Route = { d: string; label: { x: number; y: number; anchor: "start" | "middle" | "end" } };
+
+/** Where on a figure's ring a vertical line at `x` meets it, on the side facing `down` or up. */
+const ringY = (f: Figure, x: number, down: boolean) => f.y + (down ? 1 : -1) * Math.sqrt(Math.max(0, f.r * f.r - (x - f.x) ** 2));
+
+/** One link on the plate. Rules depend only on where the figures sit. */
+function route(a: Figure, b: Figure, bandA: number, bandB: number, bands: Band[], shift: number, figures: Figure[], lanes: { left: number; right: number; n: number }, width: number): Route {
   const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
   const [ux, uy] = [(b.x - a.x) / d, (b.y - a.y) / d];
   if (bandA === bandB) {
     // Moved sideways when another line already leaves one of these figures in the same direction.
     a = { ...a, x: a.x - uy * shift, y: a.y + ux * shift };
     b = { ...b, x: b.x - uy * shift, y: b.y + ux * shift };
+    const label = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 7, anchor: "middle" as const };
     // One inside the other: run from the inner figure to the nearest point of the outer ring.
-    if (d + a.r <= b.r) return `M${a.x - a.r * ux} ${a.y - a.r * uy}L${b.x - b.r * ux} ${b.y - b.r * uy}`;
-    if (d + b.r <= a.r) return `M${a.x + a.r * ux} ${a.y + a.r * uy}L${b.x + b.r * ux} ${b.y + b.r * uy}`;
-    return `M${a.x + a.r * ux} ${a.y + a.r * uy}L${b.x - b.r * ux} ${b.y - b.r * uy}`;
+    if (d + a.r <= b.r) return { d: `M${a.x - a.r * ux} ${a.y - a.r * uy}L${b.x - b.r * ux} ${b.y - b.r * uy}`, label };
+    if (d + b.r <= a.r) return { d: `M${a.x + a.r * ux} ${a.y + a.r * uy}L${b.x + b.r * ux} ${b.y + b.r * uy}`, label };
+    return { d: `M${a.x + a.r * ux} ${a.y + a.r * uy}L${b.x - b.r * ux} ${b.y - b.r * uy}`, label };
   }
   const down = bandB > bandA;
   if (Math.abs(bandA - bandB) === 1) {
     // Neighbouring zones: turn on the line between them.
     const y = down ? bands[bandA].bottom : bands[bandB].bottom;
-    return `M${a.x} ${a.y + (down ? a.r : -a.r)}V${y}H${b.x}V${b.y + (down ? -b.r : b.r)}`;
+    return {
+      d: `M${a.x} ${a.y + (down ? a.r : -a.r)}V${y}H${b.x}V${b.y + (down ? -b.r : b.r)}`,
+      label: { x: b.x + 8, y: y + (down ? -6 : 13), anchor: "start" },
+    };
   }
-  // Zones apart: round the left margin and come in from the near side.
-  const near = down ? b.y - b.r - 14 : b.y + b.r + 14;
-  return `M${a.x - a.r} ${a.y}H8V${near}H${b.x}V${b.y + (down ? -b.r : b.r)}`;
+  // Zones apart. Labels sit just above the lower zone's top line.
+  const lower = bands[Math.max(bandA, bandB)];
+  const between = figures.filter((f) => f.depth === 0 && f.y > bands[Math.min(bandA, bandB)].bottom && f.y < lower.top);
+  // One figure under the other's ring: drop straight down, if nothing in the zones between sits in the way.
+  const x = a.cell && Math.abs(b.x - a.x) < a.r - 10 ? b.x : b.cell && Math.abs(a.x - b.x) < b.r - 10 ? a.x : null;
+  if (x !== null && between.every((f) => Math.abs(f.x - x) > f.r + 10)) {
+    return { d: `M${x} ${ringY(a, x, down)}V${ringY(b, x, !down)}`, label: { x: x - 8, y: lower.top - 8, anchor: "end" } };
+  }
+  // Otherwise round the margin on the source's side, outside every figure the line passes, and come in from the near side.
+  const passed = figures.filter((f) => f.depth === 0 && f.y > bands[Math.min(bandA, bandB)].top && f.y < lower.bottom);
+  const left = a.x < width / 2;
+  const mx = left
+    ? Math.max(8, Math.min(...passed.map((f) => f.x - f.r)) - 14 - 8 * lanes.left++)
+    : Math.min(width - 8, Math.max(...passed.map((f) => f.x + f.r)) + 14 + 8 * lanes.right++);
+  // Each margin line turns in a little further from the target, so two never share a run.
+  const gap = 14 + 6 * lanes.n++;
+  const near = down ? b.y - b.r - gap : b.y + b.r + gap;
+  return {
+    d: `M${a.x + (left ? -a.r : a.r)} ${a.y}H${mx}V${near}H${b.x}V${b.y + (down ? -b.r : b.r)}`,
+    label: { x: mx + (left ? 6 : -6), y: lower.top - 8, anchor: left ? "start" : "end" },
+  };
 }
 
 /** The whole machine as one numbered atlas plate, drawn from the data. */
@@ -61,9 +89,12 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
   const isNew = (id: string) => changes.added.some((c) => c.kind === "parts" && c.id === id);
   const isChanged = (id: string) => changes.changed.some((c) => c.kind === "parts" && c.id === id);
   const fresh = new Set([...changes.added, ...changes.changed].filter((c) => c.kind === "links").map((c) => c.id));
+  // A lit line is yellow, or blue when it reaches outside the model.
   const marks = (l: PartLink) => {
     const lit = l.from === selected || l.to === selected || fresh.has(linkId(l));
-    return { lit, arrow: `url(#plate-arrow-${lit ? "lit" : "line"})` };
+    const out = part(l.from).zone === "outside" || part(l.to).zone === "outside";
+    const tone: "line" | "lit" | "outside" = !lit ? "line" : out ? "outside" : "lit";
+    return { tone, arrow: `url(#plate-arrow-${tone})` } as const;
   };
 
   // Straight lines that would lie on top of each other at a shared figure are drawn side by side.
@@ -83,6 +114,20 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
     }),
   );
 
+  const lanes = { left: 0, right: 0, n: 0 };
+  const routes = new Map(
+    view.links.flatMap((l) => {
+      const a = at.get(l.from);
+      const b = at.get(l.to);
+      if (!a || !b) return [];
+      return [[linkId(l), route(a, b, band(l.from), band(l.to), plate.bands, shifts.get(linkId(l))!, plate.figures, lanes, plate.width)] as const];
+    }),
+  );
+  const lineClass = { line: "stroke-muted-foreground", lit: "stroke-primary", outside: "stroke-outside" } as const;
+  const labelClass = { line: "fill-muted-foreground", lit: "fill-primary", outside: "fill-outside" } as const;
+  // A halo in the ground colour, so a label stays readable where a line runs under it.
+  const halo = "stroke-background [paint-order:stroke] [stroke-width:4px]";
+
   const key = volume.zones.map((z) => ({ z, figures: plate.figures.filter((f) => part(f.id).zone === z.id) }));
 
   return (
@@ -96,11 +141,11 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
         <nav aria-label="Key to the figures" className="order-2 flex flex-col gap-3 lg:order-none">
           {key.map(({ z, figures }) => (
             <div key={z.id} className="flex flex-col gap-0.5">
-              <Label as="h2">{z.name}</Label>
+              <Label as="h2" className={cn(z.id === "outside" && "text-outside")}>{z.name}</Label>
               <ol>
                 {figures.map((f) => {
                   const p = part(f.id);
-                  const { lit, twin, more, text } = tally(volume, view, lens, p);
+                  const { lit, twin, more, text, tone, split } = tally(volume, view, lens, p);
                   const mark = isNew(p.id) ? "New" : isChanged(p.id) ? "Changed" : null;
                   return (
                     <li key={f.id}>
@@ -116,11 +161,13 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
                           selected === f.id && "bg-card",
                         )}
                       >
-                        <span className={cn("font-atlas-serif text-sm italic", lit ? "text-primary" : "text-muted-foreground")}>{f.n}</span>
+                        <span className={cn("font-atlas-serif text-sm italic", tone ? tones[tone].text : "text-muted-foreground")}>{f.n}</span>
                         <span>
                           {p.name}
                           {twin && <span className="font-atlas-serif italic text-primary"> ≈ {twin}{more > 0 && `, +${more}`}</span>}
-                          {!twin && lens !== "plates" && lit && <span className="font-atlas-mono text-xs text-primary"> · {text}</span>}
+                          {!twin && lens !== "plates" && lit && tone && (
+                            <span className={cn("font-atlas-mono text-xs", tones[tone].text)}> · <Verdict text={text} split={split} /></span>
+                          )}
                           {!here.has(f.id) && <span className="font-atlas-mono text-xs"> · not yet</span>}
                           {mark && " "}
                           {mark && <span className="ml-2 bg-primary px-1 font-atlas-mono text-[11px] text-primary-foreground">{mark}</span>}
@@ -136,42 +183,54 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
 
         {/* The drawing repeats the key, which is the way in by keyboard and screen reader. */}
         <svg viewBox={`0 0 ${plate.width} ${plate.height}`} aria-hidden="true" className="order-1 h-auto w-full self-start lg:order-none">
-          {["line", "lit"].map((id) => (
+          {(["line", "lit", "outside"] as const).map((id) => (
             <marker key={id} id={`plate-arrow-${id}`} viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-              <path d="M1 1L8 4L1 7" fill="none" className={id === "lit" ? "stroke-primary" : "stroke-muted-foreground"} />
+              <path d="M1 1L8 4L1 7" fill="none" className={lineClass[id]} />
             </marker>
           ))}
           {plate.bands.map((b, i) => (
             <g key={b.id}>
-              {i > 0 && <path d={`M0 ${b.top}H${plate.width}`} strokeDasharray="2 6" className="stroke-border" />}
-              <text x={plate.width - 4} y={b.top + 20} textAnchor="end" className="fill-muted-foreground font-atlas-mono text-[11px] uppercase tracking-[0.08em]">
-                {b.name}
-              </text>
+              {b.id === "outside" && <rect x={0} y={b.top} width={plate.width} height={b.bottom - b.top} className="fill-outside/5" />}
+              {i > 0 && <path d={`M0 ${b.top}H${plate.width}`} strokeDasharray="2 6" className={b.id === "outside" ? "stroke-outside/70" : "stroke-border"} />}
             </g>
           ))}
           {view.links.map((l) => {
-            const a = at.get(l.from);
-            const b = at.get(l.to);
-            if (!a || !b) return null;
-            const { lit, arrow } = marks(l);
+            const r = routes.get(linkId(l));
+            if (!r) return null;
+            const { tone, arrow } = marks(l);
             return (
               <path
                 key={linkId(l)}
-                d={route(a, b, band(l.from), band(l.to), plate.bands, shifts.get(linkId(l))!)}
+                d={r.d}
                 fill="none"
+                strokeWidth={l.label && tone !== "line" ? 1.5 : 1}
                 strokeDasharray={l.kind === "spans" ? "3 4" : undefined}
                 markerEnd={arrow}
                 markerStart={l.kind === "exchanges" ? arrow : undefined}
-                className={lit ? "stroke-primary" : "stroke-muted-foreground"}
+                className={lineClass[tone]}
               />
+            );
+          })}
+          {plate.bands.map((b) => (
+            <text key={b.id} x={plate.width - 4} y={b.top + 20} textAnchor="end" className={cn("font-atlas-mono text-[11px] uppercase tracking-[0.08em]", halo, b.id === "outside" ? "fill-outside" : "fill-muted-foreground")}>
+              {b.name}
+            </text>
+          ))}
+          {view.links.map((l) => {
+            const r = routes.get(linkId(l));
+            if (!r || !l.label) return null;
+            return (
+              <text key={linkId(l)} x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} className={cn("font-atlas-mono text-[11px]", halo, labelClass[marks(l).tone])}>
+                {l.label}
+              </text>
             );
           })}
           {plate.figures.map((f) => {
             const p = part(f.id);
             const present = here.has(f.id);
-            const { lit } = tally(volume, view, lens, p);
+            const { tone: verdict } = tally(volume, view, lens, p);
             const open = selected === f.id;
-            const tone = !present ? "stroke-muted-foreground" : lit ? "stroke-primary" : "stroke-foreground";
+            const tone = !present ? "stroke-muted-foreground" : verdict ? tones[verdict].stroke : "stroke-foreground";
             const nx = f.x + (f.r + 3) * Math.SQRT1_2;
             const ny = f.y - (f.r + 3) * Math.SQRT1_2;
             return (
@@ -186,9 +245,11 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
                   className={cn(tone, f.cell ? "fill-transparent" : open ? "fill-card" : "fill-background")}
                 />
                 {f.cell && <circle cx={f.x} cy={f.y} r={f.r - 7} fill="none" strokeWidth={0.75} strokeDasharray="1 4" className={tone} />}
-                {!f.cell && present && lit && <circle cx={f.x} cy={f.y} r={3.5} className="fill-primary" />}
+                {/* A part that splits: a coral half over the yellow ring, and no dot. */}
+                {verdict === "both" && <path d={`M${f.x} ${f.y + f.r}A${f.r} ${f.r} 0 0 1 ${f.x} ${f.y - f.r}`} fill="none" strokeWidth={open ? 2.5 : 1.5} className="stroke-fades" />}
+                {!f.cell && present && verdict && verdict !== "both" && <circle cx={f.x} cy={f.y} r={3.5} className={tones[verdict].fill} />}
                 {isNew(f.id) && <circle cx={f.x} cy={f.y} r={f.r + 5} fill="none" strokeDasharray="2 3" className="stroke-primary" />}
-                <text x={nx} y={ny} className={cn("font-atlas-serif text-[16px] italic", lit ? "fill-primary" : present ? "fill-secondary-foreground" : "fill-muted-foreground")}>
+                <text x={nx} y={ny} className={cn("font-atlas-serif text-[16px] italic", verdict ? tones[verdict].fill : present ? "fill-secondary-foreground" : "fill-muted-foreground")}>
                   {f.n}
                 </text>
               </g>

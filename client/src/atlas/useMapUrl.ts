@@ -1,7 +1,7 @@
 import { useLocation, useSearch } from "wouter";
 import type { Volume } from "./types";
 
-const lenses = ["plates", "projects", "practices"] as const;
+const lenses = ["plates", "projects", "practices", "tenx"] as const;
 export type Lens = (typeof lenses)[number];
 type State = { at: string | null; lens: string | null; part: string | null; view: string | null };
 
@@ -26,8 +26,8 @@ export function useMapUrl(volume: Volume) {
     t,
     lens: lenses.find((l) => l === state.lens) ?? "plates",
     part: volume.parts.some((p) => p.id === state.part) ? state.part : null,
-    /** "plate" or "flat" when the link names one, otherwise null and the page picks by screen width. */
-    view: state.view === "plate" || state.view === "flat" ? state.view : null,
+    /** "plate", "flat" or "players" when the link names one, otherwise null and the page picks by screen width. */
+    view: state.view === "plate" || state.view === "flat" || state.view === "players" ? state.view : null,
     /** A link to this volume's map at the current date. */
     mapHref: (part?: string) => volume.path + query({ at, part }),
     plateHref: (id: string) => `${volume.path}/plates/${id}${query({ at })}`,

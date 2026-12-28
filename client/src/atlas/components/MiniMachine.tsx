@@ -29,8 +29,8 @@ export default function MiniMachine({ volume, view, lit }: { volume: Volume; vie
   return (
     <span aria-hidden="true" className="flex w-full flex-col gap-3">
       {volume.zones.map((z) => (
-        <span key={z.id} className="flex flex-col gap-1.5 border border-dashed border-border p-2">
-          <Label as="span" className="text-[10px]">{z.name}</Label>
+        <span key={z.id} className={cn("flex flex-col gap-1.5 border border-dashed p-2", z.id === "outside" ? "border-outside/70" : "border-border")}>
+          <Label as="span" className={cn("text-[10px]", z.id === "outside" && "text-outside")}>{z.name}</Label>
           <span className="flex flex-wrap gap-1.5">{parts.filter((p) => p.zone === z.id && isRoot(p)).map(render)}</span>
         </span>
       ))}
