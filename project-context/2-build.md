@@ -245,3 +245,57 @@ Added: `docs/research/prompting-goals-vs-steps-2026.md` (the banner's sources, c
 - The em dash pass was mechanical, then sampled and fixed by hand; an editor's read of all course text is still worth doing.
 - Contrast of the small mono labels on the grid background was not measured. Checked only in Chrome, at 1280 and 390.
 - The JS bundle is still one chunk over 500 kB (Vite warning, unchanged in kind).
+
+## Bitter Lesson layer (2026-12-28)
+
+Status of this section: pending. Built from the owner-approved design round in `.verify/evidence/bitter-lesson-mock/` (design note, sheet and the owner's version 2 map) with the owner's decisions of 2026-12-28. Branch `claude/project-thread-c5d0es`, not pushed, not deployed. Commits: `9e86b3a` (data), `c195337` (map drawing and link routing), `5a3ae74` (10x lens button and players view), `750f19e` (plate IX).
+
+### Design choices
+
+- **Box map stays the main view**, with a Dec 2026 snapshot, "The Bitter Lesson: build what lasts" (dated 2026-12-27, the v2 fact check). A new zone, **Outside the model**, holds The real world and The human. The band has a faint blue tint and a blue label on the plate, the flat map and the small map on plate pages.
+- **10x test lens**, a fourth lens beside Plates, Projects and AI in the SDLC. The verdicts are their own dated records (`verdicts` in `map.ts`), not fields on parts, so turning the lens on does not mark eight parts as Changed. Yellow is enabling, coral is compensating, blue is outside the model, and unmarked present parts say "either way". Retrieval is split: a yellow and coral ring, and "indexing · chunking" in two colours. Before Dec the lens says "The 10x test joins the map in Dec 2026."
+- **Colours from tokens.** `--fades` (reuses `--bad`) and `--outside` (#8DB3E2) in `design/tokens.css`, exposed as `text-fades`, `stroke-outside` and so on. No hex values in components.
+- **Links can carry a label.** The five new links draw their words on the plate (acts · feedback, commands · observes, judges, inner loop · shallow RSI, outer loop · deep RSI) with a halo in the ground colour, and the part panel lists them after the link. A lit link that reaches outside the model is blue; the RSI loops are yellow.
+- **Routing fix in `AtlasPlate.tsx` `route()`.** For zones two or more apart: if one figure sits under the other's ring and nothing in the zones between is in the way, the line drops straight between the two rings (harness to the real world, the human to the harness). Otherwise it rounds the margin on the source's side, just outside every figure it passes, each margin line in its own lane and turning in at its own distance from the target. Benchmarks to the model still goes left; task evals to post-training goes right. Band labels are drawn after the lines with a halo.
+- **Part panels gain groups and an aside.** The real world lists the three feedback regimes. The harness lists the enabling half (what intelligence cannot supply) and the compensating half (doing cognition for the model), then the inner and outer loop line. Simpler than the mock's three glyphs for the regimes, which were left out.
+- **Players view**, a third view button ("Players") beside Atlas plate and Flat map, hidden lenses while it is open. A hand-drawn figure: SVG line work drawn twice through two `feTurbulence` displacement filters, like a pen going over a line again, with the words kept sharp. Two compositions, wide and tall, so it reads at 390px. Fixed at Dec 2026 with no time slider; three buttons under it open The harness, The real world and The human on the map. No motion, so nothing to switch off for reduced motion.
+- **Coral parts are real parts**: Choreographed flows and Hard-coded rules sit in the harness ring (figures 17 and 18). Runtime is now 19 and the evals 20 to 22, as the design note said.
+- **Plate IX, "AI can absorb what leaves a trace ≈ A web of investors"**, AI · ORGANISATIONS, dated Dec 2026, linked to The human, Data and Post-training. Row c is only about what the record leaves out ("What the paper doesn't show / Who will act when trouble comes"); "If it's everyone's problem, it's no one's problem", the free-rider problem, is in the lesson line. No grandmother option.
+- **New shape** "Only what leaves a trace can be learned" (`trace` in `shapes.ts`, glyph in `ShapeGlyph.tsx`: marks that reach a record, and one open mark that does not). Closeness is a small list in `shapes.ts` (`near`), and plate pages show it both ways under "Close to", so IX points to VIII and VIII to IX.
+- **Credit.** The Bitter Lesson is credited to Sutton (2019) only. The enabling and compensating split, the 10x test and the shallow and deep RSI labels are called "my own framing" where they appear: the 10x lens caption on the plate and the flat map, the harness panel and the players caption. First person is a guess at the site's voice; the owner may prefer his name.
+
+### Files
+
+New: `client/src/atlas/components/Players.tsx`.
+Changed: `client/src/atlas/types.ts`, `history.ts`, `useMapUrl.ts`, `shapes.ts`, `volumes/ai/map.ts`, `volumes/ai/index.ts`, `volumes/ai/plates.ts`, `dev/sampleDates.tsx`, `components/AtlasPlate.tsx`, `components/Machine.tsx`, `components/MiniMachine.tsx`, `components/PartPanel.tsx`, `components/ShapeGlyph.tsx`, `pages/MapPage.tsx`, `pages/PlatePage.tsx`, `client/src/design/tokens.css`.
+
+### Where each criterion is met
+
+| Criterion | Where |
+|---|---|
+| Owner decision 1: box map with the Dec snapshot, band, lens, loops, rewordings, panels, routing fix | `map.ts` (`dec`, `outside`, 4 parts, 3 rewordings, 5 links, `verdicts`), `AtlasPlate.tsx` (`route()`, tones, labels, band tint), `Machine.tsx` (`tally`, `tones`), `PartPanel.tsx` (groups, aside) |
+| Owner decision 2: triangle as an optional hand-drawn second view, no slider | `Players.tsx`, view button in `MapPage.tsx`, `?view=players` |
+| Owner decision 3: coral parts are real parts | `choreography` and `heuristics` in `map.ts` |
+| Owner decision 4: plate IX, web of investors only, new shape close to VIII | `plates.ts` (`absorb-trace`), `shapes.ts`, `ShapeGlyph.tsx`, "Close to" in `PlatePage.tsx` |
+| AC-02 (now 24 parts at Dec, four zones), no sideways scroll | `/atlas/ai` at every snapshot, 1280 and 390, scrollWidth equal to the viewport |
+| AC-03 opening a part | Panels for The real world and The harness checked; the human, the world and the harness open from the players view |
+| AC-04 each lens changes the highlight | 10x test lens on the plate and the flat map; `aria-pressed` on the button |
+| AC-05, AC-06 plates and shapes | Plate IX opens from Specimens and the part panels; its shape names VIII under Close to; plate VIII still opens |
+| AC-07 slider | Dec says "Since Nov 2026: Added 4 parts, 5 links and 1 plate; changed 3 parts." Nov shows 20 parts, 11 links, 8 plates; May, Jun, Jul and Sep counts unchanged from before |
+| AC-08 links keep state | `view`, `lens`, `at` and `part` stay in the link; Escape closes a part opened from the players view |
+| AC-10 sample dates | `dev/sampleDates.tsx` maps `dec` to s4 and dates the verdicts at s4; checked on the dev server with no console errors |
+| AC-13 keyboard and console | View and lens buttons, strata arrow keys and the players view's buttons used by keyboard; 0 console errors on every page shot |
+
+### Checked
+
+In Chrome (playwright-core, vite preview on 4199): `/atlas/ai` at May, Jun, Jul, Sep, Nov and Dec, the 10x lens at Nov and Dec, the players view, the flat map, the part panels, plate IX and plate VIII, at 1280x900 and 390x844, plus `/` and `/atlas`. 0 console errors and no sideways scroll on all of them. Every commit type-checks on its own. Sheets: `.verify/evidence/bitter-lesson-build/build-sheet-1.png` (map) and `build-sheet-2.png` (phone and plates), each under 8000px tall.
+
+### Left out or for the owner
+
+- **Before Dec, the Dec parts are not hidden.** As with every part that joins later, The real world, The human, Choreographed flows and Hard-coded rules keep their place as dashed "not yet" outlines from May, and the Outside the model band shows from May too. They are not counted and their links are not drawn before Dec. Hiding them fully would change how the whole slider works, so I left it as is; it is a small change if the owner wants it.
+- **Players view per snapshot** was not built. It would be simple: each point already maps to a part, so the figure could leave out the human and the world before Dec and grey parts that are not on the map yet. Noted as an option, not added.
+- The three regime glyphs in the mock's real world panel, and the half-yellow, half-coral border on Retrieval's flat-map box, were left out. The ring on the plate is split.
+- On the plate, the task evals ⇢ harness dashed line still shares 24px with the inner loop line just under the harness ring.
+- The players view is a fixed drawing, so its words are not taken from the map data. A screen reader gets the figure caption; the drawing is labelled by it.
+- The link labels, the zone note "who it works for, and where it acts", the part wording for the four new parts and the plate IX row and teaser wording are mine, from the owner's v2 map. The teaser and caption are guesses at tone.
+- Not checked: Safari and Firefox, real phones, the contrast of the blue on the tinted band, and a screen reader pass.

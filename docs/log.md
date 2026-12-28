@@ -229,3 +229,9 @@ Next: step 5 — `FixedCanvas` + empty `CanvasDirector`, verify chunk-split and 
 ## 2026-12-26: courses release
 
 Courses and About redesign built, About hidden, placeholders hidden, QA PASS+NOTES with copy fixes, and released to production (dpl_54ZE7zdGXqpbyy4xHxrAYj9gU2d7). Rollback: dpl_3oqqmhrB6v3H8Xmdr4pzDc7KxZ7R.
+
+## 2026-12-28: Bitter Lesson layer on the Atlas
+
+- Built the owner-approved design round: a Dec 2026 snapshot with an Outside the model band (The real world, The human), Choreographed flows and Hard-coded rules as parts, the harness, retrieval and evals reworded, five labelled links including the two RSI loops, and a 10x test lens. Links between zones two apart no longer stack up the left margin.
+- Added the hand-drawn players view as a third view, fixed at Dec 2026, and plate IX, AI can absorb what leaves a trace ≈ A web of investors, with a new shape close to VIII.
+- Checked in Chrome at 1280 and 390, every snapshot, 0 console errors. Sheets in `.verify/evidence/bitter-lesson-build/`. Commits `9e86b3a` to `750f19e`, not pushed, not deployed. `2-build.md` section pending.
