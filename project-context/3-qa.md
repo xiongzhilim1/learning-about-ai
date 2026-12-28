@@ -249,3 +249,74 @@ Open question: should D1 and D2 be fixed by hand now, or folded into the editor'
 
 - D1 and D2 fixed: the seven comma splices and the five label separators now read as sentences (colons, "so", parentheses). Checked on the rendered pages; the production-readiness line is a quiz answer, so it was checked in the source.
 - D3 and D4 are low and left for the next pass: the context "Six approaches" figure has no caption or screen-reader description, and some harness pages show raw backticks (present before this build).
+
+## Bitter Lesson layer QA (2026-12-28)
+
+Agent: qa · Date: 2026-12-28 · Commit `a313880` on `claude/project-thread-c5d0es`, clean tree (only the untracked `.playwright-mcp/`). Checks the "Bitter Lesson layer (2026-12-28)" section of `2-build.md` against `.verify/evidence/bitter-lesson-mock/design-note.md`.
+
+### Gate
+
+`2-build.md` and `2a-sad.md` say `Status: approved (2026-12-24)`, and `2b-design.md` says "approved in part (2026-12-23)". The Bitter Lesson section of `2-build.md` still says "pending". The coordinator passed on that the owner approved this build for QA on 2026-12-28. I treated that as the gate, as in the courses QA. It is recorded here as an assumption.
+
+### How it was checked
+
+`npm run build` passed, with one existing warning: `CanvasScene` is 892 kB. I served `dist/` with `vite preview` on 127.0.0.1:4201 and drove headless Google Chrome through `playwright-core` at 1280x900 and 390x844. I stopped the server by its pid afterwards. Evidence is in `.verify/evidence/bitter-lesson-qa/`:
+- `sweep.log` and `sweep.json` (0 console errors, 0 failed requests, 0 responses of 400 or above);
+- `copy.txt`, the visible text of every page, panel and view that was checked;
+- the screenshots (`<width>-plate-<at>.png`, `<width>-flat-*.png`, `<width>-players.png`, `<width>-*-panel-*.png`, `<width>-plate-page-*.png`, `zoom-*.png` and `*-focus-*.png`);
+- the scripts (`sweep.mjs`, `plates.mjs`, `zoom.mjs`, `zoom2.mjs`).
+
+### Acceptance criteria
+
+| AC | Result | Evidence |
+|---|---|---|
+| AC-01 | Pass. `/atlas` opens and leads to the AI map | `sweep.log`, `*-page_atlas.png` |
+| AC-02 | Pass. At Dec, all 24 parts are present in four zones, in both the key and the flat map. There is no sideways scroll at any snapshot, in any view or at either width | `sweep.log`, `1280-plate-dec.png`, `390-flat-dec.png` |
+| AC-03 | Pass. All 24 part panels open at Dec in the plate view and the flat map, at both widths. The real world shows its three regimes, the harness shows its enabling and compensating groups and the loop aside, Retrieval shows the indexing and chunking split, and Choreographed flows and Hard-coded rules show "None at this date" for plates. Escape closes every panel | `sweep.log`, `1280-plate-panel-{world,human,harness,choreography,heuristics,retrieval}.png`, `copy.txt` |
+| AC-04 | Pass. All four lenses set `aria-pressed` and `lens=` in the URL, in both views at Nov and Dec. Under 10x test at Nov the map says "The 10x test joins the map in Dec 2026." At Dec it colours the parts yellow, coral and blue, with Retrieval split | `sweep.log`, `*-tenx.png`, `zoom-*-lens-tenx.png` |
+| AC-05 | Pass. All nine plate pages open at both widths with an h1, both halves and their map links. IX opens from Specimens and from the human panel. At `?at=nov`, IX says "Not on the map in Nov 2026" | `<width>-plate-page-*.png` |
+| AC-06 | Pass. IX shows "Only what leaves a trace can be learned" with "Close to: VIII", and VIII shows "Close to: IX" at Dec. Before Dec, VIII hides that link. The other shape pairs still link both ways | `copy.txt`, plate-page shots |
+| AC-07 | Pass. The slider was moved through every date by clicking the strata, the month buttons and the slider keys (Home, Arrows, End), and each date was also opened by `?at=`. Parts, links and plates matched at every date: May 10/6/1, Jun 14/9/6, Jul 20/11/6, Sep 20/11/8, Nov 20/11/8 and Dec 24/16/9. The drawn link count on the plate matches too. Dec says "Since Nov 2026: Added 4 parts, 5 links and 1 plate; changed 3 parts." and the list has 13 changes, which agrees. Before Dec the four new parts show as "not yet", are not counted, and none of the five Dec links or labels is drawn | `sweep.log`, `<width>-plate-<at>.png` |
+| AC-08 | Pass. `view`, `lens`, `at` and `part` stay in the link. Back and Forward step through lens changes, the Players view and the path map, IX, VIII, IX, The human on the map, then Back four times to the start | `sweep.log` |
+| AC-09 | Not tested. It was superseded once real dates arrived | |
+| AC-10 | Not tested. The sample dates view is dev only | |
+| AC-11, AC-12 | Not tested beyond a smoke check. `/`, `/atlas`, `/ai` and PE Module 1 load with an h1, no errors and no sideways scroll | `*-page_*.png` |
+| AC-13 | Pass. Tab reaches the view and lens buttons, and each draws a 2px yellow outline at 50% alpha. The strata radios and the flat-map slider draw a solid 2px yellow outline, and they work by keyboard. There are 0 console errors. With reduced motion, a slider change starts no animations or transitions (without it, colour transitions run). The Players view has no animations | `*-focus-*.png`, `sweep.log` |
+
+**Copy:** I found no em dash, "…" or "..." in any rendered Atlas text or in `client/src/atlas`, and "grandmother" appears nowhere. Sutton is credited only for "Bitter Lesson (2019)", in three places: the 10x lens caption, the harness panel and the Players caption, and each one calls the split, the 10x test or the RSI labels "my own framing". Plate IX row c reads "What leaves no trace / What the paper doesn't show / Who will act when trouble comes". The free-rider line is in the lesson.
+
+### Defects
+
+None blocks a visitor. All are Low and all are about the plate drawing.
+
+1. **D1, Low, stacked lines at the top of the run-time band.** Route `/atlas/ai?view=plate&at=dec`, at 1280. Three horizontal lines run close together along the build and run band line: benchmarks ⇢ model (dashed, y=84), the yellow outer loop from task evals to post-training (y=90), and model → inference (y=94, which lies on the band separator, the same as at Nov). Between x 459 and 617 the outer loop runs about 3 CSS px from model → inference. Each line can be followed when zoomed in, but at 1x it is tight. Evidence: `zoom-1280-dec-top-lanes.png`, `zoom-1280-at-dec.png`.
+2. **D2, Low, task evals ⇢ harness is hard to see at Dec.** Same route. Its horizontal runs exactly on the run and evals band separator (y=496, x 380 to 577.5, the same since Jun). Its last 24px and its arrowhead sit under the inner loop line, which is the known overlap. At Dec only a short stub above fig. 22 shows that it is a separate link. Evidence: `zoom-1280-dec-evals-band.png`.
+3. **D3, Low, a line through a label.** Same route. The blue line from The human to the harness (x=511.7) runs through "inner loop · shallow RSI", so the label's halo cuts the line around "shallow". Evidence: `zoom-1280-dec-evals-band.png`.
+4. **D4, Low, labels too small on the phone plate.** Route `/atlas/ai?view=plate&at=dec` at 390x844. The plate scales to about 0.42, so the link labels are drawn about 5px tall and the figure numbers about 7px. Neither can be read. Phones open the flat map by default, so a visitor sees this only after choosing Atlas plate. Evidence: `zoom-390-at-dec*.png`.
+5. **D5, Low, crowded words in the Players view.** Route `/atlas/ai?view=players` at 1280. The start of the acts and feedback arrows and the harness ring run over "chunking tricks", and the dotted inner ring crosses "inner loop". Evidence: `1280-players.png`.
+
+Notes, not defects:
+- At Nov, under the 10x test lens on the plate, the caption with the colour legend and the "my own framing" credit still shows next to "joins the map in Dec 2026". It is harmless, but it could be hidden before Dec.
+- Escape after opening a part from the Players view lands on `/atlas/ai`, not back on Players. This follows the build doc, which says the part opens on the map, and Back still returns.
+
+### Verdict
+
+**PASS+NOTES** for commit `a313880`. Counts, slider, lenses, views, panels, plates, URLs, keyboard and copy all behave at both widths, with 0 console errors and no failed requests. D1 to D3 are worth a routing pass before production, because they are the readability risk the owner asked about. D4 and D5 are polish.
+
+### Not checked
+
+- Only Chrome was used: no Safari, no Firefox and no real phone.
+- Contrast of the blue on the tinted band, and of the 50% alpha focus outline, was not measured. Both look visible in the shots.
+- No screen reader pass.
+- The sample dates view (AC-10) was not run.
+- The Players view's hand-drawn filter was not checked under reduced motion beyond confirming it has no animations.
+
+### Sources, assumptions, open questions
+
+Sources: `AGENTS.md`, `2-build.md` ("Bitter Lesson layer (2026-12-28)"), `bitter-lesson-mock/design-note.md`, `1-prd.md` AC table, `client/src/atlas/**`, and the runs in `.verify/evidence/bitter-lesson-qa/`.
+
+Assumptions:
+- The coordinator's note of the owner's approval for QA meets the gate.
+- "Readable" for a link means that it can be traced at 1x on desktop. Phone plate legibility is judged separately, in D4.
+
+Open question: should D1 and D2 be fixed by giving model → inference and task evals ⇢ harness their own lanes off the band separators, which changes lines that predate this build, or accepted as they are?
