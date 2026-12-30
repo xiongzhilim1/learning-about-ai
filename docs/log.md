@@ -239,3 +239,8 @@ Courses and About redesign built, About hidden, placeholders hidden, QA PASS+NOT
 ## 2026-12-28: Bitter Lesson layer release
 
 Dec 2026 snapshot, 10x lens, Outside the model band, players view and plate IX built, QA PASS+NOTES, released (dpl_F22LvuDpVnbxBnJDyEJP76c13o1r). Rollback: dpl_54ZE7zdGXqpbyy4xHxrAYj9gU2d7. Next pass: QA D1 to D5 (line crowding, tiny phone plate labels, players labels).
+
+## 2026-12-30: Share preview
+
+- Replaced the old "AI Education" share title and description with the Atlas wording, and added a preview image (`client/public/share.png`, option B, picked by the owner) and a ≈ tab icon. Every page shares the same preview, because the site is one static HTML file.
+- On branch `claude/share-preview`. Not deployed.
