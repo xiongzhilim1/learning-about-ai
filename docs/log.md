@@ -243,4 +243,4 @@ Dec 2026 snapshot, 10x lens, Outside the model band, players view and plate IX b
 ## 2026-12-30: Share preview
 
 - Replaced the old "AI Education" share title and description with the Atlas wording, and added a preview image (`client/public/share.png`, option B, picked by the owner) and a ≈ tab icon. Every page shares the same preview, because the site is one static HTML file.
-- On branch `claude/share-preview`. Not deployed.
+- Released to production (dpl_GxgaE2YhpnTWFgPGB2jUfbiE6eCD). Rollback: dpl_F22LvuDpVnbxBnJDyEJP76c13o1r.
