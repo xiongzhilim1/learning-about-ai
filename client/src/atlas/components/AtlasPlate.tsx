@@ -224,11 +224,12 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
               {b.name}
             </text>
           ))}
+          {/* On phones the plate draws at under half size, too small for link labels, so they are left to the part panels. */}
           {view.links.map((l) => {
             const r = routes.get(linkId(l));
             if (!r || !l.label) return null;
             return (
-              <text key={linkId(l)} x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} className={cn("font-atlas-mono text-[11px]", halo, labelClass[marks(l).tone])}>
+              <text key={linkId(l)} x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} className={cn("font-atlas-mono text-[11px] max-sm:hidden", halo, labelClass[marks(l).tone])}>
                 {r.label.stack
                   ? l.label.split(" · ").map((line, i) => (
                       <tspan key={line} x={r.label.x} dy={i ? 13 : 0}>
@@ -263,7 +264,7 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
                 {verdict === "both" && <path d={`M${f.x} ${f.y + f.r}A${f.r} ${f.r} 0 0 1 ${f.x} ${f.y - f.r}`} fill="none" strokeWidth={open ? 2.5 : 1.5} className="stroke-fades" />}
                 {!f.cell && present && verdict && verdict !== "both" && <circle cx={f.x} cy={f.y} r={3.5} className={tones[verdict].fill} />}
                 {isNew(f.id) && <circle cx={f.x} cy={f.y} r={f.r + 5} fill="none" strokeDasharray="2 3" className="stroke-primary" />}
-                <text x={nx} y={ny} className={cn("font-atlas-serif text-[16px] italic", verdict ? tones[verdict].fill : present ? "fill-secondary-foreground" : "fill-muted-foreground")}>
+                <text x={nx} y={ny} className={cn("font-atlas-serif text-[16px] italic max-sm:text-[24px]", verdict ? tones[verdict].fill : present ? "fill-secondary-foreground" : "fill-muted-foreground")}>
                   {f.n}
                 </text>
               </g>
