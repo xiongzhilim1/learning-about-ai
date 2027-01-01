@@ -1,5 +1,5 @@
 import { useTitle } from "@/lib/useTitle";
-import { PageHeader } from "@/sections/ai/harness-engineering/components/Pieces";
+import { PageHeader, WithCode } from "@/sections/ai/harness-engineering/components/Pieces";
 import {
   CLUSTER_META,
   Source,
@@ -240,7 +240,7 @@ function ResourceCard({ source: s }: { source: Source }) {
         className="text-sm text-foreground/80 leading-relaxed mb-3"
         style={{ fontFamily: "inherit" }}
       >
-        {s.annotation}
+        <WithCode text={s.annotation} />
       </p>
       <div
         className="text-xs text-foreground/70 leading-relaxed border-l-2 border-primary/30 pl-3 italic"

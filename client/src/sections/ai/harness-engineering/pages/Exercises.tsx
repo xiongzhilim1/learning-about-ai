@@ -1,5 +1,5 @@
 import { useTitle } from "@/lib/useTitle";
-import { CompletionDot, PageHeader, TenetChip } from "@/sections/ai/harness-engineering/components/Pieces";
+import { CompletionDot, PageHeader, TenetChip, WithCode } from "@/sections/ai/harness-engineering/components/Pieces";
 import { EXERCISES } from "@/sections/ai/harness-engineering/content/exercises";
 import {
   Eye,
@@ -72,7 +72,7 @@ export default function Exercises() {
                       className="text-sm text-muted-foreground mt-1 line-clamp-2"
                       style={{ fontFamily: "inherit" }}
                     >
-                      {ex.scenario}
+                      <WithCode text={ex.scenario} />
                     </p>
                   </div>
                   <div
@@ -86,7 +86,7 @@ export default function Exercises() {
                   <div className="border-t border-border p-5 space-y-5">
                     <div className="text-sm leading-relaxed text-foreground/85">
                       <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">SCENARIO</span>
-                      <span style={{ fontFamily: "inherit" }}>{ex.scenario}</span>
+                      <span style={{ fontFamily: "inherit" }}><WithCode text={ex.scenario} /></span>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-4">
@@ -119,7 +119,7 @@ export default function Exercises() {
                               className="text-foreground/85"
                               style={{ fontFamily: "inherit" }}
                             >
-                              {step}
+                              <WithCode text={step} />
                             </span>
                           </li>
                         ))}
@@ -176,7 +176,7 @@ function ExBlock({
         className="text-sm text-foreground/85 leading-relaxed"
         style={{ fontFamily: "inherit" }}
       >
-        {body}
+        <WithCode text={body} />
       </p>
     </div>
   );

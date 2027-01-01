@@ -1,4 +1,4 @@
-import { PageHeader, TenetChip } from "@/sections/ai/harness-engineering/components/Pieces";
+import { PageHeader, TenetChip, WithCode } from "@/sections/ai/harness-engineering/components/Pieces";
 import { Button } from "@/components/ui/button";
 import { MODULES, Section } from "@/sections/ai/harness-engineering/content/modules";
 import { SOURCES_BY_ID } from "@/sections/ai/harness-engineering/content/sources";
@@ -157,7 +157,7 @@ export default function ModuleDetail() {
               return (
                 <li key={i} className={"flex max-w-[66ch] flex-col gap-1.5 text-[17px] leading-relaxed text-secondary-foreground" + (pattern ? " border-l-2 border-primary bg-card px-5 py-4" : " border-b border-border pb-3")}>
                   {pattern && <Label as="span" className="text-primary">A common pattern</Label>}
-                  {pattern ? tip.slice("A common pattern: ".length).replace(/^./, (c) => c.toUpperCase()) : tip}
+                  {pattern ? tip.slice("A common pattern: ".length).replace(/^./, (c) => c.toUpperCase()) : <WithCode text={tip} />}
                 </li>
               );
             })}
@@ -312,7 +312,7 @@ function SectionRenderer({ section }: { section: Section }) {
           className="text-foreground/85 leading-relaxed"
           style={{ fontFamily: "inherit" }}
         >
-          {section.body}
+          <WithCode text={section.body} />
         </p>
       </section>
     );
@@ -375,7 +375,7 @@ function SectionRenderer({ section }: { section: Section }) {
               className="text-sm text-foreground/85 leading-relaxed"
               style={{ fontFamily: "inherit" }}
             >
-              {section.body}
+              <WithCode text={section.body} />
             </p>
           </div>
         </div>
@@ -499,7 +499,7 @@ function SectionRenderer({ section }: { section: Section }) {
                       className="text-foreground/75 mt-0.5 leading-relaxed"
                       style={{ fontFamily: "inherit" }}
                     >
-                      {turn.detail}
+                      <WithCode text={turn.detail} />
                     </div>
                   </div>
                 </li>
@@ -607,12 +607,12 @@ function SectionRenderer({ section }: { section: Section }) {
                       Q{i + 1}.
                     </span>
                     <span className="font-medium text-foreground/95 flex-1 group-open:text-good">
-                      {q.q}
+                      <WithCode text={q.q} />
                     </span>
                     <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5 group-open:rotate-90 transition-transform" />
                   </summary>
                   <div className="mt-2 ml-6 pl-3 border-l-2 border-good/40 text-foreground/80 leading-relaxed">
-                    {q.a}
+                    <WithCode text={q.a} />
                   </div>
                 </details>
               </li>
