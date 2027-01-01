@@ -20,6 +20,10 @@ type Layout = {
   /** The real world's name, beside or under it. Spokes are drawn when there is room, otherwise they are a line of words. */
   worldLabel: { dx: number; dy: number; anchor: "start" | "middle" };
   spokes: boolean;
+  /** The inner loop's name, centred above its arc inside the inner ring, clear of both rings. */
+  innerLabel: Pt & { gap: number };
+  /** "chunking tricks" on two lines from its point, so no ring or arrow runs through it. */
+  chunking: { dx: number; dy: number };
 };
 
 // Two compositions of the same picture: wide for screens, tall for phones.
@@ -37,6 +41,8 @@ const wide: Layout = {
   harnessY: 556,
   worldLabel: { dx: 26, dy: 34, anchor: "start" },
   spokes: true,
+  innerLabel: { x: 226, y: 242, gap: 16 },
+  chunking: { dx: 12, dy: -12 },
 };
 const tall: Layout = {
   width: 420,
@@ -52,6 +58,8 @@ const tall: Layout = {
   harnessY: 76,
   worldLabel: { dx: 0, dy: 52, anchor: "middle" },
   spokes: false,
+  innerLabel: { x: 210, y: 174, gap: 14 },
+  chunking: { dx: 45, dy: -6 },
 };
 
 const enabling = [
@@ -221,14 +229,24 @@ export default function Players() {
           })}
           {compensating.map(([name, deg, anchor]) => {
             const p = ring(v.inner, deg);
+            if (name === "chunking tricks") {
+              const x = p.x + L.chunking.dx;
+              return (
+                <text key={name} x={x} y={p.y + L.chunking.dy} fontSize={L.small + 1} className="fill-fades">
+                  {name.split(" ").map((word, i) => (
+                    <tspan key={word} x={x} dy={i ? L.small + 3 : 0}>{word}</tspan>
+                  ))}
+                </text>
+              );
+            }
             return (
-              <text key={name} x={p.x + (anchor === "end" ? -12 : anchor === "start" ? 12 : 0)} y={p.y + (deg === 180 ? 24 : -12)} textAnchor={anchor} fontSize={L.small + 1} className="fill-fades">
+              <text key={name} x={p.x + (anchor === "end" ? -12 : 0)} y={p.y + (deg === 180 ? 24 : -12)} textAnchor={anchor} fontSize={L.small + 1} className="fill-fades">
                 {name}
               </text>
             );
           })}
-          <text x={v.x - v.core * 2.1} y={v.y + 30} textAnchor="end" fontSize={L.small + 1} className="fill-primary">inner loop</text>
-          <text x={v.x - v.core * 2.1} y={v.y + 46} textAnchor="end" fontSize={L.small - 1} className={`${mono} fill-muted-foreground`}>shallow RSI</text>
+          <text x={L.innerLabel.x} y={L.innerLabel.y} textAnchor="middle" fontSize={L.small + 1} className="fill-primary">inner loop</text>
+          <text x={L.innerLabel.x} y={L.innerLabel.y + L.innerLabel.gap} textAnchor="middle" fontSize={L.small - 1} className={`${mono} fill-muted-foreground`}>shallow RSI</text>
           <text x={v.x} y={v.y + L.modelDy} textAnchor="middle" fontSize={L.small + 6} className="font-atlas-serif fill-foreground italic">The model</text>
           <text x={v.x} y={v.y + L.modelDy + 18} textAnchor="middle" fontSize={L.small} className={`${mono} fill-muted-foreground`}>frozen weights</text>
           <text x={v.x} y={L.harnessY} textAnchor="middle" fontSize={L.small} letterSpacing="0.08em" className={`${mono} fill-muted-foreground`}>THE HARNESS · ITS VEHICLE</text>
