@@ -88,5 +88,5 @@ export function CompletionDot({ complete }: { complete: boolean }) {
 
 /** Course text marks inline code with backticks; this shows those spans as code instead of raw backticks. */
 export function WithCode({ text }: { text: string }) {
-  return <>{text.split("`").map((s, i) => (i % 2 ? <code key={i} className="bg-muted/50 px-1 text-[0.9em]">{s}</code> : s))}</>;
+  return <span>{text.split("`").map((s, i) => (i % 2 ? <code key={i} className="bg-muted/50 px-1 text-[0.9em]">{s}</code> : s))}</span>;
 }
