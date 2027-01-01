@@ -48,10 +48,14 @@ const scale = ["Low", "Medium", "Medium-High", "High"] as const;
 
 /** Fig. The six approaches placed by token efficiency, read straight from their cards. */
 export function ApproachesFigure() {
+  // The screen-reader description, built from the same data the figure reads.
+  const alt =
+    "The six approaches placed from low to high token efficiency. " +
+    scale.map((level) => `${level}: ${approaches.filter((a) => a.tokenEfficiency === level).map((a) => `${a.number}, ${a.title}`).join("; ")}.`).join(" ");
   return (
     <figure className="atlas-grid flex flex-col gap-5 border border-border p-5 sm:p-7">
       <Label as="span" className="text-primary">Fig. 1 · The six approaches by token efficiency</Label>
-      <ol className="grid gap-4 sm:grid-cols-4 sm:gap-0">
+      <ol role="img" aria-label={alt} className="grid gap-4 sm:grid-cols-4 sm:gap-0">
         {scale.map((level) => (
           <li key={level} className="flex flex-col gap-2 sm:border-l sm:border-border sm:px-4 sm:first:border-l-0 sm:first:pl-0">
             <Label as="span">{level}</Label>
@@ -73,6 +77,9 @@ export function ApproachesFigure() {
         <Label as="span">more of the window goes to what matters</Label>
         <span>&#9656;</span>
       </div>
+      <figcaption className="text-sm leading-relaxed text-muted-foreground">
+        Each numbered approach sits under its token efficiency, from low to high. Brute-force long context stands alone at the low end, and three approaches share the high end, where more of the window goes to what matters.
+      </figcaption>
     </figure>
   );
 }
