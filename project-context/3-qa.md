@@ -320,3 +320,74 @@ Assumptions:
 - "Readable" for a link means that it can be traced at 1x on desktop. Phone plate legibility is judged separately, in D4.
 
 Open question: should D1 and D2 be fixed by giving model → inference and task evals ⇢ harness their own lanes off the band separators, which changes lines that predate this build, or accepted as they are?
+
+## Small fixes QA (2027-01-01)
+
+Agent: qa · Date: 2027-01-01 · Commit `a249a18` on `claude/project-thread-c5d0es` (only the untracked `.playwright-mcp/` besides). Checks the "Small fixes (2027-01-01)" section of `2-build.md` against `.verify/evidence/small-fixes/fixes-sheet.png`.
+
+### Gate
+
+`2-build.md` and `2a-sad.md` say `Status: approved (2026-12-24)`, and `2b-design.md` says "approved in part (2026-12-23)". The Small fixes section of `2-build.md` still says "pending". The coordinator passed on that the owner asked for these fixes, with QA, on 2027-01-01. As in the two QA rounds before this one, I treated that as the gate. It is recorded here as an assumption.
+
+### How it was checked
+
+`npm run build` passed, with the same warning as before: `CanvasScene` is 892 kB. I served `dist/` with `vite preview` on 127.0.0.1:4203 and drove headless Google Chrome through `playwright-core` at 1280x900 and 390x844. To tell new overlaps from old ones, I also built the commit before the fixes (`7d31320`) in a scratch worktree and served it on :4204. Then I compared the two builds by geometry: I sampled every visible label against every stroked line, and looked for parallel line runs of different links closer than 4 CSS px. I stopped both servers by pid and removed the worktree. Evidence is in `.verify/evidence/small-fixes-qa/`:
+- `sweep.log` and `sweep.json`: every route, count and lens, with 0 console errors, 0 failed requests and 0 responses of 400 or above;
+- `compare.log` and `compare.json`: the before and after geometry;
+- `exercises.log`;
+- the screenshots: `<w>-plate-<at>.png`, `<w>-players.png`, `zoom-*.png`, `<w>-fig_*.png`, `390-code-*.png`, `<w>-plate-page-*.png`, `<w>_ai_harness-engineering_*.png` and `<w>-flat-dec.png`;
+- the scripts: `sweep.mjs`, `compare.mjs`, `zoom.mjs`, `zoom19.mjs` and `exercises.mjs`.
+
+### The seven fixes
+
+| Fix | Result | Evidence |
+|---|---|---|
+| D1, the lines under the build and run band at Dec | Pass. At 1280, model → inference, benchmarks ⇢ model and the outer loop each run on their own line (y 108, 80 and 88). The geometry check finds 0 stacked runs at 1280 at any snapshot. Before the fixes there were 3 at Dec: model → inference with benchmarks at a 0px gap, the outer loop at 3px, and task evals ⇢ harness on the inner loop at 0px | `zoom-1280-dec-top.png`, `compare.log` |
+| D2, task evals ⇢ harness | Pass. It turns at y 510, inside Run time, and lands on the harness ring with its own arrowhead, clear of the inner loop | `zoom-1280-dec-evals.png` |
+| D3, the inner loop label | Pass. "inner loop / shallow RSI" is stacked to the left of its line, and the blue human line no longer crosses it | `zoom-1280-dec-evals.png` |
+| D4, labels on the phone plate | Pass. At 390, 0 of the 5 link labels show, and figure numbers measure 10.0px (the scale is 0.416). Side effect: see defects 1 and 2 | `sweep.log`, `zoom-390-dec-*.png` |
+| D5, Players labels | Pass at both widths. "chunking tricks" sits on two lines clear of the arrows and the ring (outside the ring at 390). "inner loop / shallow RSI" sits above the arc, inside the inner ring. The geometry check finds 0 label hits after the fixes, against 2 before | `zoom-1280-players.png`, `zoom-390-players.png`, `compare.log` |
+| Courses D3, the six approaches caption and description | Pass on `/ai/context-engineering` and `/ai/context-engineering/approaches` at both widths. The figcaption reads as `2-build.md` quotes it, and the `role="img"` label lists all six approaches by tier | `sweep.log`, `<w>-fig_*.png` |
+| Courses D4, no raw backticks in the harness course | Pass. There are 0 raw backticks outside code on every harness route, at both widths, with all disclosures open. Each of the five exercises was also opened in turn (`exercises.log`). Inline code spans: 15 on Measuring, 1 on Resources, and 1 to 15 per exercise. On the phone, inline code wraps inside the column: 0 code boxes reach past the viewport and there is no sideways scroll. The longest spans, `refundco.duplicate_refund_check: ...` and `while :; do cat PROMPT.md \| claude-code; done`, each break over 2 lines | `390-code-measuring-the-harness.png`, `390-code-resources.png`, `390-exercise-code.png` |
+
+### Regressions
+
+- **Counts on `/atlas/ai`, both widths.** I opened every snapshot with `?at=`, clicked through the strata radios on the plate and the month buttons on the flat map, and stepped the flat-map slider by keys (Home, ArrowRight x5, End). Parts, links and plates matched at every date: May 10/6/1, Jun 14/9/6, Jul 20/11/6, Sep 20/11/8, Nov 20/11/8 and Dec 24/16/9. The number of link paths drawn on the plate matches the link count each time (6, 9, 11, 11, 11, 16). There is no sideways scroll.
+- **Views and lenses.** The plate, flat map and Players views all open. All four lenses (Projects, AI in the SDLC, 10x test, Plates) set `aria-pressed=true` and `lens=` in the URL, in both the plate and the flat view at Dec. On the plate, the lenses change no label hits or stacked runs.
+- **Plates.** All nine plate pages open with an h1 at both widths, with no sideways scroll. I followed one link on each page (a twin plate, or the retrieval part on the map), and Back returned to the plate each time.
+- **Other pages.** `/`, `/ai`, `/atlas`, PE Module 1, all 10 context routes and all 17 harness routes (9 modules and the simulator among them) open with an h1, 0 errors and no sideways scroll at both widths.
+- **Lines and labels at 1280.** No line newly crosses a label, and no run is newly stacked, at any snapshot. One label touch is old: the 13 → 10 link grazes the figure numbers "10" and "13" from Jul on, the same as before the fixes.
+- **Copy.** The added lines contain no em dash and no ellipsis.
+
+### Defects
+
+None blocks a visitor. Both are Low, and both appear only on the phone plate. They come from the larger figure numbers (D4). Phones open the flat map by default, so a visitor sees this only after choosing Atlas plate.
+
+1. **D1, Low, a line through a figure number on the phone plate.** Route `/atlas/ai?view=plate&at=dec` at 390x844. The yellow outer loop (x 683.5) now runs through the "9" of figure 19, and the number's halo cuts the line. At the old 6.7px size the number did not reach the line. Evidence: `zoom-390-f19-after.png`, with `zoom-390-f19-before.png` to compare, and `compare.log` ("NEW hit: 19").
+2. **D2, Low, figure numbers touching the rings on the phone plate.** Same route, at every snapshot from May. The numbers "7" and "12" now touch the dotted ring lines next to them. Both can still be read. Evidence: `zoom-390-f7-after.png`, `zoom-390-f12-after.png` (with the `-before` files) and `compare.log`.
+
+Notes, not defects:
+- Two spacings on the phone plate were already tight before the fixes and are still tight. The benchmarks and outer loop runs along the top are 3.3px apart (they were 2.5px). The two links between figures 5 and 17 are 3.7px apart, unchanged.
+- The Players crowding at 390 that `2-build.md` lists as outside this brief is still there: "fixed flows", "hard-coded rules" and "frozen weights". My geometry check does not catch the hand-drawn strokes, so the Players result rests on reading the shots.
+
+### Verdict
+
+**PASS+NOTES** for commit `a249a18`. All seven fixes work at 1280x900 and 390x844. Counts, the slider, the views, the lenses, the plates and the course routes are unchanged, with 0 console errors, no failed requests and no sideways scroll. D1 and D2 are small costs of the bigger phone figure numbers, and they are polish.
+
+### Not checked
+
+- Only Chrome was used: no Safari, no Firefox and no real phone.
+- There was no screen reader pass. The approaches description was read from the DOM only.
+- Part panels, keyboard focus and reduced motion were not run again. This change did not touch them, and the Bitter Lesson QA covered them.
+- Zoom levels other than 1x were not checked on desktop.
+
+### Sources, assumptions, open questions
+
+Sources: `AGENTS.md`, `2-build.md` ("Small fixes (2027-01-01)"), `.verify/evidence/small-fixes/fixes-sheet.png`, the Bitter Lesson and courses QA sections above, and the runs in `.verify/evidence/small-fixes-qa/`.
+
+Assumptions:
+- The coordinator's note that the owner asked for this QA meets the gate.
+- The "before" build is `7d31320`, the commit the fixes sheet names.
+- "Normal size" means 1x on desktop and the plate's own scale at 390.
+
+Open question: should figure numbers on the phone plate avoid lines (D1, D2), for example by a small offset away from nearby strokes, or should these touches be accepted as the price of readable numbers?
