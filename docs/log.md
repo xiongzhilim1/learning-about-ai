@@ -244,3 +244,9 @@ Dec 2026 snapshot, 10x lens, Outside the model band, players view and plate IX b
 
 - Replaced the old "AI Education" share title and description with the Atlas wording, and added a preview image (`client/public/share.png`, option B, picked by the owner) and a ≈ tab icon. Every page shares the same preview, because the site is one static HTML file.
 - Released to production (dpl_GxgaE2YhpnTWFgPGB2jUfbiE6eCD). Rollback: dpl_F22LvuDpVnbxBnJDyEJP76c13o1r.
+
+## 2027-01-01: Small fixes from the QA notes
+
+- Plate: lines between neighbouring zones turn inside the lower zone, lines into a cell land part way round its ring, margin lines sit further apart, and the inner loop label stacks beside its line (Bitter Lesson D1 to D3). Phone plate hides link labels and draws figure numbers at about 10px (D4). Players view labels moved off the rings and arrows (D5).
+- Context course: the six approaches figure has a caption and a screen-reader description (courses D3). Harness course: inline code shows as code, not raw backticks (courses D4).
+- Checked in Chrome at 1280 and 390, 0 console errors. Sheet `.verify/evidence/small-fixes/fixes-sheet.png`. Commits `9976f7e` to `00edc10`, not pushed, not deployed. `2-build.md` section pending.

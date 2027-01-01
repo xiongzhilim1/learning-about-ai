@@ -299,3 +299,44 @@ In Chrome (playwright-core, vite preview on 4199): `/atlas/ai` at May, Jun, Jul,
 - The players view is a fixed drawing, so its words are not taken from the map data. A screen reader gets the figure caption; the drawing is labelled by it.
 - The link labels, the zone note "who it works for, and where it acts", the part wording for the four new parts and the plate IX row and teaser wording are mine, from the owner's v2 map. The teaser and caption are guesses at tone.
 - Not checked: Safari and Firefox, real phones, the contrast of the blue on the tinted band, and a screen reader pass.
+
+## Small fixes (2027-01-01)
+
+Status of this section: pending. The owner asked on 2027-01-01 for the low-severity notes from the courses QA (D3, D4) and the Bitter Lesson layer QA (D1 to D5) in `3-qa.md`. Branch `claude/project-thread-c5d0es`, not pushed, not deployed. Commits: `9976f7e` and `00edc10` (inline code), `040ce83` (figure caption), `574af88` (plate routing), `4ed63ee` (phone plate), `1bc97ec` (Players labels).
+
+### Design choices
+
+- **Plate lines between neighbouring zones get their own lane** (D1, D2). They used to turn on the dotted zone line; now they turn 14 units inside the lower zone. Model → inference runs just inside Run time, so it no longer stacks with the two lines under the build row. A line into a cell lands part way round the cell's ring on the source's side, so task evals ⇢ harness now meets the harness ring between the inner loop and the blue human line, with its own arrowhead. These are rules on how figures sit, not special cases for these links.
+- **Margin lines** sit 8 units apart instead of 6, start 10 units below the target, and land 7 units off the target's middle on their own side (D1). So benchmarks ⇢ model no longer shares its last stretch with model → inference leaving the same figure.
+- **The inner loop label stacks on two lines** ("inner loop" over "shallow RSI"), to the left of its line (D3). No single line of that label fits between the two blue lines at 11px, so the label moved rather than the line. Any labelled link between neighbouring zones stacks the same way, splitting at " · ".
+- **Phone plate** (D4): below 640px, link labels are hidden and figure numbers are drawn at 24 units, about 10px at 390 (they were 6.7px). Link labels would need about 24 units to reach 10px and would collide, so they are left to the part panels, which list the same links. Zone names on the plate are still small at 390 (about 4.6px); they repeat as headings in the key.
+- **Players view** (D5): "chunking tricks" is set on two lines beside its point (outside the harness ring on phones, where the ring gap is too narrow), and "inner loop · shallow RSI" sits above the inner loop's arc inside the inner ring, in both the wide and the tall drawing.
+- **Six approaches figure** (courses D3): a caption and a screen-reader description built from the approaches data, like the other redrawn figures. The caption only describes what the figure shows: "Each numbered approach sits under its token efficiency, from low to high. Brute-force long context stands alone at the low end, and three approaches share the high end, where more of the window goes to what matters."
+- **Inline code in the harness course** (courses D4): a small `WithCode` helper turns backtick spans into `<code>` (mono, faint ground) where course text is rendered: exercise scenario, steps and blocks, module prose and callouts, worked-trace turns, self-check questions and answers, coach's tips and resource annotations. No wording changed; the backticks in the data stay as the markup.
+
+### Files
+
+Changed: `client/src/atlas/components/AtlasPlate.tsx`, `client/src/atlas/components/Players.tsx`, `client/src/sections/ai/context-engineering/components/Figures.tsx`, `client/src/sections/ai/harness-engineering/components/Pieces.tsx`, `client/src/sections/ai/harness-engineering/pages/Exercises.tsx`, `pages/ModuleDetail.tsx`, `pages/Resources.tsx`.
+
+### Where each fix is met
+
+| Fix | Where | How it was checked |
+|---|---|---|
+| Bitter Lesson D1 | `route()` in `AtlasPlate.tsx` (neighbouring lane, margin gap and landing) | `/atlas/ai?view=plate&at=dec` at 1280: model → inference at y 108, benchmarks at y 80, outer loop at y 88, each on its own run |
+| D2 | same, cell landing | task evals ⇢ harness turns at y 510 and lands on the harness ring at x 464.5, arrowhead clear of the inner loop (x 380) |
+| D3 | same, stacked label | "inner loop / shallow RSI" ends at x 372; the blue line is at x 511.7 |
+| D4 | `max-sm:hidden` on link labels, `max-sm:text-[24px]` on figure numbers | 390x844: figure numbers measured at 10.0px, 0 link labels shown |
+| D5 | `innerLabel` and `chunking` in both Players layouts | 1280 and 390: label boxes measured clear of the rings and arrows, and read on the shots |
+| Courses D3 | `ApproachesFigure` | caption and `role="img"` description present on `/ai/context-engineering` and `/approaches` at both widths |
+| Courses D4 | `WithCode` | 0 raw backticks outside code on every harness route and all five exercises opened; 15, 12 and 1 inline code spans on Measuring, Exercises and Resources |
+
+### Checked
+
+In Chrome (playwright-core, vite preview on 127.0.0.1:4202): the plate at Dec, Nov and May, the Players view, the two context pages, every harness page, `/atlas/ai` and `/`, at 1280x900 and 390x844, before and after; Jun, Jul and Sep at 1280 after. 0 console errors and no sideways scroll on all of them. Earlier snapshots keep their parts, links and counts; their lines move only as described above (model → inference and the margin lines leave the zone lines). Before and after sheet: `.verify/evidence/small-fixes/fixes-sheet.png` (3768px tall); scripts and shots in the same folder.
+
+### Left out or for the owner
+
+- At 390 the Players view still has words crowded by lines outside this brief: "fixed flows" under the outer loop and the outer ring, "hard-coded rules" under the arrows, and "frozen weights" on the inner ring.
+- The zone names on the phone plate stay small (about 4.6px).
+- The Bitter Lesson QA note about the 10x caption showing before Dec was not in this brief.
+- Not checked: Safari, Firefox, real phones, a screen reader pass.
