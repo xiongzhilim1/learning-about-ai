@@ -115,3 +115,10 @@ Rollback: `vercel rollback dpl_9hadhQriAVy6MXNRDmmqnuCFUTEU` (the June 2026 buil
 - Live: dpl_GxgaE2YhpnTWFgPGB2jUfbiE6eCD on xiongzhilim.vercel.app.
 - Checked live: /, /atlas/ai, plate absorb-trace and the prompt engineering course return 200; the share tags, `/share.png` and `/icon.svg` are right; / and /atlas/ai at 1280x900 and 390x844 show 0 console errors. How the preview looks inside chat apps was not tested.
 - Rollback: `vercel rollback dpl_F22LvuDpVnbxBnJDyEJP76c13o1r` (the 2026-12-28 Bitter Lesson release).
+
+## Small fixes release (2027-01-01)
+
+- Approved by the owner on 2027-01-01 ("ok proceed", to release if QA passes). QA PASS+NOTES at a249a18 (two Low notes on the phone plate).
+- `main` fast-forwarded to b48c219 and deployed with `vercel deploy --prod` from `git archive main`.
+- Live: dpl_NRa8YX5bxLcDrHVkGmpx8gvhu57x on xiongzhilim.vercel.app. Checked live at 1280x900 and 390x844: /, the Dec plate, Players, plate IX, the context course (caption shows) and harness Resources (no raw backticks), 0 console errors, no sideways scroll.
+- Rollback: `vercel rollback ` (the 2026-12-30 share preview release).
