@@ -25,7 +25,11 @@ const captions: Record<Lens, string> = {
   tenx: "Yellow gains value as models improve, coral loses it, blue sits outside the model. Unmarked parts can go either way. The 10x test is my own framing, after Sutton's Bitter Lesson (2019).",
 };
 
-type Route = { d: string; label: { x: number; y: number; anchor: "start" | "middle" | "end" } };
+/** A label with `stack` breaks at " · " onto two short lines, so it fits between the lines beside it. */
+type Route = { d: string; label: { x: number; y: number; anchor: "start" | "middle" | "end"; stack?: boolean } };
+
+// How far inside the lower zone a line between neighbouring zones turns, so it never lies on the zone line.
+const LANE = 14;
 
 /** Where on a figure's ring a vertical line at `x` meets it, on the side facing `down` or up. */
 const ringY = (f: Figure, x: number, down: boolean) => f.y + (down ? 1 : -1) * Math.sqrt(Math.max(0, f.r * f.r - (x - f.x) ** 2));
@@ -46,11 +50,13 @@ function route(a: Figure, b: Figure, bandA: number, bandB: number, bands: Band[]
   }
   const down = bandB > bandA;
   if (Math.abs(bandA - bandB) === 1) {
-    // Neighbouring zones: turn on the line between them.
-    const y = down ? bands[bandA].bottom : bands[bandB].bottom;
+    // Neighbouring zones: turn just inside the lower zone, off the line between them.
+    const y = bands[Math.max(bandA, bandB)].top + LANE;
+    // Into a cell, land part way round its ring on the source's side, clear of lines that reach its middle.
+    const x = b.cell ? b.x + Math.max(-b.r / 2, Math.min(b.r / 2, a.x - b.x)) : b.x;
     return {
-      d: `M${a.x} ${a.y + (down ? a.r : -a.r)}V${y}H${b.x}V${b.y + (down ? -b.r : b.r)}`,
-      label: { x: b.x + 8, y: y + (down ? -6 : 13), anchor: "start" },
+      d: `M${a.x} ${a.y + (down ? a.r : -a.r)}V${y}H${x}V${ringY(b, x, !down)}`,
+      label: { x: x - 8, y: y - 1, anchor: "end", stack: true },
     };
   }
   // Zones apart. Labels sit just above the lower zone's top line.
@@ -67,11 +73,13 @@ function route(a: Figure, b: Figure, bandA: number, bandB: number, bands: Band[]
   const mx = left
     ? Math.max(8, Math.min(...passed.map((f) => f.x - f.r)) - 14 - 8 * lanes.left++)
     : Math.min(width - 8, Math.max(...passed.map((f) => f.x + f.r)) + 14 + 8 * lanes.right++);
-  // Each margin line turns in a little further from the target, so two never share a run.
-  const gap = 14 + 6 * lanes.n++;
+  // Each margin line turns in a little further from the target, so two never share a run,
+  // and lands just off the target's middle on its own side, clear of a line leaving the middle.
+  const gap = 10 + 8 * lanes.n++;
   const near = down ? b.y - b.r - gap : b.y + b.r + gap;
+  const x2 = b.x + (left ? -7 : 7);
   return {
-    d: `M${a.x + (left ? -a.r : a.r)} ${a.y}H${mx}V${near}H${b.x}V${b.y + (down ? -b.r : b.r)}`,
+    d: `M${a.x + (left ? -a.r : a.r)} ${a.y}H${mx}V${near}H${x2}V${ringY(b, x2, !down)}`,
     label: { x: mx + (left ? 6 : -6), y: lower.top - 8, anchor: left ? "start" : "end" },
   };
 }
@@ -221,7 +229,13 @@ export default function AtlasPlate({ volume, t, view, changes, lens, selected, o
             if (!r || !l.label) return null;
             return (
               <text key={linkId(l)} x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} className={cn("font-atlas-mono text-[11px]", halo, labelClass[marks(l).tone])}>
-                {l.label}
+                {r.label.stack
+                  ? l.label.split(" · ").map((line, i) => (
+                      <tspan key={line} x={r.label.x} dy={i ? 13 : 0}>
+                        {line}
+                      </tspan>
+                    ))
+                  : l.label}
               </text>
             );
           })}
