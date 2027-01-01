@@ -121,4 +121,4 @@ Rollback: `vercel rollback dpl_9hadhQriAVy6MXNRDmmqnuCFUTEU` (the June 2026 buil
 - Approved by the owner on 2027-01-01 ("ok proceed", to release if QA passes). QA PASS+NOTES at a249a18 (two Low notes on the phone plate).
 - `main` fast-forwarded to b48c219 and deployed with `vercel deploy --prod` from `git archive main`.
 - Live: dpl_NRa8YX5bxLcDrHVkGmpx8gvhu57x on xiongzhilim.vercel.app. Checked live at 1280x900 and 390x844: /, the Dec plate, Players, plate IX, the context course (caption shows) and harness Resources (no raw backticks), 0 console errors, no sideways scroll.
-- Rollback: `vercel rollback ` (the 2026-12-30 share preview release).
+- Rollback: `vercel rollback dpl_GxgaE2YhpnTWFgPGB2jUfbiE6eCD` (the 2026-12-30 share preview release).
